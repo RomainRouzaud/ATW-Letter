@@ -1,0 +1,494 @@
+version: "1.0"
+agent_config:
+  name: "Enterprise TechWatch Ingestion Pipeline"
+  updated_at: "2026-07-22"
+  default_fetching_interval_hours: 6
+
+source_groups:
+  - category: "Cloud, Infrastructure & High Scale Engineering"
+    sources:
+      - id: "aws-arch"
+        name: "AWS Architecture Blog"
+        url: "https://aws.amazon.com/blogs/architecture/feed/"
+        description: "Patterns d'architecture cloud, résilience, serverless et intégration."
+        tags: ["cloud", "architecture", "aws", "serverless"]
+        enabled: true
+
+      - id: "azure-official"
+        name: "Microsoft Azure Blog"
+        url: "https://azure.microsoft.com/en-us/blog/feed/"
+        description: "Architectures d'entreprise, sécurité cloud, gouvernance et hybride."
+        tags: ["cloud", "azure", "microsoft", "governance"]
+        enabled: true
+
+      - id: "netflix-tech"
+        name: "Netflix Tech Blog"
+        url: "https://netflixtechblog.medium.com/feed"
+        description: "Microservices, systèmes distribués à très haute disponibilité, observability."
+        tags: ["distributed-systems", "microservices", "observability"]
+        enabled: true
+
+      - id: "cloudflare-tech"
+        name: "Cloudflare Blog"
+        url: "https://blog.cloudflare.com/rss/"
+        description: "Sécurité réseau, API Shield, Edge Computing, architectures Zero Trust."
+        tags: ["networking", "security", "zero-trust", "edge"]
+        enabled: true
+
+      - id: "uber-eng"
+        name: "Uber Engineering"
+        url: "https://www.uber.com/blog/engineering/rss/"
+        description: "Streaming de données temps réel, découplage microservices, haute concurrence."
+        tags: ["real-time", "data-streaming", "architecture"]
+        enabled: true
+
+      - id: "github-eng"
+        name: "GitHub Engineering"
+        url: "https://github.blog/category/engineering/feed/"
+        description: "Performance des systèmes, gestion de la dette technique, sécurité CI/CD."
+        tags: ["devops", "cicd", "code-quality"]
+        enabled: true
+
+      - id: "last-week-in-aws"
+        name: "Last Week in AWS"
+        url: "https://www.lastweekinaws.com/feed/"
+        website: "https://www.lastweekinaws.com/"
+        description: "Actualités AWS, FinOps, écosystème cloud et analyses critiques."
+        tags: ["aws", "cloud", "finops", "newsletter"]
+        enabled: true
+
+      - id: "bytebytego"
+        name: "ByteByteGo (Alex Xu)"
+        url: "https://blog.bytebytego.com/feed"
+        website: "https://blog.bytebytego.com/"
+        description: "Systèmes distribués à grande échelle, architecture logicielle, RAG et scalabilité."
+        tags: ["system-design", "distributed-systems", "architecture", "scalability"]
+        enabled: true
+
+      - id: "off-by-none"
+        name: "Off-by-none (Jeremy Daly)"
+        url: "https://offbynone.io/feed/"
+        website: "https://offbynone.io/"
+        description: "Architectures serverless, patterns événementiels et cloud-native."
+        tags: ["serverless", "event-driven", "cloud-native", "aws"]
+        enabled: true
+
+      - id: "google-cloud-community"
+        name: "Google Cloud Community & Architecture"
+        url: "https://medium.com/feed/google-cloud"
+        website: "https://medium.com/google-cloud"
+        description: "Architectures Google Cloud Platform (GCP), GKE, Vertex AI, infographies techniques et patterns distribués."
+        tags: ["gcp", "google-cloud", "architecture", "kubernetes", "cloud-native", "ai-platform"]
+        enabled: true
+
+      - id: "ibm-cloud-tech"
+        name: "IBM Cloud & Architecture"
+        url: "https://medium.com/feed/ibm-cloud"
+        website: "https://medium.com/ibm-cloud"
+        description: "Architectures cloud hybride, observabilité GenAI, IBM Cloud Financial Services, infographies techniques."
+        tags: ["ibm-cloud", "hybrid-cloud", "finops", "cloud-architecture", "financial-services"]
+        enabled: true
+
+      - id: "ibm-data-watsonx"
+        name: "IBM Data & watsonx"
+        url: "https://medium.com/feed/ibm-data-ai"
+        website: "https://medium.com/ibm-data-ai"
+        description: "Data architectures, IBM watsonx, gouvernance des données bancaires, Text-to-SQL et infographies IA."
+        tags: ["ibm", "watsonx", "data-architecture", "ai-governance", "spark"]
+        enabled: true
+
+  - category: "Thought Leaders & Enterprise Architects"
+    sources:
+      - id: "martin-fowler"
+        name: "Martin Fowler"
+        url: "https://martinfowler.com/feed.atom"
+        description: "Patterns d'architecture d'entreprise, microservices, Refactoring, DDD."
+        tags: ["architecture", "ddd", "refactoring", "patterns"]
+        enabled: true
+
+      - id: "gregor-hohpe"
+        name: "Gregor Hohpe (Architect Elevator)"
+        url: "https://architectelevator.com/feed.xml"
+        description: "Alignement stratégie-technique, transformation cloud, gouvernance IT."
+        tags: ["enterprise-architecture", "governance", "strategy"]
+        enabled: true
+
+      - id: "pragmatic-engineer"
+        name: "Gergely Orosz (The Pragmatic Engineer)"
+        url: "https://newsletter.pragmaticengineer.com/feed"
+        description: "Pratiques d'ingénierie Big Tech, architectures systèmes, platform engineering."
+        tags: ["engineering-management", "platform-engineering"]
+        enabled: true
+
+      - id: "bruce-schneier"
+        name: "Bruce Schneier"
+        url: "https://www.schneier.com/feed/atom/"
+        description: "Cybersécurité, cryptographie, modélisation des menaces et gouvernance."
+        tags: ["security", "cryptography", "threat-modeling"]
+        enabled: true
+
+      - id: "refactoring-fm"
+        name: "Refactoring (Luca Rossi)"
+        url: "https://refactoring.fm/feed"
+        website: "https://refactoring.fm/"
+        description: "Ingénierie logicielle, leadership technique, organisation d'équipes et architectures."
+        tags: ["software-engineering", "engineering-management", "architecture", "dev-practices"]
+        enabled: true
+
+      - id: "tldr-tech"
+        name: "TLDR Tech"
+        url: "https://tldr.tech/rss"
+        website: "https://tldr.tech/signup?utm_source=tldr"
+        description: "Synthèse quotidienne des tendances tech, IA, programmation et innovations."
+        tags: ["tech-news", "ai", "software-trends", "newsletter"]
+        enabled: true
+
+      - id: "simon-wardley"
+        name: "Simon Wardley (Gardeviance)"
+        url: "https://blog.gardeviance.org/feeds/posts/default"
+        website: "https://blog.gardeviance.org/"
+        description: "Créateur des Wardley Maps, cartographie stratégique, anticipation technologique et évolution des composants."
+        tags: ["wardley-maps", "strategy", "evolution", "value-chain", "enterprise-architecture"]
+        enabled: true
+
+      - id: "wardley-maps-community"
+        name: "Wardley Maps Publication"
+        url: "https://medium.com/feed/wardleymaps"
+        website: "https://medium.com/wardleymaps"
+        description: "Cartes de Wardley appliquées, cas d'usage d'architecture d'entreprise, paysage technologique."
+        tags: ["wardley-maps", "strategy", "mapping", "case-studies"]
+        enabled: true
+
+  - category: "Research & Advanced Computer Science"
+    sources:
+      - id: "infoq-arch"
+        name: "InfoQ Architecture & Design"
+        url: "https://feed.infoq.com/architecture-design/"
+        description: "Retours d'expérience d'entreprises, migrations complexes, tendances."
+        tags: ["case-studies", "architecture"]
+        enabled: true
+
+      - id: "acm-queue"
+        name: "ACM Queue"
+        url: "https://queue.acm.org/rss/feeds/queuecontent.xml"
+        description: "Défis pratiques d'ingénierie informatique lourde et recherche appliquée."
+        tags: ["research", "computer-science", "acm"]
+        enabled: true
+
+      - id: "morning-paper"
+        name: "The Morning Paper"
+        url: "https://blog.acolyer.org/feed/"
+        description: "Synthèses de papiers de recherche fondamentaux en informatique."
+        tags: ["research-papers", "distributed-systems"]
+        enabled: true
+
+  - category: "Financial Services & FinTech"
+    sources:
+      - id: "capital-one-tech"
+        name: "Capital One Tech"
+        url: "https://medium.com/feed/capital-one-tech"
+        description: "Architecture bancaire cloud-native, sécurité zero-trust, IA/ML anti-fraude."
+        tags: ["banking", "cloud-native", "fraud-detection"]
+        enabled: true
+
+      - id: "stripe-eng"
+        name: "Stripe Engineering"
+        url: "https://stripe.com/blog/feed.xml"
+        description: "API de paiement, idempotence des transactions, haute disponibilité."
+        tags: ["payments", "apis", "resilience"]
+        enabled: true
+
+      - id: "bis-hub"
+        name: "BIS Innovation Hub"
+        url: "https://www.bis.org/doclist/rss_all.xml"
+        description: "CBDC/MNBC, tokenisation, cyber-résilience des infrastructures financières."
+        tags: ["regtech", "cbdc", "banking-innovation"]
+        keywords_filter: ["CBDC", "tokenisation", "cyber", "settlement"]
+        enabled: true
+
+      - id: "adyen-tech"
+        name: "Adyen Tech Blog"
+        url: "https://www.adyen.com/blog/feed"
+        description: "Moteur de risque temps réel, prévention de la fraude paiement."
+        tags: ["fintech", "payments", "fraud-prevention"]
+        enabled: true
+
+      - id: "fincen-news"
+        name: "FinCEN News"
+        url: "https://www.fincen.gov/rss.xml"
+        description: "Directives AML/CFT, réseaux de blanchiment, typologies de délit financier."
+        tags: ["aml", "cft", "compliance", "regtech"]
+        keywords_filter: ["AML", "anti-money laundering", "sanctions", "compliance"]
+        enabled: true
+
+      - id: "swift-standards"
+        name: "SWIFT Standards & Innovation"
+        url: "https://www.swift.com/news-events/rss.xml"
+        description: "Standards ISO 20022, interopérabilité des réseaux de paiement."
+        tags: ["iso20022", "swift", "interoperability"]
+        enabled: true
+
+  - category: "Graph Technologies, Supply Chain & Security"
+    sources:
+      - id: "neo4j-blog"
+        name: "Neo4j Developer Blog"
+        url: "https://neo4j.com/blog/feed/"
+        description: "Moteurs de graphes Cypher, Graph Data Science (GDS), Graph AI, Entity Resolution."
+        tags: ["graph-database", "cypher", "graph-ai", "entity-resolution"]
+        enabled: true
+
+      - id: "tigergraph-blog"
+        name: "TigerGraph Blog"
+        url: "https://www.tigergraph.com/blog/feed/"
+        description: "Deep-link analytics, requêtes complexes multi-hop, détection de fraude."
+        tags: ["graph-analytics", "multi-hop", "fraud-detection"]
+        enabled: true
+
+      - id: "memgraph-blog"
+        name: "Memgraph Blog"
+        url: "https://memgraph.com/blog/rss.xml"
+        description: "Moteur de graphes in-memory C++, streaming data (Kafka) & analytics."
+        tags: ["in-memory-graph", "streaming", "kafka"]
+        enabled: true
+
+      - id: "aws-neptune"
+        name: "AWS Neptune Database Blog"
+        url: "https://aws.amazon.com/blogs/database/category/database/amazon-neptune/feed/"
+        description: "Graph databases managées (Property Graph / RDF), SPARQL, triplestores cloud."
+        tags: ["aws-neptune", "rdf", "property-graph"]
+        enabled: true
+
+      - id: "openssf-supply-chain"
+        name: "OpenSSF (Open Source Security)"
+        url: "https://openssf.org/feed/"
+        description: "Sécurité supply chain logicielle, graphes de dépendances (SBOM), Log4j."
+        tags: ["supply-chain", "sbom", "log4j", "vulnerabilities"]
+        keywords_filter: ["SBOM", "dependency", "Log4j", "supply chain", "vulnerability"]
+        enabled: true
+
+      - id: "linkurious-graph"
+        name: "Linkurious Blog"
+        url: "https://linkurious.com/blog/feed/"
+        description: "Graph intelligence pour l'investigation financière, détection de réseaux, AML."
+        tags: ["graph-visualization", "aml", "fraud-rings", "investigation"]
+        enabled: true
+
+  - category: "Energy, Industry & IoT"
+    sources:
+      - id: "schneider-electric"
+        name: "Schneider Electric Blog"
+        url: "https://blog.se.com/feed/"
+        description: "Smart Grids, jumeaux numériques, efficacité data centers, IoT."
+        tags: ["iot", "smart-grid", "digital-twin"]
+        enabled: true
+
+      - id: "nrel-news"
+        name: "NREL (National Renewable Energy Lab)"
+        url: "https://www.nrel.gov/news/rss/news.xml"
+        description: "Intégration des renouvelables, stockage et cybersécurité réseau."
+        tags: ["renewable-energy", "grid-security"]
+        enabled: true
+
+      - id: "ieee-energy"
+        name: "IEEE Spectrum Energy"
+        url: "https://spectrum.ieee.org/feeds/topic/energy.rss"
+        description: "Haute tension, nucléaire nouvelle génération, électronique de puissance."
+        tags: ["ieee", "energy", "power-systems"]
+        enabled: true
+
+  - category: "Aeronautics, Space & Critical Systems"
+    sources:
+      - id: "nasa-tech"
+        name: "NASA Technology & Engineering"
+        url: "https://www.nasa.gov/news-release/feed/"
+        description: "Logiciels critiques embarqués, robotique spatiale, télémétrie."
+        tags: ["space", "critical-systems", "embedded"]
+        enabled: true
+
+      - id: "esa-engineering"
+        name: "ESA Space Engineering"
+        url: "https://www.esa.int/rssfeed/Our_Activities/Space_Engineering_Technology"
+        description: "Ingénierie spatiale européenne, logiciels de vol certifiés, normes ECSS."
+        tags: ["esa", "aerospace", "ecss-standards"]
+        enabled: true
+
+      - id: "flightglobal-tech"
+        name: "FlightGlobal Technology"
+        url: "https://www.flightglobal.com/rss"
+        description: "Numérisation des flottes, avionique, systèmes cockpit."
+        tags: ["aviation", "avionics", "digitalization"]
+        enabled: true
+
+  - category: "Standards, Regulatory & Governance"
+    sources:
+      - id: "iata-press"
+        name: "IATA Press Releases"
+        url: "https://www.iata.org/en/pressroom/pr/rss.xml"
+        description: "Standards de données passagers/fret, One Order / NDC."
+        tags: ["iata", "aviation-standards", "ndc"]
+        enabled: true
+
+      - id: "nist-news"
+        name: "NIST News & Events"
+        url: "https://www.nist.gov/news-events/news/rss.xml"
+        description: "Cryptographie post-quantique (PQC), Frameworks Cybersécurité (CSF 2.0)."
+        tags: ["nist", "pqc", "cybersecurity-framework"]
+        keywords_filter: ["cybersecurity", "post-quantum", "PQC", "CSF"]
+        enabled: true
+
+      - id: "w3c-blog"
+        name: "W3C Blog"
+        url: "https://www.w3.org/blog/feed/"
+        description: "Standards Web APIs, sécurité navigateurs, identité décentralisée (DIDs)."
+        tags: ["w3c", "web-standards", "dids", "identity"]
+        enabled: true
+
+      - id: "ieee-standards"
+        name: "IEEE Standards Association"
+        url: "https://spectrum.ieee.org/feeds/feed.rss"
+        description: "Normes IEEE 802.11/802.3, éthique des systèmes autonomes, IoT."
+        tags: ["ieee", "standards", "iot-protocols"]
+        enabled: true
+
+  - category: "AI Engineering, Agentic Systems & Safety"
+    sources:
+      - id: "aaif-openai-news"
+        name: "Agentic AI Foundation / OpenAI News"
+        url: "https://openai.com/news/rss.xml"
+        description: "Standards d'agents autonomes, protocole MCP, spécification AGENTS.md."
+        tags: ["agentic-ai", "mcp", "agents-md", "llm"]
+        keywords_filter: ["agent", "MCP", "protocol", "AGENTS.md", "safety"]
+        enabled: true
+
+      - id: "huggingface-blog"
+        name: "Hugging Face Engineering"
+        url: "https://huggingface.co/blog/feed.xml"
+        description: "Modèles open-weights, fine-tuning, optimisation inférence (KV Caching)."
+        tags: ["open-source-ai", "llm", "inference-optimization"]
+        enabled: true
+
+      - id: "eu-ai-act"
+        name: "EU AI Act Portal"
+        url: "https://artificialintelligenceact.eu/feed/"
+        description: "Conformité réglementaire européenne, classification des risques IA."
+        tags: ["ai-act", "eu-regulation", "ai-governance"]
+        enabled: true
+
+      - id: "langchain-blog"
+        name: "LangChain Engineering Blog"
+        url: "https://blog.langchain.dev/rss/"
+        description: "Motifs d'architecture pour agents autonomes, mémoire contextuelle, RAG."
+        tags: ["langchain", "agent-architecture", "rag"]
+        enabled: true
+
+      - id: "claude-dev"
+        name: "Claude Developer Blog (Anthropic)"
+        url: "https://claude.dev/rss.xml"
+        website: "https://claude.dev/"
+        description: "Ingénierie pour agents autonomes, Claude Code, revues de code IA et patterns de développement."
+        tags: ["claude", "anthropic", "agentic-ai", "code-generation", "llm"]
+        enabled: true
+
+  - category: "European Defense, AMIAD & Technology Sovereignty"
+    sources:
+      - id: "amiad-dga-defense"
+        name: "AMIAD / DGA (Ministère des Armées)"
+        url: "https://www.defense.gouv.fr/rss/actualites.xml"
+        description: "LLM souverains de défense, supercalculateurs militaires, IA de combat."
+        tags: ["amiad", "dga", "defense-ai", "sovereignty"]
+        keywords_filter: ["AMIAD", "DGA", "intelligence artificielle", "supercalculateur", "souveraineté"]
+        enabled: true
+
+      - id: "eda-news"
+        name: "European Defence Agency (EDA)"
+        url: "https://eda.europa.eu/news-and-events/news/rss"
+        description: "R&T de défense, initiatives PESCO, cyberdéfense européenne, drones."
+        tags: ["eda", "pesco", "cyber-defense", "europe"]
+        enabled: true
+
+      - id: "edr-magazine"
+        name: "European Defence Review (EDR)"
+        url: "https://www.edrmagazine.eu/feed"
+        description: "Ingénierie des systèmes de combat, numérisation du champ de bataille."
+        tags: ["defense-systems", "bitd", "military-engineering"]
+        enabled: true
+
+      - id: "esd-magazine"
+        name: "European Security & Defence (ESD)"
+        url: "https://euro-sd.com/feed"
+        description: "Souveraineté capacitaire, cybersécurité stratégique, spatial militaire."
+        tags: ["defence-policy", "sovereignty", "space-defense"]
+        enabled: true
+
+      - id: "nato-sto"
+        name: "NATO Science & Technology (STO)"
+        url: "https://www.sto.nato.int/publications/RSS"
+        description: "Capteurs optroniques, radar cognitif, architectures cyber OTAN."
+        tags: ["nato", "military-research", "cyber-architectures"]
+        enabled: true
+
+      - id: "thales-cyber-defense"
+        name: "Thales Cyber & Defense Solutions"
+        url: "https://cpl.thalesgroup.com/fr/blog/rss.xml"
+        description: "Cloud de confiance militaire, chiffrement souverain, systèmes C2."
+        tags: ["thales", "sovereign-cloud", "military-encryption", "c2"]
+        enabled: true
+
+  - category: "Developer Agents, Coding AI & Augmented Engineering"
+    sources:
+      - id: "github-ai-copilot"
+        name: "GitHub Copilot & AI Blog"
+        url: "https://github.blog/category/ai-and-ml/feed/"
+        website: "https://github.blog/category/ai-and-ml/"
+        description: "GitHub Copilot, Copilot Workspace, revues de code automatisées par IA et agents d'ingénierie logicielle."
+        tags: ["developer-agents", "augmented-developer", "github-copilot", "ai-coding", "sdlc"]
+        enabled: true
+
+      - id: "simon-willison"
+        name: "Simon Willison’s Weblog"
+        url: "https://simonwillison.net/atom/everything/"
+        website: "https://simonwillison.net/"
+        description: "Pratiques concrètes du développeur augmenté, agents CLI, outillage LLM, prompt engineering et benchmarks."
+        tags: ["augmented-developer", "developer-agents", "llm-tooling", "software-engineering"]
+        enabled: true
+
+      - id: "cursor-blog"
+        name: "Cursor Blog & Engineering"
+        url: "https://cursor.com/atom.xml"
+        website: "https://cursor.com/blog"
+        description: "Innovations dans les IDEs augmentés, assistants agentiques d'édition de code multi-fichiers et interaction développeur-IA."
+        tags: ["cursor", "developer-agents", "augmented-developer", "ide-ai"]
+        enabled: true
+
+      - id: "jetbrains-ai"
+        name: "JetBrains AI Blog"
+        url: "https://blog.jetbrains.com/ai/feed/"
+        website: "https://blog.jetbrains.com/ai/"
+        description: "Intégration d'agents IA dans les environnements de développement (IDEs), assistants contextuels et ergonomie développeur."
+        tags: ["jetbrains", "augmented-developer", "ide-ai", "developer-productivity"]
+        enabled: true
+
+      - id: "qodo-ai"
+        name: "Qodo (CodiumAI) Engineering"
+        url: "https://www.qodo.ai/feed/"
+        website: "https://www.qodo.ai/"
+        description: "Génération automatique de tests unitaires, revue critique de Pull Requests par IA et intégrité logicielle."
+        tags: ["qodo", "codium", "developer-agents", "automated-testing", "code-integrity"]
+        enabled: true
+
+      - id: "sourcegraph-cody"
+        name: "Sourcegraph Cody Blog"
+        url: "https://sourcegraph.com/blog/rss.xml"
+        website: "https://sourcegraph.com/blog"
+        description: "Graphes de contexte de code pour agents de développement, indexation sémantique de codebases massives."
+        tags: ["sourcegraph", "cody", "developer-agents", "code-search", "augmented-developer"]
+        enabled: true
+
+      - id: "addy-osmani"
+        name: "Addy Osmani (Engineering & AI Dev)"
+        url: "https://addyosmani.com/rss.xml"
+        website: "https://addyosmani.com/"
+        description: "Leadership technique, impact de l'IA sur l'expérience développeur (DevEx) et flux de travail de l'ingénieur logiciel augmenté."
+        tags: ["augmented-developer", "software-engineering", "devex", "developer-productivity"]
+        enabled: true
+

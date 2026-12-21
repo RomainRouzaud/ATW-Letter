@@ -1,99 +1,108 @@
-# Teknoloji Bülteni #124: Ajanik Mimari ve Artırılmış Mühendislik Çağı
+# 🚀 Teknoloji İzleme #124: Ajan Mimarisi ve Artırılmış Mühendislik Çağı
 
-Bu hafta teknoloji takibimiz, yazılım mühendisliği ve kurumsal mimari pratiklerimizde belirleyici bir dönüşümü teyit ediyor: basit sohbet tabanlı denemelerden **endüstriyel ajan mühendisliğine** geçiyoruz. Odak noktası artık yalnızca kod üretimi değil; kurumsal yönetişim (governance), birim maliyet ekonomisi (FinOps) ve karmaşık dağıtık sistemlerdeki bağımlılık zincirlerinin kontrol altına alınmasıdır.
+Bu hafta, teknoloji izleme çalışması, uygulamalarımızda büyük bir dönüşümün altını çiziyor: deneysel "sohbet tabanlı" yaklaşımlardan **endüstriyel ajan mühendisliğine** geçiyoruz. Odak noktası artık sadece kod üretimi değil, yönetişim, birim maliyeti (FinOps) ve karmaşık sistemlerdeki bağımlılık zincirlerinin kontrolü.
+
+## 1. 🔄 BT Sisteminin Rasyonelleştirilmesi ve Basitleştirilmesi
+
+Netflix ve Cloudflare'ın deneyimlerinden çıkarılan temel ders açık: performans, basitliğin bir fonksiyonudur. Cloudflare, algoritmik optimizasyonlar (Rust'taki *consistent hashing*) sayesinde 100 TB RAM tasarrufu sağlarken, Netflix, topluluk tabanlı açık kaynak standartlarına geçmek üzere Flink otomasyon sistemlerini yeniden değerlendiriyor. Büyük bir banka grubu için bu, özel bileşenlerin çoğalmasından kaçınmanın ("build vs adopt") ve sağlam, standartlaştırılmış temeller üzerine odaklanmanın önemini vurguluyor.
+
+- [Cloudflare'da Bellek Optimizasyonu](https://blog.cloudflare.com/saving-100-tb-of-ram-with-math/)
+- [Netflix'te Apache Flink Otomasyonu](https://netflixtechblog.com/a-tale-of-two-flink-autoscalers-e9f6a1b1492b)
+
+## 2. 🏗️ Ölçeklenebilir Mimari ve Yazılım Mühendisliği
+
+**AI Gateways** ve **Model Context Protocol (MCP)** konuları, mimarimiz için temel önem taşıyor. Bu desenler, AI modellerini uygulamalarımızdan ayırarak, denetim, uyumluluk ve güvenlik için tek bir kontrol noktası sunuyor. MCP protokolü için *stateless* mimarilere geçiş, serverless dağıtımlarımız (AWS Lambda, Bedrock) için karmaşık oturum yönetimi olmadan yatay ölçeklenebilirlik sağlayan kilit bir fırsat.
+
+- [AI Gateway ve Ölçeklenebilir Mimari](https://www.infoq.com/articles/evolutionary-architecture-pattern/)
+- [MCP ve Stateless Mimari](https://aws.amazon.com/blogs/architecture/mcp-went-stateless-is-your-aws-mcp-server-deployment-well-architected/)
+
+## 3. 🧠 Veri ve Ajan Tabanlı AI
+
+Veri hala yakıt olmaya devam ediyor, ancak artık yapısı ajanların ihtiyaçları tarafından belirleniyor. **GraphRAG** (Amazon Neptune gibi grafik tabanlı veritabanlarının LLM'ler ile birleştirilmesi) üzerine geri bildirimler, iş modelleme çabalarında %90'a varan azalmalar gösteriyor. LLM'leri katı ontolojilere dayandırarak, halüsinasyon riskini ortadan kaldırıyor ve KYC/AML süreçlerimizde gereken düzenleyici uyumluluğu garantiliyoruz.
+
+- [MUFG Bank: Modellemede %90 Kazanç](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
+- [Bağlamsal Geri Çağırma ve GraphRAG](https://neo4j.com/blog/agentic-ai/contextual-retrieval/)
+
+## 4. 💻 Geliştirici Ajan ve Artırılmış Geliştirici
+
+**Artırılmış yazılım mühendisliği** çağına giriyoruz. Ajanlar artık sadece giriş yardımcıları değil, orchestratörler (örn: Claude Code, Qodo).
+
+- **Verimlilik Paradoksu**: GitHub Copilot (Java SDK'sı aracılığıyla) veya Cursor gibi araçlar, çalışmanın doğasını değiştiriyor. Darboğaz, kodlamadan kod incelemesine kaydı.
+- **Yönetişim ve Güvenlik**: Ajanlar tarafından otomatikleştirilen incelemeler ve testler (örn: Google Mantis) artık zorunlu hale geldi. Bununla birlikte, *Becerilerde Gerileme* (*Skill Decay*) konusunda uyanık olmalıyız: insan, mimari yapıyı onaylayan "pilot" olmaya devam etmelidir.
+- **Altyapı**: GitHub ve Anthropic, ajanların "sürekli kod ürettiği" senaryoları desteklemek üzere sürüm kontrolünü yeniden tanımlıyor, depoları kilitlemeden.
+
+- [GitHub Copilot Java SDK](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)
+- [JetBrains ile Geliştirici Ajan Yönetişimi](https://blog.jetbrains.com/ai/2026/11/livestream-scaling-agentic-development-with-air-governance/)
+
+## 5. 🏦 AI & Bankacılık Meslekleri
+
+Düzenleyici bir sektör olan bankacılıkta, **agentik AI** benimsenmesi, uyumluluk ve yönetişim konularında özel zorluklar ortaya çıkarmaktadır. MUFG Bank örneği, LLM'lerin katı ontolojilere dayandırılmasının, KYC/AML süreçlerinde gerekli düzenleyici uyumluluğu nasıl sağladığını ve iş modelleme çabalarını radikale indirdiğini göstermektedir. Büyük bir banka grubu için bu, özel bileşenlerin çoğalmasından kaçınmanın ve sağlam, standartlaştırılmış temellere odaklanmanın önemini vurgulamaktadır.
 
 ---
 
-## 1. 🔄 BT Sistemlerinin Rasyonelleştirilmesi ve Basitleştirilmesi
-Netflix ve Cloudflare'in son mühendislik deneyimlerinden çıkarılacak temel ders gayet açık: yüksek performans sadeliğin bir fonksiyonudur. Cloudflare, düşük seviyeli algoritmik optimizasyonlarla (Rust ile uygulanan tutarlı özetleme - consistent hashing) 100 TB'ın üzerinde RAM tasarrufu sağlarken; Netflix, Apache Flink otomatik ölçeklendirme sistemlerini açık kaynak topluluk standartlarına uyarlayarak yeniden yapılandırıyor. Büyük bir bankacılık grubu için bu durum, kurum içi özel bileşenlerin kontrolsüz çoğalmasını ("kendi bünyesinde geliştir vs. benimse") durdurmanın ve sağlam, standartlaştırılmış temellere odaklanmanın hayati önemini bir kez daha ortaya koyuyor.
+## 📊 Haftanın Teknik İnfografisi
 
-*   [Cloudflare'de Bellek Optimizasyonu](https://blog.cloudflare.com/saving-100-tb-of-ram-with-math/)
-*   [Netflix'te Apache Flink Otomatik Ölçeklendirme](https://netflixtechblog.com/a-tale-of-two-flink-autoscalers-e9f6a1b1492b)
-
-## 2. 🏗️ Evrimsel Mimari ve Yazılım Mühendisliği
-**AI Ağ Geçitleri (AI Gateways)** ve **Model Bağlam Protokolü (MCP)**'nün yükselişi, kurumsal mimarimiz için en kritik temel konudur. Bu mimari kalıplar, yapay zeka modellerini operasyonel uygulamalardan ayrıştırarak; denetim, mevzuata uyumluluk, telemetri ve güvenlik için merkezi bir kontrol düzlemi sağlar. Ayrıca MCP protokolünün *durumsuz (stateless)* mimarilere geçişi, sunucusuz dağıtımlar (AWS Lambda, Bedrock) için kilit bir fırsat sunarak karmaşık oturum yönetimi olmadan yatay ölçeklenebilirlik sağlar.
-
-*   [Yapay Zekayı Yönetmek İçin Evrimsel Mimari Kalıpları](https://www.infoq.com/articles/evolutionary-architecture-pattern/)
-*   [MCP Durumsuz Mimariye Geçti: Sunucusuz Ajan Dağıtımları](https://aws.amazon.com/blogs/architecture/mcp-went-stateless-is-your-aws-mcp-server-deployment-well-architected/)
-
-## 3. 🧠 Veri ve Ajanik Yapay Zeka (Agentic AI)
-Veri temel yakıt olmaya devam ediyor, ancak yapısı artık otonom ajanların gereksinimleri doğrultusunda şekilleniyor. **GraphRAG** (Amazon Neptune gibi grafik veritabanlarının LLM'lerle entegrasyonu) üzerine saha geri bildirimleri, iş modelleme eforlarında %90'a varan çarpıcı bir düşüş gösteriyor. LLM'leri titiz iş ontolojilerine bağlayarak halüsinasyon risklerini ortadan kaldırıyor ve KYC/AML süreçlerimizde zorunlu olan yasal uyumluluğu garanti altına alıyoruz.
-
-*   [MUFG Bank: Süreç Modellemesinde %90 Zaman Tasarrufu](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
-*   [Bağlamsal Bilgi Alma ve GraphRAG](https://neo4j.com/blog/agentic-ai/contextual-retrieval/)
-
-## 4. 💻 Geliştirici Ajanı ve Artırılmış Geliştirici (Augmented Developer)
-**Artırılmış yazılım mühendisliği** çağına resmen adım atıyoruz. Ajanlar artık yalnızca kod tamamlama araçları değil, tam teşekküllü süreç orkestratörleridir (örn. Claude Code, Qodo).
-
-*   **Üretkenlik Paradoksu**: GitHub Copilot (Java için özel SDK'sı aracılığıyla) ve Cursor gibi ajanik IDE'ler yazılım geliştirmenin doğasını değiştiriyor. Operasyonel darboğaz kod yazmaktan kod incelemeye, mimari doğrulamaya ve gerileme (regression) testlerine kaydı.
-*   **Yönetişim ve Güvenlik**: Ajanlar tarafından otomatik kod incelemesi ve test üretimi (örn. Google Mantis, Qodo) artık zorunlu bir operasyonel standarttır. Bununla birlikte *Skill Decay* (teknik beceri erozyonu) riskine karşı tetikte kalmalıyız: yapısal mimariyi doğrulamak için insan mimar ve mühendis mutlaka dümende kalmalıdır.
-*   **Altyapı Evrimi**: GitHub ve Anthropic, kod depolarını kilitlemeden sürekli kod yazıp teslim eden otonom ajanları desteklemek için sürüm kontrol mantığını baştan tanımlıyor.
-
-*   [Java için GitHub Copilot SDK](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)
-*   [JetBrains Air Governance ile Geliştirici Ajanlarının Yönetişimi](https://blog.jetbrains.com/ai/2026/11/livestream-scaling-agentic-development-with-air-governance/)
-
----
-
-## 📊 Haftanın Teknik İnfografiği
-
-![Deterministik Testlerle Yapay Zeka Modellerinin Doğrulanması (Google Cloud/Vertex AI)](https://cdn-images-1.medium.com/max/1024/1*L-sfIHDoKW1COd8Dyq7Pkg.png)
+![AI Modellerinin Deterministik Testlerle Doğrulanmasının Analizi (Google Cloud/Vertex AI)](https://cdn-images-1.medium.com/max/1024/1*L-sfIHDoKW1COd8Dyq7Pkg.png)
 
 *Kaynak: [Google Cloud Community - A New Model Is Not an Upgrade Until Your Evals Say So](https://medium.com/google-cloud/a-new-model-is-not-an-upgrade-until-your-evals-say-so-3bdd72d1d97e)*
 
-**Mimari Analiz**: Bu şema, yeni model sürümlerini devreye alırken deterministik değerlendirme paketlerinin (sıkı Pydantic şemalarına ve programatik doğrulama kapılarına dayalı) hayati önemini göstermektedir. Şema kontrolleri uygulanmadan önce iş kurallarına uyum dalgalıydı; kontrollerin devreye alınmasının ardından sistemin güvenilirliği belirgin biçimde sıçrama yaptı.
-**Operasyonel Çıkarım**: Otonom bir ajanı yapısal doğrulama ve kanarya testleri olmadan asla canlı ortama almayın. Bankacılık ve finans alanında işlem veri formatını halüsinasyonla bozan bir ajan kritik bir operasyonel risk teşkil eder.
+**Analiz**: Bu şema, yeni LLM'lerin entegrasyonunda **deterministik testlerin** (Pydantic şemaları ve uyumluluk testlerine dayalı) kritik önemini göstermektedir. Şemanın düzeltilmesinden önce iş beklentilerine uyum oranı düşüktü; düzeltilmesinden sonra performans keskin bir şekilde arttı.
+**Operasyonel Ders**: Üretime **herhangi bir agent** dağıtmadan önce yapısal test bataryası (canary testler, şema kontrolü) uygulanmalıdır. Bir bankada, bir agentin işlem dosyası formatını yanlış ürettiği durum, kritik bir risktir.
 
 ---
 
 ## 🗺️ Haftanın Stratejik Haritası (Wardley Map)
 
-![Wardley Map - Uygulama Geliştirme Yığını ve Sunucusuz (Serverless) Mimarinin Evrimi](https://cdn-images-1.medium.com/max/1024/1*-oZD4wPJkqOPQbuLPSCF0Q.jpeg)
+![Wardley Haritası - Uygulama Yığınının ve Serverless'in Evrimi](https://cdn-images-1.medium.com/max/1024/1*-oZD4wPJkqOPQbuLPSCF0Q.jpeg)
 
 *Kaynak: [Simon Wardley — On playing chess (Wardley Maps Publication)](https://medium.com/wardleymaps/on-playing-chess-2634b825dbac)*
 
-**Stratejik Analiz**: Bu harita, modern yazılım mühendisliğindeki ağırlık merkezinin köklü değişimini göstermektedir: işlem gücünün ve çalışma zamanı ortamlarının kamu hizmeti niteliğindeki emtialara (*Commodity/Utility* - Sunucusuz mimariler ve yönetilen platformlar) dönüşmesiyle birlikte, alt seviye altyapı geliştiriciler için tamamen şeffaf hale gelir. Geçmişte *Yak Shaving* (sunucu tedariki, işletim sistemi yamaları, kapasite planlaması) nedeniyle kaybedilen mühendislik eforu, doğrudan kullanıcıya yönelik iş mantığına aktarılır.
-**Stratejik Hamle**: Kodlama ajanlarının ve ajanik IDE'lerin yükselişiyle birlikte, kod yazımının kendisi de endüstriyel bir emtia haline gelmektedir. Üst düzey mimarların ve kurumsal mühendislerin stratejik değeri değer zincirinin en tepesine kaymaktadır: çoklu ajan orkestrasyonu, bağlam sınırları, güvenlik denetimleri ve uçtan uca kurumsal mimari uyumu.
+**Analiz**: Bu harita, yazılım mühendisliğinin **yerçekiminin tersine çevrilmesini** ortaya koymaktadır: hesaplama ve çalışma zamanı, **Serverless** ve yönetilen platformlar aracılığıyla kamu faydası (*Commodity/Utility*) haline geldikçe, altyapı geliştiriciler için tamamen görünmez hale gelmektedir. Tarihsel olarak *Yak Shaving* (sunucu yapılandırması, OS yamaları, kapasite planlaması) için harcanan zaman, doğrudan iş mantığına odaklanmaya dönüşmektedir.
+**Stratejik Hareket**: Geliştirici agentlerin ortaya çıkışıyla, kod üretimi kendisi de endüstriyel bir **commodity** haline gelmeye başlamaktadır. Mühendisin katma değeri artık kod satırları yazmakta değil, değer zincirinin zirvesine yükselmektedir: **agent akışlarının orkestrasyonu**, bağlamsal güvenlik ve BT sisteminin genel dayanıklılığı.
 
 ---
-
+---
 ## 🚀 3 Ay İçinde Başlatılacak Pilot Projeler
 
-1.  **Yönetilen Geliştirici Ajanı Pilotu**:
-    *   **Hedef**: Eski (legacy) bir depoda maliyet ve güvenlik politikalarını denetlemek üzere *Air Governance* eşliğinde ajanik bir IDE'nin (Cursor/Continue) kontrollü kullanımını doğrulamak.
-    *   **Kapsam**: Yaklaşık 10 kişilik 1 mühendislik ekibi.
-    *   **Aşamalar**: M1 (Kurulum ve Güvenlik Kuralları), M2 (Hedefli Bakım Görevleri), M3 (Üretkenlik ve Kod Kalitesi Ölçümü).
-    *   **Başarı Kriterleri**: Hata ayıklama süresinde %20 azalma, belirlenen belirteç (token) bütçesine tam uyum.
+### Proje 1: Yönetilen Geliştirici Agent Pilotu
+- **Hedef**: Air Governance kullanarak maliyetleri izlemek üzere bir **agentik IDE** (Cursor/Continue tipi) kullanımını eski bir depoda doğrulamak.
+- **Ekibin Kapsamı**: 10 kişilik 1 ekip.
+- **Süre & Kilometre Taşları**: A1 (Kurulum/Politika), A2 (Basit bakım görevleri), A3 (Verimlilik ölçümü).
+- **Başarı Kriterleri**: Hata ayıklama süresinde %20 azalma, token bütçesine uyum.
+- **Riskler**: Becerilerin gerilemesi, token maliyetlerinde kontrolsüz sapma.
 
-2.  **Uyum için GraphRAG Pilotu**:
-    *   **Hedef**: Yapılandırılmamış KYC belgelerinden Nihai Gerçek Faydalanıcı (UBO) tespitini Amazon Neptune ve Bedrock kullanarak otomatikleştirmek.
-    *   **Kapsam**: 1 Veri Mühendisi, 1 Veri Bilimci, 1 Mevzuat Uyum Uzmanı.
-    *   **Başarı Kriterleri**: Manuel denetimlere kıyasla > %95 doğruluk ve kapsayıcılık.
+### Proje 2: Uyumluluk için GraphRAG Pilotu
+- **Hedef**: Amazon Neptune üzerinden KYC belgelerinden **UBO (Nihai Yararlanıcı)** çıkarma işlemlerini otomatikleştirmek.
+- **Ekibin Kapsamı**: Veri Mühendisi, Veri Bilimcisi, Uyumluluk Uzmanı.
+- **Süre & Kilometre Taşları**: 3 ay (ontoloji tasarımı, Neptune entegrasyonu, uyumluluk testleri).
+- **Başarı Kriterleri**: Manuel analize göre %95+ doğruluk.
+- **Riskler**: Kaynak veri kalitesi, GDPR düzenleyici uyumluluğu.
 
-3.  **Kurumsal AI Gateway Pilotu**:
-    *   **Hedef**: Semantik yönlendirme, maliyet takibi ve içerik denetimi sağlamak için tüm şirket içi LLM çağrılarını merkezi bir AI Gateway üzerinden toplamak.
-    *   **Kapsam**: 1 Çözüm Mimarı, 2 Platform/SRE Mühendisi.
-    *   **Başarı Kriterleri**: İsteklerde %100 görünürlük, < 15ms ek gecikme maliyeti.
+### Proje 3: AI Gateway Pilotu
+- **Hedef**: Tüm LLM çağrılarını maliyetleri ve içeriği izlemek üzere merkezi bir **Gateway** üzerinden yönlendirmek.
+- **Ekibin Kapsamı**: Mimari Uzman, Operasyonlar.
+- **Süre & Kilometre Taşları**: A1 (Çözüm seçimi), A2 (Dağıtım), A3 (Uygulama entegrasyonu).
+- **Başarı Kriterleri**: Tüm isteklerin %100 görünürlüğü, token başına maliyetin kontrol altında tutulması.
+- **Riskler**: Ek gecikme, gateway sağlayıcısına bağımlılık.
+
+## 🏢 Gerçek Dünya Projeleri Ölçekleniyor
+
+1. **MUFG Bank (Rasyonalizasyon)** :
+   - **Proje**: Küresel operasyonel akışların standartlaştırılması için Ontology-grounded AI (Amazon Neptune/Bedrock).
+   - **Sonuç**: Süreç belgelendirme süresinde %90 azalma (11 günden 1 güne). [Referans: AWS Database Blog](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
+
+2. **Netflix (Ölçeklenebilir Mimari)** :
+   - **Proje**: Stratum Resource Tuner (Otomatik Right-Sizing).
+   - **Sonuç**: Konteyner kaynaklarının otomatik optimize edilmesiyle çalıştırma maliyetlerinde keskin düşüş. [Referans: Netflix Tech Blog](https://netflixtechblog.medium.com/netflix-stratum-media-processing-automated-container-right-sizing-ddf9aa68a801)
+
+3. **Capital One (Veri & Agentic AI)** :
+   - **Proje**: Kod üzerinde güvenilir akıl yürütme için ajan sistemlerinin dağıtımı.
+   - **Sonuç**: FinRT gibi araçlarla yazılım yaşam döngüsünde güvenliğin endüstriyelleştirilmesi. [Referans: Capital One Tech](https://medium.com/capital-one-tech/advancing-safe-agentic-ai-asks-symposium-highlights-bbba40b19784)
+
+4. **Dynata (Geliştirici Augmentasyonu)** :
+   - **Proje**: Kiro IDE ile birleştirilmiş AI-DLC metodolojisi.
+   - **Sonuç**: Jira/Confluence belgelendirmesi ile kod arasındaki sıkı entegrasyon sayesinde karmaşık özelliklerin 1 sprintte teslimi (önceden 4 sprint). [Referans: AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/how-dynata-scaled-ai-across-the-development-lifecycle-with-ai-dlc-and-kiro-ide/)
 
 ---
 
-## 🏢 Ölçeklenmiş Gerçek Projeler ve Kamuoyu Vaka Analizleri
-
-1.  **MUFG Bank (Rasyonelleştirme)**:
-    *   **Proje**: Küresel iş süreçlerinin standardizasyonu ve akış şeması üretimi için ontolojiye dayalı yapay zeka (Amazon Neptune & Bedrock).
-    *   **Ölçülebilir Sonuç**: Dokümantasyon hazırlama sürelerinde **%90 azalma** (11 iş gününden yalnızca 1 güne indi). [Referans: AWS Database Blog](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
-
-2.  **Netflix (Evrimsel Mimari)**:
-    *   **Proje**: Stratum Resource Tuner (Büyük ölçekte otomatik konteyner boyutlandırma).
-    *   **Ölçülebilir Sonuç**: Binlerce mikroserviste CPU ve bellek tahsislerinin sürekli ve otonom optimize edilmesi, gereksiz kaynak ayırma maliyetlerini ortadan kaldırdı. [Referans: Netflix Tech Blog](https://netflixtechblog.medium.com/netflix-stratum-media-processing-automated-container-right-sizing-ddf9aa68a801)
-
-3.  **Capital One (Veri ve Ajanik Yapay Zeka)**:
-    *   **Proje**: Kaynak kod üzerinde deterministik ve güvenilir akıl yürütme için üretimde çalışan ajan sürüleri (*FinRT*).
-    *   **Ölçülebilir Sonuç**: Bankacılık yazılım teslim döngüsünde otomatik güvenlik taramalarının ve zafiyet tespitinin endüstriyel standart haline getirilmesi. [Referans: Capital One Tech](https://medium.com/capital-one-tech/advancing-safe-agentic-ai-asks-symposium-highlights-bbba40b19784)
-
-4.  **Dynata (Artırılmış Geliştirici)**:
-    *   **Proje**: Dağıtık ekiplerde Kiro IDE ortamıyla entegre AI-DLC metodolojisinin benimsenmesi.
-    *   **Ölçülebilir Sonuç**: Proje dokümantasyonu (Jira/Confluence) ile kaynak kod arasındaki gerçek zamanlı bağlamsal entegrasyon sayesinde karmaşık özelliklerin **4 sprint yerine 1 sprintte** teslim edilmesi. [Referans: AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/how-dynata-scaled-ai-across-the-development-lifecycle-with-ai-dlc-and-kiro-ide/)
-
----
-
-*Bu hafta ekiplerimiz için açık soru: Yarınki temel mühendislik katma değerimizin artık kod yazmakta değil; kodu üreten ve denetleyen ajanları yönetmekte, doğrulamakta ve yönlendirmekte yattığını kabul etmeye hazır mıyız?*
+**💬 Tartışmayı başlatmak için soru:** Yarının katma değerimizin, kodu yazan ve doğrulanmasını sağlayan ajanları koordine etme yeteneğinde olup olmadığını kabul etmeye hazır mıyız?

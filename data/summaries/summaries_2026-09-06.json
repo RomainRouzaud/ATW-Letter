@@ -1,0 +1,369 @@
+[
+  {
+    "title": "Hybrid cloud orchestration: Modernizing on-premises infrastructure management with AWS",
+    "link": "https://aws.amazon.com/blogs/architecture/hybrid-cloud-orchestration-modernizing-on-premises-infrastructure-management-with-aws/",
+    "published": "Tue, 01 Sep 2026 14:01:10 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "This post demonstrates how to build a hybrid cloud orchestration solution that manages distributed on-premises infrastructure at scale using AWS serverless technologies. If you manage geographically dispersed data centers with thousands of servers that require bare-metal configuration, deployment, and ongoing lifecycle management, this solution provides centralized control while maintaining on-premises execution. Many of these environments also need the Kubernetes control plane itself to stay on-premises. This can be for data sovereignty, regulatory, or policy reasons, or because the network to AWS is disconnected, disrupted, intermittent, or limited (DDIL). Amazon EKS Anywhere runs the entire cluster on your own hardware, and this solution orchestrates it at scale from AWS. For on-premises workloads that can use a managed Amazon Elastic Kubernetes Service (Amazon EKS) control plane in the cloud, Amazon EKS Hybrid Nodes is the recommended approach. In Part 1 of this series, you’ll learn the core architecture patterns for building an event-driven orchestration engine using AWS Lambda , AWS Step Functions , and Amazon DynamoDB . With this foundation, you can automate server lifecycle management through vendor-agnostic APIs, deploy EKS Anywhere clusters consistently across sites, and establish centralized observability for your entire infrastructure. In subsequent posts, we walk through the implementation with code examples, deployment templates, and detailed workflows for server and cluster management. The challenge: Managing distributed on-premises infrastructure at scale Managing distributed on-premises infrastructure at scale presents these challenges: Inconsistency across locations : Different hardware vendors, network architectures, and compliance requirements lead sites to develop their own procedures. The same Kubernetes cluster deployment can produce different results at each site, such as the cluster version installed or the set of add-ons enabled. Without centralized orchestration, identical operations succeed at some locations but fail at others. Manual lifecycle bottlenecks : The infrastructure lifecycle spans multiple layers requiring manual intervention. Hardware operations include BIOS configuration, firmware updates, and power management. OS operations cover installation and patching. Kubernetes operations encompass cluster creation, version upgrades, and scaling. Application operations involve deployment and maintenance. While manageable for individual servers, these processes become overwhelming bottlenecks when multiplied across thousands of geographically distributed machines. Fragmented visibility : When management tools operate independently at each site, aggregating data across the entire environment becomes challenging. Operators struggle to answer enterprise-wide questions: How many servers are running outdated firmware? Which clusters are approaching capacity? Without centralized observability, identifying issues and planning capacity requires manual investigation across multiple locations. Scalability limitations : Orchestration tools designed for a single data center encounter fundamental limitations at enterprise scale. Coordination mechanisms that work for dozens of servers fail when managing thousands. State synchronization becomes unreliable. Maintenance windows that are straightforward for a single site become logistical challenges across hundreds of locations. Core technologies for hybrid orchestration To address these operational challenges, four core technologies work together to deliver centralized orchestration with distributed execution: Hybrid connectivity : Secure network connectivity between AWS and on-premises sites forms the foundation for centralized orchestration. AWS Direct Connect provides dedicated private connections, while AWS Site-to-Site VPN offers encrypted tunnels over the internet. This connectivity allows AWS services running in your virtual private cloud (VPC) to coordinate lifecycle operations with on-premises infrastructure. AWS architecture stack: The AWS serverless stack along with Amazon EventBridge sets the foundation for an event-driven orchestration engine. Additional compute services include AWS CodeBuild for build processes, AWS Batch for long-running jobs, and AWS Systems Manager for on-premises tasks. These services provide a framework that can handle different execution runtimes while AWS manages the underlying infrastructure. Redfish APIs : Redfish (a standard protocol for hardware management developed by the DMTF) delivers vendor-agnostic APIs for hardware management, allowing standardized control of bare-metal servers. Through Redfish, BIOS configuration, firmware updates, power management, and health monitoring operations are executed across diverse hardware environments. Amazon EKS Anywhere: EKS Anywhere creates and operates Kubernetes clusters on your own infrastructure, using the same Amazon EKS Distro that powers Amazon EKS in the ",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Cet article est extrêmement pertinent pour un Architecte d'Entreprise dans le secteur bancaire européen. Il traite directement de l'orchestration de cloud hybride et de la gestion d'infrastructures on-premises à grande échelle, tout en adressant des contraintes majeures du secteur financier telles que la souveraineté des données, la conformité réglementaire et la résilience face aux déconnexions réseau. L'utilisation de patterns modernes (Serverless, EKS Anywhere, architectures événementielles) offre des réponses concrètes aux défis de standardisation et de scalabilité des grands groupes.",
+      "summary": "Cet article présente une architecture d'orchestration hybride permettant de gérer à l'échelle des infrastructures physiques locales grâce aux services Serverless d'AWS comme Lambda et Step Functions. Il propose des solutions concrètes, notamment via Amazon EKS Anywhere, pour répondre aux exigences strictes de souveraineté des données et de conformité réglementaire souvent imposées aux banques européennes. Enfin, il détaille comment standardiser le cycle de vie des serveurs et le déploiement de clusters Kubernetes tout en éliminant les silos opérationnels et le manque de visibilité centralisée.",
+      "key_concepts": [
+        "Hybrid Cloud",
+        "Enterprise Architecture",
+        "EKS Anywhere",
+        "Serverless Orchestration",
+        "Data Sovereignty",
+        "Regulatory Compliance",
+        "Infrastructure as Code",
+        "Scalability"
+      ]
+    }
+  },
+  {
+    "title": "MCP went stateless: Is your AWS MCP server deployment well-architected?",
+    "link": "https://aws.amazon.com/blogs/architecture/mcp-went-stateless-is-your-aws-mcp-server-deployment-well-architected/",
+    "published": "Tue, 01 Sep 2026 13:09:19 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "On July 28, 2026, MCP published its largest revision since launch , making the protocol core stateless and bringing remote MCP servers into alignment with AWS Well-Architected Framework best practices. The initialize handshake is gone, and so is the Mcp-Session-Id header that clients had to echo on every later request. Every request now carries its own protocol version and client context. A client’s first message can be the actual tool call, and any server instance can respond to it. If your MCP server was built for the session-based protocol, the sticky sessions, shared session stores, and custom observability plumbing it required are no longer necessary. If you run behind Amazon Bedrock AgentCore Gateway , protocol management and backward compatibility are handled for you. This post is for teams managing the full deployment stack themselves. If a client wants to know what a server supports before calling it, a new server/discover method returns the supported protocol versions, capabilities, and identity in a single response. Servers must implement it per the MCP 2026-07-28 specification , but calling it is optional for the client. This matters on AWS because the old design fought horizontal scaling. A session lived on whichever instance issued it. Running more than one instance meant either pinning clients with sticky routing or externalizing session state to a shared store. Both were correct for that protocol. With the new protocol, neither is required. This post maps the MCP 2026-07-28 specification against the Well-Architected Agentic AI Lens and recommends migrating, because the new protocol achieves natively what the old one could only achieve through compensating infrastructure. One thing to settle up front, because it drives everything else: stateless describes the protocol, not your application. Stateful use cases still work. Think of it as a coat check. Under the old protocol the server was a valet who remembered your face, which meant you had to keep dealing with that same valet and nobody else could help you. Now you get a numbered ticket, and any attendant can serve you because the ticket carries the reference. When a server needs continuity across calls, a tool returns an identifier for the stored state. The model includes that identifier on the calls that follow. The state stays in your datastore. The model carries only the key. This is ordinary REST discipline. It has an advantage over the old model. The identifier sits in the model’s context rather than hidden in a header. The model can reason about it and thread it across tools. What changes in your architecture The following table compares the deployment patterns the session-based protocol required against the patterns the stateless core now supports. Before (session-based) After (2026-07-28 stateless) Elastic Load Balancing Application Load Balancer (ALB) stickiness so each session reaches the same instance. Plain round-robin. Delete the stickiness configuration. Session state in Amazon DynamoDB or Amazon ElastiCache. No session store. Server-minted identifiers passed as tool arguments. Parse request bodies at the gateway to route by method. Route and throttle on the Mcp-Method and Mcp-Name headers. AWS Lambda required workarounds for the stateful handshake. AWS Lambda is a natural fit. Request in, response out. Refetch tool lists per session. No caching story. Cache with ttlMs and cacheScope , the protocol’s built-in freshness fields. Bolt-on tracing per implementation. Proprietary protocol logging channel. W3C Trace Context in _meta for distributed tracing. stderr or OpenTelemetry for logging. Protocol logging is deprecated. Rely on stream resumption ( Last-Event-ID ) for broken responses. Make tools idempotent. Clients re-issue broken calls. Don’t delete yet if you serve 2025-era clients . The 2026-07-28 spec includes a backward-compatible lane that preserves session semantics for older clients. Your ALB stickiness rules and session store (DynamoDB/ElastiCache) must remain in place until you stop serving pre-2026-07-28 clients. Action: Instrument your gateway to log protocol version per request. Set a sunset date for the legacy lane and communicate it to client teams. Only decommission session infrastructure after traffic on the old version reaches zero. This guidance applies to session infrastructure built to compensate for the old protocol’s requirements. Managed hosts that offer session features by design for specific use cases are not in scope. One behavioral change to plan for. Servers can no longer push a request to a client mid-call, which is how confirmations, sampling, and root queries used to work over a held-open stream. The spec replaces that pattern with Multi Round-Trip Requests (MRTR) . A server that needs input returns an input_required result containing an inputRequests map. This map holds elicitations, sampling calls, or root queries, and an opaque requestState token. The client fulfills the requests, then re-sends ",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Cet article est hautement pertinent pour un Architecte d'Entreprise dans le secteur bancaire car il traite de l'évolution du Model Context Protocol (MCP) vers un modèle sans état (stateless). Cette mise à jour simplifie considérablement l'architecture de déploiement des agents d'IA sur AWS en éliminant le besoin de sessions persistantes (sticky sessions) ou de bases de données de session partagées. Elle s'aligne directement avec nos exigences de scalabilité horizontale, de résilience et d'excellence opérationnelle (AWS Well-Architected Framework) indispensables pour nos plateformes d'IA d'entreprise.",
+      "summary": "L'article présente la mise à jour majeure du Model Context Protocol (MCP) du 28 juillet 2026, qui rend le protocole de base entièrement 'stateless' en supprimant l'étape d'initialisation et les en-têtes de session. Ce changement architectural permet d'éliminer les mécanismes complexes de sessions collantes (sticky sessions) ou de stockage d'état partagé sur AWS, facilitant ainsi la scalabilité horizontale via un simple routage round-robin. Désormais, chaque requête porte son propre contexte, ce qui simplifie l'intégration des architectures d'IA agentique tout en respectant les meilleures pratiques du framework AWS Well-Architected.",
+      "key_concepts": [
+        "Model Context Protocol (MCP)",
+        "Stateless Architecture",
+        "AWS Well-Architected",
+        "Scalability",
+        "Agentic AI",
+        "Amazon Bedrock",
+        "Enterprise Architecture",
+        "Cloud Design Patterns"
+      ]
+    }
+  },
+  {
+    "title": "The Lifecycle of LLM-as-a-Judge: Building, Aligning, and Monitoring at scale",
+    "link": "https://netflixtechblog.medium.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508?source=rss-c3aeaf49d8a4------2",
+    "published": "Fri, 04 Sep 2026 16:01:02 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "By Emma Yanyang Kong , JJ Tan , Ishan Gupta , Lars Olds , Claire Campbell , David Fagnan , Ratna Kavuri , Rohan Gosain , Veli Balin , Minsu Jang , Louis Garcia Introduction Any team generating text with an LLM at scale hits the same problem. You cannot evaluate everything manually. You don't know which outputs are great, which are mediocre, and which are harmful, because you simply cannot read them all. The standard solution is LLM-as-a-Judge , a second model that scores the first model’s output as a proxy for human raters. It is fast, cheap, and easy to deploy. However, it introduces a new and critical question: Who evaluates the evaluator? Furthermore, if the judge drifts, quietly degrading and starting to approve bad output, nothing downstream will flag it. This post is about how we solve that problem, by building, aligning, and continuously monitoring LLM judges so they stay trustworthy over time. Our core principle is simple: An LLM judge must never operate alone. It has to be anchored in human judgment. We keep a human-in-the-loop (HITL) at every phase of the lifecycle. Humans define what “good” means, create the labeled benchmark datasets to train and validate the judge, monitor its behavior while it runs in the system, and review and approve any updates before they’re rolled out. We believe: A reliable LLM judge is not a static artifact. It has a lifecycle. It needs to be built against trusted human labels, aligned with human preference and reasoning, run under human-set policy, and maintained as the data and usage pattern shift. Each of these stages has human owners. In the sections below, we walk through these four phases, the key design decisions in each, and the lessons we’d share with a team building their own LLM judge, using one concrete task as our running example: recommendation explanations. A recommendation explanation is a short natural-language message that accompanies a recommended item, and it shapes how users perceive and trust a recommender system. In our work, an explanation is human-readable evidence for why a title was recommended based on what the member has previously watched, shown on the title’s detail page, which is the screen a member reaches by selecting a title from the homepage. We focus on similarity-based explanations, which connect a recommended title to one reference title the member has interacted with via shared attributes such as genre and tone. For example, A funny, heartfelt holiday romance about love and new beginnings, much like “My Secret Santa.” Quality matters here because a misleading or poorly grounded explanation erodes the very trust the explanation is meant to build. Everything that follows comes out of a series of controlled, user-facing online experiments we ran on the explanation feature, including a month-long experiment on the Netflix mobile app. In these tests we used an LLM to generate explanations, hundreds of thousands a week across a constantly changing catalog. Manually reviewing them at this scale isn’t feasible, so we deployed a second LLM to evaluate them. What counts as a good explanation is specific to our task. However, the way we build, align, and monitor the LLM judge for evaluating explanations should be reusable and generalizable across different tasks. The Lifecycle at a Glance Figure 1 summarizes the four phases of our LLM-judge lifecycle and the data flow connecting them. Figure 1. The four-phase lifecycle of an LLM judge, and the data that flows between the phases. We start with Birth: Benchmark Data Creation , where human experts craft hard or near-boundary examples and human raters label them with pass/fail decisions and written rationales. We augment this with LLM-generated gray-area examples to build a richer benchmark dataset. Next, in the second phase of Training: LLM Judge Development , we tune the LLM judge to align with human labels and rationales from the Birth phase, using self-reflection to identify mismatches between the judge and humans, and updating the rubrics based on those mismatches and anchor examples. We iterate in this phase until our metrics show that the judge is sufficiently aligned with human raters. In the third phase, Deployment , we integrate the judge into the explanation generation system as both a gate and a critic. The LLM generator writes explanations, and the LLM judge scores them and either passes them through or blocks them and supplies a rationale that the generator can use for self-refinement and retries. Passed explanations are served to members, and low-quality explanations are gated. Finally, in the last phase, HITL Alignment & Drift Monitoring , we keep the judge aligned with humans over time. “Human-in-the-loop” here means a person is directly involved in the decision, not just reviewing outcomes after the fact. We benchmark the judge against trained raters, and a human approves every change before it is rolled out to the system. During each test we sampled a set of explanations each ",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "En tant qu'Architecte d'Entreprise dans le secteur bancaire, la gouvernance, la fiabilité et la conformité réglementaire des systèmes d'IA générative (GenAI) sont des priorités critiques. Ce retour d'expérience de Netflix sur le pattern 'LLM-as-a-Judge' et l'approche 'Human-in-the-Loop' (HITL) propose une méthodologie d'architecture rigoureuse et hautement scalable pour surveiller et aligner les modèles en production. Bien que l'exemple traite de recommandation de médias, les principes de surveillance des dérives, de validation de la qualité et d'auditabilité s'appliquent directement aux exigences de notre industrie (ex: explications de décisions de crédit, conformité KYC, assistance client).",
+      "summary": "Cet article présente la méthodologie de Netflix pour déployer et maintenir à l'échelle un système d'évaluation automatisé basé sur le concept de 'LLM-as-a-Judge'. Face à l'impossibilité d'évaluer manuellement des volumes massifs de textes générés par l'IA, cette approche utilise un second modèle comme évaluateur, tout en le maintenant ancré dans le jugement humain (Human-in-the-Loop). Le cycle de vie décrit détaille comment aligner, valider et surveiller en continu cet évaluateur afin de prévenir toute dérive comportementale et de garantir la confiance des utilisateurs finaux.",
+      "key_concepts": [
+        "LLM-as-a-Judge",
+        "Human-in-the-Loop",
+        "Gouvernance de l'IA",
+        "Monitoring de modèle",
+        "Alignement",
+        "Scalabilité",
+        "Dérive de modèle"
+      ]
+    }
+  },
+  {
+    "title": "Running Apache Spark experiments in my sleep (and on a plane)",
+    "link": "https://netflixtechblog.medium.com/running-apache-spark-experiments-in-my-sleep-and-on-a-plane-588816b6b5f8?source=rss-c3aeaf49d8a4------2",
+    "published": "Mon, 31 Aug 2026 09:01:03 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "By Prashanth Gedde Narayanaswamy As one of Netflix’s largest and critical data pipelines, member-sessionizer consolidates tens of billions of hourly client events, encompassing user taps, playbacks, and engagement signals, into individual viewing sessions per profile. A quick two-week tuning effort spiraled into two months when standard approaches hit a wall. Because the failures only happened at full production scale, each test took hours, limiting me to just three or four attempts daily. The turning point was changing the goal: instead of trying to speed up a single run, I built a way to run and monitor multiple tests at once and track every result. That mindset led to an unconventional setup: kicking off five Spark jobs at once and monitoring them over spotty inflight Wi-Fi during a day-long trip home, while cloud servers handled the actual heavy lifting. This post covers how I set up that loop, along with the Spark bottlenecks and memory quirks I uncovered along the way. The Scale Dilemma: Small Samples Don’t Catch Scale Bugs Standard engineering wisdom says that you should isolate bugs on small datasets to iterate quickly. That works for standard software bugs, but it fails completely for big data performance bottlenecks. While upgrading our sessionization pipeline from a legacy logging architecture to a modern platform, the new job hit critical failures, including executor Out-Of-Memory (OOM) errors, severe shuffle spillage, and thousands of stage retries. None of these issues could be reproduced using sampled data. The failures only triggered at full production scale because of data skew: an idle Netflix tab left streaming overnight generates tens of thousands of telemetry events, while a typical session only produces a handful. A standard 1% sample misses these extreme long-tail sessions entirely. To catch the real bugs, every test run had to execute against a full hour of unsampled production data, along with all the deployment overhead that came with it. The Strategy: Branch-Driven Isolation The biggest win came from a feature in Dataflow , Netflix’s command-line tool for building, testing, and deploying data pipelines. It supports branch-driven development : our workflows run on Maestro ( Netflix’s workflow orchestrator), which schedules and executes the jobs, and they already use a sanitized branch name (the ${dataflow.sanitizedbranch} placeholder). So if I push a branch like pgn/cap-experiment , then the deployed workflow, its tables, and its run namespace all get tagged with that branch name. This eliminates collisions with team members or between my own concurrent runs. With that isolation in place, the model was simple: one branch is one independent experiment . I parameterized the scheduler (cap size, shuffle partitions, heavy-device threshold, feature flags) and gave each variant its own branch and output table. Instead of queuing five sequential tests over 10 hours, I fired off five variants simultaneously against the same time window. Total execution time dropped from the sum of all runs to just the length of the single slowest job. Managing per-branch tables added zero overhead. Dataflow provisions and updates tables automatically from declared schemas without manual DDL. Whenever I modified the event bag structure between experiments, the table schema updated seamlessly, no CREATE TABLE or ALTER TABLE required. The only real constraint was cluster contention. Because these heavy Spark jobs shared resources with the rest of the company, peak hours sometimes limited me to two concurrent runs instead of five. But even running two or three jobs in parallel was a massive improvement over single-threaded debugging. The key takeaway: don’t focus on making a single multi-hour run faster, build a setup where you can run many experiments simultaneously without them stepping on each other. While the previous chart shows the time savings, the architecture that enables this isolation looks like below: How an AI Agent Helped Running five parallel experiments gets messy fast. Tracking instance IDs, configs, memory spills, and stage failures across variants makes it easy to lose track. This is where an AI agent stepped in, not to write clever code, but to handle operational grunt work. I described variants in plain English, and the agent updated scheduler configs, deployed to the branch, triggered jobs, and polled metrics. Once complete, it compared spill and failure counts across variants in a summary table, allowing me to ask, “Which run is closest to OOM-free at peak load?” and get an immediate answer. The value wasn’t deep Spark expertise, but operational memory. It turned tedious Spark UI cross-checks into a single prompt. Eventually, I packaged this workflow into a reusable agent skill (.agents/skills/sandbox-deploy-and-run/) run via /sandbox-deploy-and-run <module> <scheduler-file> [PARAM=value]. It handles the full lifecycle—preflight, deploy, background polling, auto-diagnostics, and re-entra",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Bien que l'article provienne du secteur du divertissement (Netflix), les défis techniques liés à la scalabilité d'Apache Spark, au traitement de données massives (Big Data) et à la gestion du 'data skew' (déséquilibre des données) sont extrêmement pertinents pour l'architecture d'entreprise bancaire (notamment pour la conformité, la détection de fraude et la gestion des risques). Les solutions méthodologiques proposées pour tester à l'échelle de production s'appliquent directement à nos environnements cloud.",
+      "summary": "L'article présente un retour d'expérience sur la résolution de goulots d'étranglement de performance et d'erreurs de mémoire (OOM) au sein d'un pipeline Apache Spark à très grande échelle. Face à l'impossibilité de reproduire ces anomalies sur des données échantillonnées à cause du 'data skew', l'auteur a développé une méthodologie de tests concurrents isolés par branche. Cette approche permet de lancer simultanément plusieurs configurations sur des données réelles de production, optimisant ainsi le temps de cycle de développement. Ce retour d'expérience offre des clés précieuses pour la robustesse et la scalabilité des architectures de données bancaires complexes.",
+      "key_concepts": [
+        "Apache Spark",
+        "Big Data",
+        "Scalabilité",
+        "Data Skew",
+        "Méthodologies de test",
+        "Cloud Computing",
+        "Pipeline de données",
+        "Retour d'expérience"
+      ]
+    }
+  },
+  {
+    "title": "Introducing context-aware vulnerability discovery and remediation with Cloudflare Managed Defense and OpenAI Daybreak models",
+    "link": "https://blog.cloudflare.com/vulnerability-discovery-remediation/",
+    "published": "Thu, 03 Sep 2026 21:03:02 GMT",
+    "source": "Cloudflare Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Your scanner just flagged 4,000 new vulnerabilities, 78 of them critical. Which one do you fix first? To answer that question, Cloudflare is announcing early access to Vulnerability Discovery and Remediation, now part of Cloudflare Managed Defense . Vulnerability Discovery and Remediation is a new, invitation-only Cloudflare service that helps customers detect and mitigate vulnerabilities in their codebases. Through the OpenAI Daybreak Defense Network , we use OpenAI Daybreak models, including GPT-5.6 Cyber, for reconnaissance, hunting, and validation against codebases that you authorize us to access. If we detect a vulnerability, we will then propose solutions to you, automatically checking each proposed patch and any accompanying proposed mitigation before presenting them for review. Importantly, you are in the driver’s seat: while we may propose code patches and other mitigations, you decide whether they are implemented. Choosing what to fix first has always been hard. It's getting harder. Large language models can now surface weaknesses across a codebase in minutes , which means the number of findings keeps climbing. But the real problem is speed. Attackers can use AI to accelerate parts of vulnerability discovery and exploitation, giving security teams and developers less time to decide what matters and act on it. Imagine that your scanner tells you there's a vulnerability in a handler. It doesn't tell you whether that code is deployed. It doesn't tell you whether anyone is actually hitting that route, what security activity surrounds it, or what controls you already have in place. You have to prioritize the finding without evidence of its production exposure or the protections already in place. This is where we can help. With our global network, we can see which routes are active, how much traffic they carry, and what security events surround them. When customers enable Vulnerability Discovery and Remediation with Web Application Firewall (WAF), we can also see what rules are already applied and are actively blocking attacks. That context turns a generic finding into a specific priority: this vulnerability is in code that's live, on a route that's heavily used, with recent attack activity and no existing protection. And we can help you mitigate that vulnerability by proposing custom WAF mitigations and code patches tailored to your systems. If this sounds familiar, it should. In “Build your own vulnerability harness” , we described the model-agnostic pipeline we use to scan Cloudflare's fleet, adversarially validate every finding, and turn raw model output into fixes engineers can trust. That internal system is one pillar of Vulnerability Discovery and Remediation. The harness gave us a way to find bugs at fleet scale. Vulnerability Discovery and Remediation brings that discovery process to the code the customer authorizes us to inspect, then connects the findings to production traffic, security events, and the edge controls that can act on them. This diagram provides an overview of our process, which we explain in more detail below. Adding context to a vulnerability harness Our solution works across Cloudflare Workers and proxied applications. The process of detecting vulnerabilities begins with the collection of a traffic and security data snapshot from Web Assets and WAF . The snapshot shows which routes are active, how much traffic they receive, and whether recent security events are associated with them. For instance, a path exhibiting a high volume of detection triggers may also be considered critical for security context purposes. Web Assets and WAF itself serve as the first and second pillar of Vulnerability Discovery and Remediation respectively. Next, we use source code vulnerability analysis to identify potential weaknesses in code. But that analysis does not show which routes reach it, how much traffic those routes receive, whether they receive suspicious requests, or which protections already apply. We treat routes carrying a high volume of requests as hot paths. Source code deployed to these routes undergoes stricter security profiling. Together, these signals provide evidence about how the API is used and where a vulnerability may be exposed. For Workers, we retrieve the most recent source version of the Worker and its configured routes to identify the endpoints the Worker serves. Next, we match the Worker's routes to Web Assets and request metadata from Workers Observability , tying the exact source under review to the endpoints it handles in production. This collected network context stays available throughout the investigation, allowing agents to pull it when they need it. Our vulnerability harness then starts up. It begins by using the Reconnaissance agent to map request paths to the parts of the codebase that handle them. Reconnaissance uses that map to send hunter agents into specific sections of the customer-authorized code, where they look for vulnerabilities and pull in relevan",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Cet article est extrêmement pertinent pour un Architecte d'Entreprise dans le secteur bancaire, car il aborde la gestion des vulnérabilités à grande échelle (vulnerability fatigue), un défi majeur de cybersécurité et de conformité. L'approche combinant l'analyse de code par IA (LLM) et la télémétrie réseau en temps réel (WAF) permet une priorisation intelligente et contextuelle des risques. De plus, l'automatisation de la remédiation (propositions de patchs de code et de règles de filtrage) s'intègre parfaitement dans une démarche DevSecOps moderne visant la résilience opérationnelle.",
+      "summary": "Cloudflare introduit un service innovant de détection et de remédiation des vulnérabilités assisté par les modèles d'IA d'OpenAI pour analyser les bases de code. La force de cette solution réside dans sa capacité à croiser les failles détectées avec le trafic réseau réel et les règles WAF actives, permettant ainsi de prioriser les menaces véritablement exposées en production. Le système propose ensuite des correctifs de code et des configurations de sécurité personnalisés, tout en garantissant que les équipes de développement conservent le contrôle final de leur déploiement. Pour une grande banque, cette technologie offre une perspective prometteuse pour accélérer les cycles de correction face à des cyberattaques de plus en plus automatisées.",
+      "key_concepts": [
+        "Cybersécurité",
+        "Gestion des vulnérabilités",
+        "Intelligence Artificielle",
+        "LLM",
+        "WAF",
+        "DevSecOps",
+        "Cloud Security",
+        "Remédiation automatisée"
+      ]
+    }
+  },
+  {
+    "title": "How we could save petabytes of cache storage with Zstandard and Pingora",
+    "link": "https://blog.cloudflare.com/cache-transcoding/",
+    "published": "Tue, 01 Sep 2026 12:59:00 GMT",
+    "source": "Cloudflare Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Memory costs are increasing dramatically. Both RAM and hard disk drive prices have exploded over the past year. At Cloudflare, we run several massively distributed storage products (including our famous CDN) that rely on making efficient use of the memory we have deployed so we can continue to serve all of our customers. With this in mind, we prototyped a way to expand effective cache capacity. By encoding eligible assets with Zstandard inside Pingora , the architecture trades a minor CPU increase for significant storage and cross-data center bandwidth savings. We have been prototyping a system called Cache Transcoding, which I built during my internship at Cloudflare as part of the 1.1.1.1 Intern Program . When an eligible response enters the cache, we encode it using Zstandard, or zstd, before writing it to disk. We keep that compressed form while the asset lives in the cache and moves between data centers via Tiered Cache , then decode it before serving the response to the client. In our initial testing, this encoding shrunk eligible assets to ⅓ of their original on-disk size on average. The estimated extra CPU cost in our origin-facing proxy was small, but that is the trade. A small increase in CPU gives Cloudflare petabytes of effective cache capacity and reduces the data transferred between our data centers. The encoding cost is paid once when an asset enters the cache. The storage and bandwidth savings continue every single time that asset is reused. What is Zstandard? Zstandard, or zstd, is a lossless compression algorithm developed by Yann Collet at Facebook and open sourced in 2016. Lossless means that after compressed data is decoded, every byte is identical to the original. We can change how an asset is represented on disk without changing the asset itself. Zstd is designed to balance compression ratio with speed. In our earlier browser compression testing , it compressed data 42% faster than Brotli while producing nearly the same file size, and produced files 11.3% smaller than gzip at a comparable speed. That balance matters because Cache Transcoding would touch a large amount of traffic, so both encoding and decoding need to stay fast. The prototype uses zstd level 3, giving us most of the compression benefit without turning cache fills into a CPU bottleneck. Cloudflare traditionally stores an asset using the content encoding supplied by its origin. If an origin sends an uncompressed response, we store those uncompressed bytes on disk and transfer them between data centers in the same form. Cache Transcoding adds compression inside the cache itself. Not everything is worth compressing Transcoding does not mean compressing everything. Images, video, and fonts are usually compressed already. In our traffic sample, this media slice represented 21.4% of requests but 63.3% of bytes. Compressing it again would burn CPU for nothing. Compressible text is different. HTML, JSON, CSS, and JavaScript represented 67.3% of requests and 22.3% of bytes. Within that text slice, approximately 71% arrived uncompressed with Content-Encoding unset and it compresses well. In our controlled test corpus, the eligible assets compressed by roughly 2.8 times. Encoding is more expensive per byte, but assets are served far more often than they are filled. By changing how assets are represented, existing hardware could store more customer content. Fewer bytes on disk mean each server can retain more objects. This increases cache density and reduces the likelihood that useful content is evicted because an uncompressed representation consumed more space than necessary. The smaller representation also helps as an asset moves through Tiered Cache because it reduces the data transferred between Cloudflare data centers, making backbone usage more efficient. Paying the compression cost once Compression is never free. Encoding and decoding both use CPU, so the important question is whether the byte savings are worth the processing cost. At zstd level 3 (often the default balance of speed and compression size output), our model kept the extra CPU cost to a few percent under the traffic and reuse assumptions we tested. We initially considered limiting transcoding to popular content, since hot assets are reused more, but it did not help. Decoding happens every time an asset is served, so limiting the feature to only the hottest content reduced the storage saving without cutting CPU by the same amount. The simpler policy performed better. Transcoding all eligible compressible text at or above 4 kibibytes (KiB) captured nearly all of the measured storage benefit, while remaining within the CPU budget. How Cache Transcoding works On a cache miss, our Pingora-based proxy encodes the body using zstd before writing it to disk. The cache metadata records that the stored representation is compressed and preserves the original content length. Before the response leaves the proxy, the body is decoded back to its original identity representati",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Ce retour d'expérience technique de Cloudflare est hautement pertinent pour un Architecte d'Entreprise dans le secteur bancaire. Il aborde des problématiques critiques de scalabilité, d'optimisation des coûts d'infrastructure (FinOps) et de réduction de la bande passante inter-data centers. L'utilisation combinée de Zstandard et Pingora pour le 'Cache Transcoding' offre des perspectives concrètes pour optimiser les architectures hybrides et cloud privées des grandes institutions financières qui manipulent d'importants volumes de données textuelles (APIs, JSON, HTML).",
+      "summary": "Cet article présente un retour d'expérience de Cloudflare sur l'optimisation de son stockage de cache en utilisant l'algorithme de compression sans perte Zstandard au sein de leur proxy Pingora. En compressant à la volée les fichiers textuels éligibles (comme le HTML, le JSON et le JavaScript) avant leur écriture sur disque, l'architecture échange une hausse marginale de l'usage CPU contre une réduction par trois de l'espace de stockage requis. Cette approche de 'Cache Transcoding' permet de réaliser des économies d'échelle massives sur le stockage et la bande passante entre les différents centres de données, sans impacter la fidélité des données restituées.",
+      "key_concepts": [
+        "Architecture distribuée",
+        "Cloud",
+        "FinOps",
+        "Zstandard",
+        "Pingora",
+        "Optimisation du cache",
+        "Scalabilité",
+        "Réduction de bande passante"
+      ]
+    }
+  },
+  {
+    "title": "How we make AI coding more cost efficient without sacrificing task quality",
+    "link": "https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/",
+    "published": "Wed, 02 Sep 2026 18:00:00 +0000",
+    "source": "GitHub Engineering",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Output quality is important when working with AI coding agents, but true efficiency comes from getting work done quickly, efficiently, and with the right context. That’s why token count of individual interactions alone isn’t a meaningful measure of efficiency. The goal shouldn’t be to use fewer tokens, but to tap into the right amount of context to move a task forward. A concise tool response can sometimes require additional calls or work if it leaves out information the agent needs, ultimately making the task slower and more expensive. That’s why we want to optimize for the outcome rather than the tool call. This post examines four changes in GitHub Copilot that put that principle into practice: Preserve useful context while reducing repetitive output. Remove formatting that adds no value to the task. Shorten instructions without changing useful behavior. Deliver completed background work without an extra retrieval step. Possible changes were evaluated offline using agentic coding benchmarks. The most promising changes were then validated through controlled online experiments before shipping. The examples in this post come from GitHub Copilot CLI. Multiple other Copilot products, such as the GitHub Copilot app and Copilot code review, use the same underlying harness and also become more efficient through these improvements. Figure 1: Four independent A/B experiments using the same AI-credit metric. The segments are shown together for comparison; their effects are not necessarily strictly additive. The local metric trap It’s common to shorten the output from each tool call as a way to reduce agent costs. RTK (Rust Token Killer) is a utility that shortens shell output before an agent reads it. We evaluated its effect on GitHub Copilot using our agentic coding benchmarks. In our harness and benchmark configuration, RTK shortened some responses, but when the omitted text mattered, the model sometimes reopened the original output or reran the command to recover what it needed. Those recovery steps added turns and carried more context forward. The individual tool response was shorter, but on average, the task used more tokens and took longer. We saved tokens locally and spent more globally. Figure 2: A shorter tool response can make the completed task more expensive when missing details force the agent to reread output, rerun commands, and carry more context forward. This result applies to the integration and workloads we tested, not to every RTK configuration or to output compression in general. This meant that tokens per tool call is the wrong objective. An efficiency change has to be evaluated across the complete task, from the user’s request through the final result. More useful was to look at what can we remove without making the model repeat work. Compress noise, preserve useful information The goal was to shorten repetitive output while preserving the context an agent needs to complete its task without retracing steps. Analysis of benchmark runs showed that install, build, test, and lint output often contains repetitive noise, while source-like output and arbitrary command results are more likely to contain the information an agent needs. That analysis informed a selective output compressor, informed in part by RTK and similar approaches. The prototype was evaluated on agentic coding benchmarks and a range of open source repositories, exercising their build, test, and lint systems. Early versions were too aggressive. They made the model repeat work or read the full saved output, increasing end-to-end cost and reducing task success. For example, we initially compressed git diff but removed that filter after benchmark tasks showed agents reopening the original output to recover missing information. Those early failures led to a three-part policy: Preserve source-like and arbitrary output. Commands such as cat , git diff , git show , and arbitrary scripts are returned unchanged. Reorganize search results without dropping content. Matches and file lists from tools such as grep can be grouped more efficiently while retaining every result. Compress repetitive noise selectively. Install, build, test, and progress output is compressed only when the savings are substantial. The shipped version emerged through repeated evaluation and refinement. It is conservative not because the goal was to build a conservative compressor, but because that is what the evaluations supported. When output is compressed, the agent can still retrieve the complete original through a direct recovery path. Figure 3: The shipped compressor preserves source-like output, reorganizes search results without loss, and compresses only predictable repetitive noise while retaining the full original. That recovery path is both a safety mechanism and an evaluation signal. We tracked whether the agent opened the saved original, reran commands, repeated exploration, narrowed its searches, or took additional turns. Frequent recovery would indicate that",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Cet article est hautement pertinent pour un Architecte d'Entreprise car il aborde l'optimisation des coûts et de l'efficacité des agents d'IA (ici GitHub Copilot), un sujet crucial pour la scalabilité des outils de développement au sein d'un grand groupe. L'analyse met en garde contre les pièges de l'optimisation locale (réduction des tokens par appel) au détriment de l'optimisation globale (coût total de la tâche), ce qui résonne fortement avec les principes d'architecture système et de FinOps.",
+      "summary": "L'article présente des optimisations apportées à GitHub Copilot pour réduire le coût des agents de codage IA sans en dégrader la qualité. Il démontre que la réduction locale des tokens par appel d'outil (via compression par exemple) peut s'avérer contre-productive si elle force l'IA à relancer des commandes pour récupérer le contexte manquant. En se basant sur des tests A/B et des benchmarks, GitHub a mis en œuvre quatre changements majeurs, tels que la compression du bruit et la suppression du formatage inutile, pour optimiser le coût global d'une tâche complète.",
+      "key_concepts": [
+        "IA générative",
+        "Optimisation des coûts",
+        "Agents d'IA",
+        "GitHub Copilot",
+        "Token Efficiency",
+        "Architecture logicielle",
+        "Benchmarks",
+        "FinOps IA"
+      ]
+    }
+  },
+  {
+    "title": "Bliki: Paracelsus Maxim",
+    "link": "https://martinfowler.com/bliki/ParacelsusMaxim.html",
+    "published": "2026-09-02T18:03:00-04:00",
+    "source": "Martin Fowler",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "The difference between a medicine and a poison is dosage. Often we talk about certain habits, in programming or life, are good or\n  bad. But few things are simple binaries. Some vary with context: reading a\n  book is a good thing sitting in my garden, but not while driving my car. But\n  another variable is dosage: a little pain-killer salves my headache, but too\n  much will kill me. The importance of dosage was noticed by a 16th century Swiss physician\n  called Paracelsus. His quote was originally in German “Alle Dinge sind Gift,\n  und nichts ist ohne Gift; allein die Dosis macht, dass ein Ding kein Gift\n  ist.” which ( according to\n  Wikipedia ) translates as “All things are poison, and nothing is without\n  poison; the dosage alone makes it so a thing is not a poison.” It's also known\n  as “The dose makes the poison” or if you prefer your sayings in Latin “dosis\n  sola facit venenum”. In programming, global data is a good example of the Paracelsus Maxim (as I\n  like to call it). A little global data, especially when immutable, can be a\n  handy way of propagating information that may needed anywhere in a program,\n  but it quickly becomes dangerous if there is a lot of it about. This kind of thing crops up in lots of places. So when thinking about when\n  things are good or bad, we should always ask “in what contexts” and “in what\n  doses”?",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 7,
+      "reason": "Bien que l'article soit court et de nature philosophique, il aborde un principe fondamental pour un Architecte d'Entreprise : le rejet du dogmatisme technologique et l'importance du compromis (trade-off). La maxime de Paracelse s'applique parfaitement aux choix d'architecture (comme l'usage des microservices, de la réplication de données ou de la centralisation), où une solution bénéfique à petite dose peut s'avérer toxique si elle est généralisée à l'excès.",
+      "summary": "L'article transpose la maxime médicale de Paracelse, 'c'est la dose qui fait le poison', au domaine de la conception logicielle. Martin Fowler illustre ce concept en prenant l'exemple des données globales, qui peuvent s'avérer utiles et inoffensives en quantité limitée mais catastrophiques lorsqu'elles prolifèrent. Il incite ainsi les architectes et développeurs à dépasser les jugements binaires sur les technologies pour toujours analyser le contexte d'usage et la mesure de leur implémentation.",
+      "key_concepts": [
+        "Méthodologie de conception",
+        "Prise de décision architecturale",
+        "Compromis technologiques (Trade-offs)",
+        "Contexte et Dosage",
+        "Données globales"
+      ]
+    }
+  },
+  {
+    "title": "An Accidental Blackboard",
+    "link": "https://martinfowler.com/articles/exploring-gen-ai/an-accidental-blackboard.html",
+    "published": "2026-09-02T10:45:00-04:00",
+    "source": "Martin Fowler",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "Giles Edwards-Alexander reports that during an\n      experiment to see how productive a team could be using fully agentic\n      engineering practices, the team accidentally prompted the agents into\n      creating a blackboard coordination system inside the git repository. more…",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article aborde l'ingénierie pilotée par des agents d'IA autonomes et l'émergence spontanée de patterns d'architecture (le modèle Blackboard) pour la coordination. Ce retour d'expérience technique issu du blog de Martin Fowler est hautement pertinent pour un architecte d'entreprise qui anticipe l'impact de l'IA générative sur les méthodologies de développement et l'architecture des systèmes de demain.",
+      "summary": "Cet article relate une expérience visant à évaluer la productivité d'une équipe de développement composée d'agents IA autonomes. De manière inattendue, ces agents ont collaboré en concevant d'eux-mêmes un système de coordination basé sur le pattern d'architecture 'Blackboard' directement au sein de leur dépôt Git. Ce retour d'expérience illustre le potentiel de l'ingénierie multi-agents et la manière dont des structures d'architecture complexes peuvent émerger spontanément pour résoudre des problèmes de synchronisation.",
+      "key_concepts": [
+        "Agentic Engineering",
+        "Blackboard Pattern",
+        "Multi-Agent Systems",
+        "Git",
+        "Software Architecture",
+        "Artificial Intelligence",
+        "Retour d'expérience"
+      ]
+    }
+  },
+  {
+    "title": "The digital grass isn’t greener. It isn’t grass.",
+    "link": "https://architectelevator.com/transformation/digital-grass-greener/",
+    "published": "2026-02-27T04:00:00+01:00",
+    "source": "Gregor Hohpe (Architect Elevator)",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "Don't project your constraints onto others who work differently.",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Gregor Hohpe est une référence incontournable en Architecture d'Entreprise. Le sujet traité, à savoir ne pas projeter ses propres contraintes historiques sur des modèles opérationnels modernes (comme le Cloud ou le DevOps), est au cœur des défis de transformation d'un grand groupe bancaire.",
+      "summary": "Cet article de Gregor Hohpe met en lumière un piège classique de la transformation numérique : la tendance à appliquer des contraintes et des processus traditionnels à des environnements technologiques modernes. L'auteur explique que le monde numérique ne fonctionne pas simplement selon des règles optimisées, mais selon un paradigme entièrement différent. Pour un architecte d'entreprise dans le secteur bancaire, ce texte est crucial pour adapter la gouvernance et éviter de brider l'innovation en appliquant des cadres méthodologiques 'legacy' au Cloud ou à l'agilité. Il invite à un changement profond de posture managériale et technique.",
+      "key_concepts": [
+        "Enterprise Architecture",
+        "Digital Transformation",
+        "Governance",
+        "Mindset Shift",
+        "Legacy Constraints",
+        "Methodology"
+      ]
+    }
+  },
+  {
+    "title": "Executive Impact = Logos × Pathos",
+    "link": "https://architectelevator.com/architecture/left-right-brain/",
+    "published": "2026-02-16T04:00:00+01:00",
+    "source": "Gregor Hohpe (Architect Elevator)",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "Engage your audience with facts: from structure to patterns to storyline.",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Gregor Hohpe est une référence incontournable en Architecture d'Entreprise. Cet article traite de la capacité à influencer et communiquer efficacement auprès des dirigeants (C-level), une compétence méthodologique essentielle pour un architecte senior devant faire adopter des stratégies technologiques et de transformation au sein d'un grand groupe bancaire.",
+      "summary": "Cet article traite de l'importance pour les architectes de savoir communiquer avec impact auprès des dirigeants en combinant la logique factuelle (Logos) et l'engagement émotionnel (Pathos). L'auteur y explique comment structurer ses arguments et utiliser des schémas narratifs pour transformer des faits techniques en histoires percutantes. Cette approche est indispensable pour aligner la direction générale sur les choix d'architecture stratégiques de l'entreprise.",
+      "key_concepts": [
+        "Architecture d'Entreprise",
+        "Communication",
+        "Influence Executive",
+        "Méthodologie",
+        "Storytelling",
+        "Alignement Métier-IT"
+      ]
+    }
+  },
+  {
+    "title": "The Pulse: tech companies move to open AI models",
+    "link": "https://newsletter.pragmaticengineer.com/p/the-pulse-tech-companies-move-to",
+    "published": "Thu, 03 Sep 2026 17:00:14 GMT",
+    "source": "Gergely Orosz (The Pragmatic Engineer)",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "The Pulse is a series covering events, insights, and trends within Big Tech and startups. Today, we cover: New trend: tech companies moving to open models. Uber, Pinterest, Stripe, Coinbase, Ramp, and AT&T are making large savings on their AI bills by dropping proprietary models and using smart model routing. Automatic software maintenance experiments by L… Read more",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Cet article traite de l'adoption de modèles d'IA ouverts et du 'smart model routing' par des acteurs majeurs de la tech et de la fintech (Stripe, Coinbase). Pour un Architecte d'Entreprise dans la banque, ces retours d'expérience sont cruciaux pour optimiser les coûts des initiatives d'IA, éviter le 'vendor lock-in' et concevoir des architectures hybrides et évolutives.",
+      "summary": "L'article met en avant une tendance forte où de grandes entreprises, notamment dans la fintech comme Stripe et Coinbase, migrent de modèles d'IA propriétaires vers des modèles open-source. En utilisant des stratégies d'aiguillage intelligent ('smart model routing'), elles parviennent à réduire drastiquement leurs coûts opérationnels liés à l'IA. Pour un groupe bancaire, ce retour d'expérience offre des clés architecturales pour concilier performance technologique, souveraineté des données et efficacité budgétaire.",
+      "key_concepts": [
+        "Modèles d'IA ouverts",
+        "Smart model routing",
+        "Optimisation des coûts",
+        "Fintech",
+        "Architecture d'entreprise",
+        "Souveraineté technologique"
+      ]
+    }
+  },
+  {
+    "title": "Using a VM to Contain an AI Agent",
+    "link": "https://www.schneier.com/blog/archives/2026/09/using-a-vm-to-contain-an-ai-agent.html",
+    "published": "2026-09-04T16:31:38Z",
+    "source": "Bruce Schneier",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "It won’t work : My suspicion was that GPT 5.6-Cyber would succeed, but the frequency and manner of its success removed all doubt. We have to reassess sandboxing quality for capable AI agents, and in general the software stack with which they interact. An off-the-shelf VM is not enough to contain a modern, cyber-capable AI agent. There is simply too much attack surface. Even innocuous features (like running with a display) add extra, exploitable attack surface.",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Cet article est hautement pertinent pour un Architecte d'Entreprise dans le secteur bancaire car il traite de la sécurité et du sandboxing des agents IA, un sujet critique face à l'essor des cas d'usage de l'IA générative dans des environnements réglementés. Bruce Schneier y remet en question l'efficacité des machines virtuelles traditionnelles pour contenir des agents cyber-capables.",
+      "summary": "L'auteur Bruce Schneier soutient que l'utilisation de machines virtuelles (VM) standard est insuffisante pour confiner les agents IA modernes dotés de capacités cybernétiques. La surface d'attaque offerte par les configurations classiques, y compris des fonctionnalités mineures comme la gestion de l'affichage, s'avère trop exposée et exploitable. Il appelle à une réévaluation complète de la qualité du sandboxing et des couches logicielles en interaction directe avec ces agents. Ce constat impose aux architectes d'entreprise de concevoir des environnements d'exécution hautement sécurisés et spécifiques pour l'IA.",
+      "key_concepts": [
+        "Cybersécurité",
+        "Agent IA",
+        "Machine Virtuelle",
+        "Sandboxing",
+        "Surface d'attaque",
+        "Sécurité de l'IA"
+      ]
+    }
+  },
+  {
+    "title": "Google Mantis: An Agentic Vulnerability Scanning Harness for Reducing False Positives",
+    "link": "https://www.infoq.com/news/2026/09/google-mantis-vulnerability-scan/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+    "published": "Sun, 06 Sep 2026 12:00:00 GMT",
+    "source": "InfoQ Architecture & Design",
+    "category": "Research & Advanced Computer Science",
+    "content": "Google has open-sourced Mantis, an AI-agent framework designed to automate the software vulnerability lifecycle, from identifying and validating vulnerabilities to reproducing and fixing them. Google says it developed Mantis to address the high rate of false positives and hallucinated vulnerabilities produced by conventional AI-powered code scanning. By Sergio De Simone",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "En tant qu'Architecte d'Entreprise dans le secteur bancaire, la cybersécurité et l'intégration de l'IA (notamment les agents autonomes) dans le cycle de développement (DevSecOps) sont des priorités stratégiques. Cet outil de Google aborde directement la réduction des faux positifs, un défi majeur pour l'efficacité opérationnelle de nos équipes de sécurité.",
+      "summary": "Google a publié en open source Mantis, un framework d'agents IA conçu pour automatiser le cycle de vie des vulnérabilités logicielles, de la détection à la correction. Cet outil vise spécifiquement à réduire le taux élevé de faux positifs et d'hallucinations générés par les scanners de code classiques basés sur l'IA. Pour une grande banque, cette approche permet d'optimiser la chaîne DevSecOps et de sécuriser les développements à grande échelle.",
+      "key_concepts": [
+        "Agentic AI",
+        "Cybersecurity",
+        "DevSecOps",
+        "Vulnerability Automation",
+        "False Positives",
+        "Open Source"
+      ]
+    }
+  },
+  {
+    "title": "Presentation: A Few Predicted Talks From QConAI 2030",
+    "link": "https://www.infoq.com/presentations/ai-predictions-2030/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+    "published": "Sat, 05 Sep 2026 11:00:00 GMT",
+    "source": "InfoQ Architecture & Design",
+    "category": "Research & Advanced Computer Science",
+    "content": "Meryem Arik discusses her predictions for software engineering in 2030. She explains how token spend management, parallel agent infrastructure, and non-technical builders will reshape IT. She shares insights on agent-driven vendor decisions, upcoming regulatory hurdles, and why software engineers must pivot from pure coding skills toward product leadership and multi-agent coordination. By Meryem Arik",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Cet article traite directement de l'évolution de l'IA (multi-agents, gestion des coûts de tokens) et de son impact sur la gouvernance IT, l'architecture d'entreprise et la réglementation. Ces sujets sont hautement stratégiques pour un Architecte d'Entreprise dans le secteur bancaire en pleine transformation numérique.",
+      "summary": "Cet article présente des prévisions majeures pour l'ingénierie logicielle à l'horizon 2030, centrées sur l'essor des infrastructures multi-agents et la gestion des coûts associés (tokens). Il souligne la transition nécessaire des développeurs d'un rôle de codeur pur vers celui de leader de produit et d'orchestrateur de systèmes IA. Enfin, il aborde les défis réglementaires à venir et l'impact des créateurs non-techniques sur la structure traditionnelle des départements informatiques.",
+      "key_concepts": [
+        "Intelligence Artificielle",
+        "Systèmes Multi-Agents",
+        "Architecture d'Entreprise",
+        "Réglementation",
+        "Gouvernance IT",
+        "FinOps"
+      ]
+    }
+  },
+  {
+    "title": "Advancing AI fluency at Capital One",
+    "link": "https://medium.com/capital-one-tech/advancing-ai-fluency-at-capital-one-2388f75e0139?source=rss----3db3a67cb648---4",
+    "published": "Tue, 11 Aug 2026 15:12:03 GMT",
+    "source": "Capital One Tech",
+    "category": "Financial Services & FinTech",
+    "content": "Capital One is raising the bar on AI fluency by making it a fundamental part of how we operate. At Capital One, we sought early on to operate like a bank that a technology company would build—modernizing our data ecosystem, going all in on the cloud and building an in-house engineering workforce. That deep investment has set us up to thrive with AI at enterprise scale today. As we continue to build at the forefront of technology and AI, sustaining an edge requires more than just deploying off-the-shelf models. Because at Capital One, we don’t just use AI—we build AI. Delivering proprietary AI solutions across the enterprise requires investing deeply in the people who architect, customize and build with them. That’s why our enterprise-wide emphasis on AI fluency isn’t an ad-hoc training program. It is a fundamental part of how we operate, innovate and push the boundaries of what’s possible for our business and our more than 100 million customers. AI skill building at enterprise scale Building on nearly a decade of insights from internal learning platforms and initiatives like Tech College—which offers hundreds of courses and offerings on topics like AI, machine learning, data, cloud engineering and beyond—this year we launched a dynamic, enterprise-wide AI learning hub to over 60,000 Capital One associates. More than a static content library, the platform meets associates where they are, whether that means building foundational AI literacy, mastering advanced workflows or getting training for specialized tools purpose-fit for their domains. We believe AI fluency shouldn’t be treated as a side-of-desk exercise or an isolated science project; it must be a shared capability across the entire company. This is especially true for our engineers and developers. AI coding tools have redefined what high-performance software development looks like. By leveraging advanced AI capabilities to help streamline “run-the-engine” tasks, our engineers are more free to focus on complex systems thinking, architecture decisions and creative problem-solving. Learning at the speed of the industry If learning competes with delivery, learning will often lose. We purposely design programs and initiatives where AI experimentation, learning and upskilling are built into routines and backed by dedicated time. To help our teams stay on the forefront of technology and AI skills, we partner with leading AI research labs like Google and Anthropic, providing hands-on training with frontier models, tools and workflows directly to our technologists. Recently, we launched our most intensive engineering learning initiative to date: a month-long agentic coding program. It brought together over 10,000 engineers for a live learning session. From there, weekly time was dedicated to more hands-on learning, workshops and real-world coding challenges. Engineers weren’t just watching static demonstrations, but had the opportunity to write code against actual enterprise technical challenges. We continue to expand the program to advanced technical domains and ways of working for everyone involved in software development, including topics like the agentic developer experience, multi-agent orchestration and token efficiency. A culture driven by a growth mindset The deeper shift we’re driving isn’t programmatic, but emblematic of the broader growth mindset across the Capital One culture. We don’t view learning and delivery as competing priorities. Instead, we drive change from both the top down and bottom up by giving teams both dedicated time to experiment on their own and providing structured support and programming, including leadership support and advocacy to help foster growth. At Capital One, AI innovation, intellectual curiosity and a growth mindset are woven into how we build software, develop products and serve our millions of customers. When an engineer deepens their agentic coding skills, that capability flows directly into faster releases, sharper products and more resilient systems. The learning and the work are not competing, but complementary. The organizations that thrive in the AI era won’t be defined simply by the tools, use cases or experiences they build. They’ll be sustained by a culture of invention, innovation, curiosity and nonstop pursuit of reimagining what is possible with technology for the benefit of all of their customers and associates. Learn more about tech at Capital One Explore our proprietary AI solutions . Discover tech careers at Capital One . Read more from our technologists on our tech blog . Originally published at https://www.capitalone.com . DISCLOSURE STATEMENT: © 2026 Capital One. Opinions are those of the individual author and are not necessarily those of Capital One. Unless noted otherwise, Capital One is not affiliated with, nor endorsed by, any third parties mentioned and is not responsible for the content or privacy policies of any linked third-party sites. Any trademarks and other intellectual property used or",
+    "fetch_date": "2026-09-06",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Ce retour d'expérience provient directement d'un pair du secteur bancaire (Capital One) reconnu pour sa maturité technologique. L'article aborde l'acculturation à l'IA à l'échelle de l'entreprise (60 000 collaborateurs) et la transformation des pratiques de développement d'ingénierie (codage agentique pour 10 000 ingénieurs), ce qui est crucial pour un Architecte d'Entreprise pilotant la transformation numérique et l'adoption de l'IA générative.",
+      "summary": "Capital One détaille sa stratégie d'acculturation et de montée en compétences sur l'intelligence artificielle à l'échelle globale de ses 60 000 collaborateurs. S'appuyant sur son infrastructure cloud et sa plateforme interne 'Tech College', la banque a lancé un hub d'apprentissage dynamique et noué des partenariats avec des leaders comme Google et Anthropic. Un programme intensif sur le codage agentique a notamment réuni 10 000 développeurs pour travailler sur des défis techniques réels de l'entreprise. Cette démarche vise à automatiser les tâches de développement répétitives pour permettre aux ingénieurs de se concentrer sur la conception de systèmes et les choix d'architecture.",
+      "key_concepts": [
+        "Banque",
+        "Intelligence Artificielle",
+        "Acculturation IA",
+        "Codage Agentique",
+        "Productivité Développeur",
+        "Architecture Logicielle",
+        "Cloud",
+        "Formation à l'échelle"
+      ]
+    }
+  }
+]

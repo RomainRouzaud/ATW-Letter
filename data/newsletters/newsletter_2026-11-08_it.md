@@ -1,15 +1,14 @@
-# **🚀 IA Agentica, Cloud Ibrido & Razionalizzazione: La Rassegna Strategica che Ridefinisce le Nostre Architetture**
+# 🚀 IA Agentica, Cloud Ibrido & Razionalizzazione: La Rassegna Strategica che Ridefinisce le Nostre Architetture
 
 **Questa settimana, la rassegna tecnologica mette in evidenza avanzamenti significativi in materia di IA agentica, razionalizzazione del SI e architetture scalabili.** Tra la gestione dei costi degli agenti autonomi, la standardizzazione dei processi aziendali tramite ontologia e l’emergere degli IDE agentici, le sfide di produttività, governance e resilienza non sono mai state così critiche per le grandi imprese.
 
 I feedback di Netflix, GitHub, AWS e Capital One illustrano una tendenza chiara: **l’IA non è più un semplice strumento di automazione, ma un attore centrale dei nostri sistemi**, che richiede una ridefinizione dei processi, delle architetture e delle competenze.
 
 ---
----
 
-## **1. 🔄 Razionalizzazione & Semplificazione del SI**
+## 1. 🔄 Razionalizzazione & Semplificazione del SI
 
-### **L’IA come leva di standardizzazione dei processi**
+### L’IA come leva di standardizzazione dei processi
 Le grandi organizzazioni bancarie e industriali si trovano spesso ad affrontare una **frammentazione dei processi aziendali** dovuta a una crescita decentralizzata. MUFG Bank ha risolto questa sfida implementando una soluzione di **IA basata su ontologie** accoppiata ad Amazon Neptune e Bedrock. Risultato: una riduzione del **90% del tempo di sviluppo** delle procedure operative (passando da 11 a 1 giorno/uomo), garantendo al contempo una standardizzazione coerente su scala globale.
 → [Leggi l’articolo](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
@@ -19,7 +18,7 @@ Le grandi organizzazioni bancarie e industriali si trovano spesso ad affrontare 
 - **ROI immediato**: La riduzione dei costi di documentazione e formazione è un argomento chiave per le direzioni finanziarie.
 
 ---
-### **La fine dei runbook obsoleti: verso un’osservabilità agentica**
+### La fine dei runbook obsoleti: verso un’osservabilità agentica
 L’accelerazione dello sviluppo tramite IA rende i **runbook manuali obsoleti** ancor prima del loro aggiornamento. Sourcegraph propone un approccio radicale: utilizzare strumenti di **ricerca semantica profonda** e il **protocollo MCP (Model Context Protocol)** per ancorare la gestione degli incidenti direttamente nel codice sorgente attuale.
 → [Leggi l’articolo](https://sourcegraph.com/blog/sre-runbooks-ai-driven-development)
 
@@ -29,7 +28,7 @@ L’accelerazione dello sviluppo tramite IA rende i **runbook manuali obsoleti**
 - **Adattamento agli agenti**: I sistemi devono essere progettati per **lettori automatizzati** (robot/IA) piuttosto che per esseri umani.
 
 ---
-### **Cloud Sovereignty & Post-Quantum: le nuove frontiere della cybersicurezza**
+### Cloud Sovereignty & Post-Quantum: le nuove frontiere della cybersicurezza
 Cloudflare introduce una soluzione di **gestione delle chiavi geograficamente ristrette** utilizzando la **crittografia post-quantistica (PQ GeoKey Manager)**. Questa innovazione risponde al bisogno di **sovranità dei dati**, garantendo che la decrittazione avvenga solo su server situati in zone geografiche autorizzate.
 → [Leggi l’articolo](https://blog.cloudflare.com/post-quantum-geo-key-manager/)
 
@@ -39,7 +38,7 @@ Cloudflare introduce una soluzione di **gestione delle chiavi geograficamente ri
 - **Riduzione dei rischi di supply chain**: Controllo rigoroso dei terzi di fiducia.
 
 ---
-### **FinOps IA: misurare il vero costo degli agenti autonomi**
+### FinOps IA: misurare il vero costo degli agenti autonomi
 GitHub Engineering dimostra che **ridurre localmente i token per chiamata di strumento** può rivelarsi controproducente se costringe l’IA a rilanciare comandi per recuperare il contesto mancante. Il loro approccio olistico (compressione del rumore, eliminazione della formattazione inutile) ottimizza il **costo globale di un task** senza sacrificare la qualità.
 → [Leggi l’articolo](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)
 
@@ -49,11 +48,10 @@ GitHub Engineering dimostra che **ridurre localmente i token per chiamata di str
 - **Allineamento con le direzioni finanziarie**: I CFO richiedono metriche actionable per giustificare gli investimenti in IA.
 
 ---
----
 
-## **2. 🏗️ Architettura Scalabile & Ingegneria del Software**
+## 2. 🏗️ Architettura Scalabile & Ingegneria del Software
 
-### **Le architetture "Agent-first": ripensare le fondamenta del SI**
+### Le architetture "Agent-first": ripensare le fondamenta del SI
 Microsoft Azure sottolinea che le **applicazioni agentiche** (in grado di agire in loop continuo senza intervento umano) richiedono un’infrastruttura dedicata. La loro visione con **Azure Foundry e Entra Agent ID** mira a portare alle architetture degli agenti il rigore e la conformità richiesti dalle grandi imprese.
 → [Leggi l’articolo](https://azure.microsoft.com/en-us/blog/designing-agent-first-platforms-what-changes-when-agents-do-the-work/)
 
@@ -63,7 +61,7 @@ Microsoft Azure sottolinea che le **applicazioni agentiche** (in grado di agire 
 - **Tracciabilità delle decisioni**: Ogni azione di un agente deve essere auditata e reversibile.
 
 ---
-### **La deriva della resilienza: quando i diagrammi di architettura mentono**
+### La deriva della resilienza: quando i diagrammi di architettura mentono
 Azure mette in luce il fenomeno del **"resilience drift"**: i cambiamenti operativi continui rendono obsoleti i diagrammi teorici e reintroducono **single point of failure**. La resilienza deve essere trattata come una **proprietà dinamica**, misurata e validata in continuo.
 → [Leggi l’articolo](https://azure.microsoft.com/en-us/blog/your-architecture-diagram-is-not-your-resilience/)
 
@@ -73,7 +71,7 @@ Azure mette in luce il fenomeno del **"resilience drift"**: i cambiamenti operat
 - **Continuità operativa**: La tolleranza ai guasti deve estendersi ai servizi di IA.
 
 ---
-### **Multi-Region Resilience: l’arte dell’orchestrazione ibrida**
+### Multi-Region Resilience: l’arte dell’orchestrazione ibrida
 AWS Architecture Blog propone un’architettura **active-active multi-regioni** per le risorse CloudFormation personalizzate, con **lock distribuiti basati su DynamoDB Global Tables** per prevenire esecuzioni duplicate e garantire un failover automatizzato.
 → [Leggi l’articolo](https://aws.amazon.com/blogs/architecture/building-multi-Region-resiliency-for-AWS-CloudFormation-custom-resource-deployment/)
 
@@ -83,7 +81,7 @@ AWS Architecture Blog propone un’architettura **active-active multi-regioni** 
 - **Semplicità operativa**: I team devono poter testare e validare i piani di ripristino senza complessità eccessiva.
 
 ---
-### **Oracle Database su AWS: la migrazione ibrida sotto controllo**
+### Oracle Database su AWS: la migrazione ibrida sotto controllo
 AWS dettaglia come implementare un’**Oracle Database 19c altamente disponibile** su Amazon Elastic VMware Service (EVS) con **Amazon FSx for NetApp ONTAP** come storage NFS. La soluzione consente di mantenere il tooling VMware esistente beneficiando di **latenze infra-millisecondo** e di un **piano di ripristino attività (PRA) inter-regioni**.
 → [Leggi l’articolo](https://aws.amazon.com/blogs/architecture/architect-highly-available-oracle-database-on-amazon-evs-and-fsx-for-ontap/)
 
@@ -93,11 +91,10 @@ AWS dettaglia come implementare un’**Oracle Database 19c altamente disponibile
 - **Costi controllati**: L’ottimizzazione dello storage e dei backup riduce i costi operativi.
 
 ---
----
 
-## **3. 🧠 Data & Agentic AI**
+## 3. 🧠 Data & Agentic AI
 
-### **GraphRAG: l’IA agentica al servizio della conformità bancaria**
+### GraphRAG: l’IA agentica al servizio della conformità bancaria
 Neo4j dimostra come i **database orientati ai grafi** permettano di visualizzare reti complesse di frode finanziaria. Il loro strumento **Linkurious Enterprise**, accoppiato ad Amazon Neptune, accelera le indagini AML (Anti-Money Laundering) fino a **10 volte**, fornendo una visione olistica delle relazioni tra entità.
 → [Leggi l’articolo](https://aws.amazon.com/blogs/database/intuitive-risk-investigation-with-amazon-neptune-and-linkurious-enterprise/)
 
@@ -107,7 +104,7 @@ Neo4j dimostra come i **database orientati ai grafi** permettano di visualizzare
 - **Scalabilità**: I grafi permettono di gestire **petabyte di dati** senza perdita di performance.
 
 ---
-### **Text-to-SQL & Metadata Enrichment: democratizzare l’accesso ai dati**
+### Text-to-SQL & Metadata Enrichment: democratizzare l’accesso ai dati
 IBM watsonx.data Intelligence trasforma tabelle di database grezze in **asset semanticamente ricchi** grazie all’arricchimento dei metadati. La loro soluzione consente di interrogare i dati in linguaggio naturale tramite un’API FastAPI, garantendo al contempo la governance.
 → [Leggi l’articolo](https://medium.com/ibm-data-ai/ibm-watsonx-data-intelligence-metadata-enrichment-text-to-sql-bf03eef1451b)
 
@@ -117,7 +114,7 @@ IBM watsonx.data Intelligence trasforma tabelle di database grezze in **asset se
 - **Conformità**: I metadati arricchiti permettono di tracciare l’origine dei dati.
 
 ---
-### **LLM-as-a-Judge: l’auto-valutazione su larga scala**
+### LLM-as-a-Judge: l’auto-valutazione su larga scala
 Netflix ha implementato un sistema di valutazione automatizzato basato sul concetto di **"LLM-as-a-Judge"**, dove un secondo modello giudica la qualità delle uscite di un primo modello. Il loro approccio combina **Human-in-the-loop** e **monitoraggio continuo** per evitare la deriva dei modelli.
 → [Leggi l’articolo](https://netflixtechblog.medium.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508)
 
@@ -127,7 +124,7 @@ Netflix ha implementato un sistema di valutazione automatizzato basato sul conce
 - **Riduzione dei costi**: Meno dipendenza dagli esperti di business per la validazione.
 
 ---
-### **AML Investigations: seguire il denaro oltre gli alert**
+### AML Investigations: seguire il denaro oltre gli alert
 Neo4j spiega come i **knowledge graph** permettano di ricostruire reti di riciclaggio di denaro come l’**Azerbaijani Laundromat**, impossibili da rilevare con sistemi tradizionali. Il loro approccio trasforma i dati transazionali in **intelligence contestuale**.
 → [Leggi l’articolo](https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/)
 
@@ -136,9 +133,9 @@ Neo4j spiega come i **knowledge graph** permettano di ricostruire reti di ricicl
 - **Riduzione dei falsi positivi**: I grafi permettono di contestualizzare gli alert.
 - **Collaborazione inter-funzionale**: I team di conformità e data science lavorano sugli stessi dati.
 
-## **4. 💻 Agente Sviluppatore & Sviluppatore Aumentato**
+## 4. 💻 Agente Sviluppatore & Sviluppatore Aumentato
 
-### **GitHub Copilot SDK per Java: l’IA nell’IDE aziendale**
+### GitHub Copilot SDK per Java: l’IA nell’IDE aziendale
 GitHub ha lanciato un **SDK Java** per integrare Copilot in applicazioni enterprise, con supporto per **BYOK (Bring Your Own Key)** per utilizzare modelli ospitati su Azure, Anthropic o altri endpoint. Progettato per il Java moderno (Jakarta EE 11, Spring), sfrutta i **thread virtuali** per garantire la scalabilità.
 → [Leggi l’articolo](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)
 
@@ -148,7 +145,7 @@ GitHub ha lanciato un **SDK Java** per integrare Copilot in applicazioni enterpr
 - **Scalabilità**: I thread virtuali permettono di gestire migliaia di richieste simultanee.
 
 ---
-### **Claude Code: la revisione del codice nell’era dell’IA**
+### Claude Code: la revisione del codice nell’era dell’IA
 Il team di **Claude Code** condivide la sua metodologia per gestire la revisione del codice generato da agenti ad alto volume. Il loro approccio si basa su:
 - **Una copertura di test rigorosa** per minimizzare le regressioni.
 - **Un targeting umano strategico** per le aree ad alto rischio.
@@ -160,7 +157,7 @@ Il team di **Claude Code** condivide la sua metodologia per gestire la revisione
 - **Cultura ingegneristica**: Gli sviluppatori devono imparare a supervisionare l’IA.
 
 ---
-### **JetBrains Air Governance: controllare gli agenti nell’IDE**
+### JetBrains Air Governance: controllare gli agenti nell’IDE
 JetBrains lancia **Air Governance**, una piattaforma per supervisionare l’uso degli agenti IA (Claude, Codex) negli IDE. Permette di:
 - Definire **politiche di accesso** (quali modelli sono autorizzati).
 - Gestire i **budget** (costo per sviluppatore).
@@ -173,7 +170,7 @@ JetBrains lancia **Air Governance**, una piattaforma per supervisionare l’uso 
 - **Allineamento con i processi DevOps**: Gli agenti devono integrarsi nei pipeline CI/CD.
 
 ---
-### **Qodo’s Software Map: mappare le dipendenze per revisioni più efficaci**
+### Qodo’s Software Map: mappare le dipendenze per revisioni più efficaci
 Qodo introduce una **vista dinamica delle dipendenze** tra servizi, permettendo di identificare:
 - Le **aree di rischio** prima di un deployment.
 - I **cluster di problemi** rilevati durante le revisioni del codice.
@@ -185,7 +182,7 @@ Qodo introduce una **vista dinamica delle dipendenze** tra servizi, permettendo 
 - **Collaborazione inter-team**: PO, dev e ops condividono la stessa visione.
 
 ---
-### **Agentic Skill Decay: l’IA minaccia l’expertise tecnica?**
+### Agentic Skill Decay: l’IA minaccia l’expertise tecnica?
 Addy Osmani mette in guardia sul **"Skill Decay"**: se gli agenti IA aumentano la produttività immediata, rischiano di **erodere la comprensione profonda dei sistemi** da parte degli sviluppatori. Una dipendenza eccessiva dagli strumenti automatizzati potrebbe rendere complesso il debugging e la manutenzione.
 → [Leggi l’articolo](https://addyosmani.com/blog/agentic-skill-decay/)
 
@@ -195,7 +192,7 @@ Addy Osmani mette in guardia sul **"Skill Decay"**: se gli agenti IA aumentano l
 - **Equilibrio umano-IA**: L’IA deve assistere, non sostituire, il giudizio umano.
 
 ---
-### **Brownfield Agentic Engineering: modernizzare il legacy senza rompere tutto**
+### Brownfield Agentic Engineering: modernizzare il legacy senza rompere tutto
 Addy Osmani propone un approccio pragmatico per integrare agenti sviluppatori in **codebase legacy**. La chiave? Fornire un **contesto ricco** agli agenti (tramite RAG o indicizzazione precisa) per navigare in architetture documentate in modo obsoleto.
 → [Leggi l’articolo](https://addyosmani.com/blog/brownfield-agentic-engineering/)
 
@@ -205,7 +202,7 @@ Addy Osmani propone un approccio pragmatico per integrare agenti sviluppatori in
 - **Migrazione progressiva**: È necessario modernizzare senza interruzioni di servizio.
 
 ---
-### **Beyond the Hallucination: perché l’IA ha bisogno di matematica deterministica**
+### Beyond the Hallucination: perché l’IA ha bisogno di matematica deterministica
 Capital One dimostra che i modelli di IA, di natura probabilistica, **non possono essere utilizzati da soli** per calcoli finanziari che richiedono precisione assoluta. La loro architettura ibrida combina:
 - Uno **strato di scoperta tramite IA** (classificazione, NLP).
 - Uno **strato di calcolo deterministico** (aggregazioni, verifiche).
@@ -217,15 +214,14 @@ Capital One dimostra che i modelli di IA, di natura probabilistica, **non posson
 - **Architettura robusta**: L’IA non deve essere una black box per i business.
 
 ---
----
 
-## **5. 🏦 IA & Business Bancari: Retail, Asset Management & CIB**
+## 5. 🏦 IA & Business Bancari: Retail, Asset Management & CIB
 
 L’adozione dell’IA nelle istituzioni finanziarie supera ormai lo stadio dei dimostratori generici per radicarsi al cuore delle catene del valore dei tre pilastri bancari: **la Banca al Dettaglio (Retail Banking)**, **la Gestione Patrimoniale (Asset Management)** e **la Banca di Finanziamento e Investimento (Corporate & Investment Banking - CIB)**.
 
 ---
 
-### **A. Retail Banking: Dall’automazione di massa all’iper-personalizzazione in tempo reale**
+### A. Retail Banking: Dall’automazione di massa all’iper-personalizzazione in tempo reale
 
 Nella banca al dettaglio, l’enorme volumetria di transazioni e clienti impone una stretta convergenza tra modelli di IA probabilistici (LLM/SLM), motori di decisione deterministici e integrazione in tempo reale con il Core Banking.
 
@@ -243,7 +239,7 @@ Nella banca al dettaglio, l’enorme volumetria di transazioni e clienti impone 
 
 ---
 
-### **B. Asset Management: Dal segnale debole alla tesi d’investimento aumentata**
+### B. Asset Management: Dal segnale debole alla tesi d’investimento aumentata
 
 Nella gestione patrimoniale e di fortuna, l’IA agisce come amplificatore di intelligenza per i gestori di portafoglio e gli analisti finanziari di fronte a un’esplosione di dati non strutturati.
 
@@ -261,7 +257,7 @@ Nella gestione patrimoniale e di fortuna, l’IA agisce come amplificatore di in
 
 ---
 
-### **C. Corporate & Investment Banking (CIB): Automazione dei flussi complessi e modellazione dei rischi di mercato**
+### C. Corporate & Investment Banking (CIB): Automazione dei flussi complessi e modellazione dei rischi di mercato
 
 La banca di finanziamento e investimento si caratterizza per transazioni su misura, volumi titanici di contratti legali e necessità di calcolo intensivo in sala mercati.
 
@@ -282,15 +278,14 @@ La banca di finanziamento e investimento si caratterizza per transazioni su misu
    - *Impatto operativo*: Drastica riduzione delle penalità di regolamento sotto il regime europeo **CSDR** e fluidificazione delle operazioni di regolamento-consegna.
 
 ---
----
 
-## **📊 L’Infografica Tecnica della Settimana**
+## 📊 L’Infografica Tecnica della Settimana
 
 ![Bar chart, Agent B before the schema fix, 36 runs per model. Schema-valid output: 30 of 36 on Gemini 3.5 Flash, 36 of 36 on Gemini 3.8 Flash. Cases matching the oracle: 12 and 13 of 36. Mean field-match score: 0.40 for both.](https://cdn-images-1.medium.com/max/1024/1*JqF2NPBn5wFn8E5h6Y_Gag.png)
 
 **Analisi per un grande gruppo bancario:**
 
-### **Contesto & Architettura**
+### Contesto & Architettura
 Questa infografica proviene da un articolo di **Google Cloud** sull’evaluazione dei modelli di IA ([link](https://medium.com/google-cloud/a-new-model-is-not-an-upgrade-until-your-evals-say-so-3bdd72d1d97e)). Confronta le performance di due modelli (Gemini 3.5 Flash e 3.8 Flash) prima e dopo una correzione dello schema.
 
 - **Componenti chiave**:
@@ -299,7 +294,7 @@ Questa infografica proviene da un articolo di **Google Cloud** sull’evaluazion
   - **Oracle**: Una verità di riferimento per misurare la precisione.
   - **Mean field-match score**: Metrica di corrispondenza tra le uscite e l’oracolo.
 
-### **Sfide per i nostri progetti**
+### Sfide per i nostri progetti
 1. **Affidabilità delle uscite IA**:
    - I modelli di IA generano spesso dati **non conformi agli schemi di business** (es: JSON malformati, campi mancanti).
    - **Soluzione**: Integrare **guardrail deterministici** (Pydantic, JSON Schema) prima di qualsiasi utilizzo in produzione.
@@ -316,26 +311,26 @@ Questa infografica proviene da un articolo di **Google Cloud** sull’evaluazion
    - Le chiamate ripetute all’IA per correggere errori di schema **aumentano i costi**.
    - **Ottimizzazione**: Pre-validazioni locali prima dell’invio al modello.
 
-### **Insegnamenti operativi**
+### Insegnamenti operativi
 - **Non fidarsi ciecamente dei LLM**: Validare sempre le uscite con **test deterministici**.
 - **Automatizzare l’evaluazione**: Utilizzare **pipeline CI/CD** per testare i modelli prima del deployment.
 - **Formare i team**: Gli sviluppatori devono comprendere i **limiti dei modelli** e le **best practice di validazione**.
 
-## **🗺️ La Mappa Strategica (Wardley Map) della Settimana**
+## 🗺️ La Mappa Strategica (Wardley Map) della Settimana
 
 ![Wardley Map - A good enough map](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdDK7_kvC0fkbYJNouIDIUHo0yfvBugq5bKMmUxavEs3YKYzMNHZok1ibhTtU4jGlaRGeElExA0dVfmajAKTQHNdZJFaQbzx3RgYnMX3z2I0q9KX5ITL5ViB6f6LoXYv2aCslodOxxKJXmZdq0EeL6TBFMWUO-frYqS-M3UDfMe5JgLiodljA1Rg/w400-h145/map04.png)
 
 **Fonte**: [Simon Wardley - A good enough map](https://blog.gardeviance.org/2024/02/a-good-enough-map.html)
 
-### **Analisi strategica per un grande gruppo bancario**
+### Analisi strategica per un grande gruppo bancario
 
-#### **1. Catena del valore (asse verticale)**
+#### 1. Catena del valore (asse verticale)
 - **Utente finale**: Necessità di **processi aziendali standardizzati** e **conformi**.
 - **Processo aziendale**: Standardizzazione delle procedure (es: KYC, AML).
 - **Strumenti & Piattaforme**: Soluzioni di IA (Amazon Bedrock, watsonx.data).
 - **Infrastruttura**: Cloud (AWS, GCP, Azure), database (Neptune, FSx for ONTAP).
 
-#### **2. Evoluzione dei componenti (asse orizzontale)**
+#### 2. Evoluzione dei componenti (asse orizzontale)
 | **Componente**              | **Posizione sull’asse** | **Strategia raccomandata**                          |
 |-----------------------------|-------------------------|----------------------------------------------------|
 | **Processo aziendale**      | Prodotto → Commodità    | Automatizzare con l’IA (es: MUFG Bank).            |
@@ -344,7 +339,7 @@ Questa infografica proviene da un articolo di **Google Cloud** sull’evaluazion
 | **Cloud Infrastructure**    | Commodità               | Scegliere provider sovrani (GCP, IBM).             |
 | **Osservabilità**           | Prodotto → Commodità    | Utilizzare OpenTelemetry e strumenti come Instana.  |
 
-#### **3. Mosse strategiche**
+#### 3. Mosse strategiche
 - **Commoditizzazione dell’inferenza**:
   I modelli LLM stanno diventando **commodities** (es: Bedrock, Vertex AI). Le banche devono concentrarsi sull’**orchestrazione** e sulla **governance**, non sull’addestramento dei modelli.
 
@@ -354,7 +349,7 @@ Questa infografica proviene da un articolo di **Google Cloud** sull’evaluazion
 - **Gestione delle dipendenze**:
   I team devono evitare di **reinventare la ruota** e privilegiare soluzioni gestite (es: watsonx.data per il Text-to-SQL).
 
-#### **4. Opportunità per il Cloud (GCP/IBM Cloud)**
+#### 4. Opportunità per il Cloud (GCP/IBM Cloud)
 - **IBM Cloud**:
   - **watsonx.data** per la governance dei dati.
   - **OpenShift** per i workload ibridi.
@@ -362,14 +357,14 @@ Questa infografica proviene da un articolo di **Google Cloud** sull’evaluazion
   - **Vertex AI** per il deployment di agenti.
   - **BigQuery** per l’analisi dei log di IA.
 
-#### **5. Inerzie organizzative da superare**
+#### 5. Inerzie organizzative da superare
 - **Resistenza al cambiamento**: I team di business spesso preferiscono i **runbook manuali**.
 - **Complessità delle architetture legacy**: I sistemi monolitici frenano l’adozione dell’IA.
 - **Mancanza di competenze**: I data engineer devono sviluppare skills su **grafi e ontologie**.
 
-## **🚀 Progetti Pilota da Avviare entro 3 Mesi**
+## 🚀 Progetti Pilota da Avviare entro 3 Mesi
 
-### **🔹 Progetto Pilota #1: Standardizzazione dei Processi Aziendali tramite Ontologia (Stile MUFG Bank)**
+### 🔹 Progetto Pilota #1: Standardizzazione dei Processi Aziendali tramite Ontologia (Stile MUFG Bank)
 **Obiettivo**:
 Validare che l’**ontologia aziendale + IA generativa** possa ridurre del **50% il tempo di sviluppo** delle procedure operative (es.: onboarding clienti, conformità AML) in un team di 10 persone.
 
@@ -406,7 +401,7 @@ Validare che l’**ontologia aziendale + IA generativa** possa ridurre del **50%
   **Mitigazione**: Aggiungere un **livello di validazione umana** prima del deployment.
 
 ---
-### **🔹 Progetto Pilota #2: Agente Sviluppatore Sicuro in Ambiente Bancario (Stile Capital One)**
+### 🔹 Progetto Pilota #2: Agente Sviluppatore Sicuro in Ambiente Bancario (Stile Capital One)
 **Obiettivo**:
 Valutare l’impatto di un **IDE agentico (Claude Code/GitHub Copilot)** sulla produttività di un team di 10 sviluppatori, garantendo **sicurezza e conformità** del codice generato.
 
@@ -444,7 +439,7 @@ Valutare l’impatto di un **IDE agentico (Claude Code/GitHub Copilot)** sulla p
   **Mitigazione**: Organizzare **workshop di code review manuale** per validare gli output IA.
 
 ---
-### **🔹 Progetto Pilota #3: Observability GenAI con IBM Instana & OpenTelemetry**
+### 🔹 Progetto Pilota #3: Observability GenAI con IBM Instana & OpenTelemetry
 **Obiettivo**:
 Implementare una **soluzione di observability centrata sull’IA** per monitorare costi, performance e qualità delle chiamate LLM in un ambiente bancario.
 
@@ -480,7 +475,7 @@ Implementare una **soluzione di observability centrata sull’IA** per monitorar
   **Mitigazione**: Coinvolgere i **team FinOps e SRE** fin dalla progettazione.
 
 ---
-### **🔹 Progetto Pilota #4: Migrazione Ibrida Oracle Database verso AWS (con FSx for ONTAP)**
+### 🔹 Progetto Pilota #4: Migrazione Ibrida Oracle Database verso AWS (con FSx for ONTAP)
 **Obiettivo**:
 Validare la migrazione di un’**Oracle Database critica** verso AWS con **Amazon FSx for NetApp ONTAP**, garantendo **zero interruzioni di servizio** e una **riduzione dei costi del 20%**.
 
@@ -516,7 +511,7 @@ Validare la migrazione di un’**Oracle Database critica** verso AWS con **Amazo
   **Mitigazione**: Simulare un **test di failover completo** prima di M3.
 
 ---
-### **🔹 Progetto Pilota #5: Copilota di Estrazione & Audit Automatizzato di Contratti CIB & Syndication (Standard LMA)**
+### 🔹 Progetto Pilota #5: Copilota di Estrazione & Audit Automatizzato di Contratti CIB & Syndication (Standard LMA)
 **Obiettivo**:
 Validare che un agente RAG specializzato con guardrail deterministici possa estrarre il **100% dei covenants finanziari** e clausole critiche da contratti di credito sindacato (standard LMA) di 150+ pagine con un **tasso di accuratezza > 99%**.
 
@@ -550,9 +545,9 @@ Validare che un agente RAG specializzato con guardrail deterministici possa estr
 - **Rischio**: Allucinazioni o interpretazioni errate di clausole su misura.
   **Mitigazione**: Principio di *explicability* rigoroso: l’interfaccia evidenzia il testo originale cliccabile per ogni campo estratto, mantenendo un umano nel ciclo (*Human-in-the-loop* obbligatorio per ogni closing).
 
-## **🏢 Progetti Reali su Scala Industriale**
+## 🏢 Progetti Reali su Scala Industriale
 
-### **[Netflix] : Observability Guidata da Ontologia – Un Grafo della Conoscenza su Scala**
+### [Netflix] : Observability Guidata da Ontologia – Un Grafo della Conoscenza su Scala
 **Categoria** : Architettura Scalabile & Ingegneria del Software
 
 **Contesto & Blocco Iniziale** :
@@ -573,7 +568,7 @@ Netflix gestisce **migliaia di microservizi** distribuiti, rendendo la diagnosi 
 [Netflix Tech Blog – Ontology-Driven Observability](https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf)
 
 ---
-### **[Capital One] : Beyond the Hallucination – Architettura Ibrida IA + Matematica Deterministica**
+### [Capital One] : Beyond the Hallucination – Architettura Ibrida IA + Matematica Deterministica
 **Categoria** : Data & Agentic AI
 
 **Contesto & Blocco Iniziale** :
@@ -594,7 +589,7 @@ Capital One utilizza **LLM per classificare documenti finanziari** (es: estratti
 [Capital One Tech – Beyond the Hallucination](https://medium.com/capital-one-tech/beyond-the-hallucination-why-ai-needs-deterministic-math-aa9c448479ab)
 
 ---
-### **[GitHub] : Nuova Architettura di Storage Git – Pronta per l’Era degli Agent**
+### [GitHub] : Nuova Architettura di Storage Git – Pronta per l’Era degli Agent
 **Categoria** : Razionalizzazione & Semplificazione del SI
 
 **Contesto & Blocco Iniziale** :
@@ -615,7 +610,7 @@ GitHub deve gestire **migliaia di scritture al secondo** e **letture on-demand**
 [GitHub Engineering – Inside GitHub’s new Git storage architecture](https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/)
 
 ---
-### **[MUFG Bank] : AI Flowchart – Riduzione del 90% del Tempo di Sviluppo delle Procedure**
+### [MUFG Bank] : AI Flowchart – Riduzione del 90% del Tempo di Sviluppo delle Procedure
 **Categoria** : Agent Sviluppatore & Sviluppatore Aumentato
 
 **Contesto & Blocco Iniziale** :
@@ -636,7 +631,7 @@ MUFG Bank aveva **30.000 procedure operative** disperse in **30 paesi**, con **d
 [AWS Neptune Database Blog – MUFG Bank Case Study](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
 ---
-### **[JPMorgan Chase] : LLM Suite & COiN – L’IA Generativa in Produzione per CIB e Asset Management**
+### [JPMorgan Chase] : LLM Suite & COiN – L’IA Generativa in Produzione per CIB e Asset Management
 **Categoria** : IA & Business Bancari (Retail, Asset Management & CIB)
 
 **Contesto & Blocco Iniziale** :
@@ -656,7 +651,7 @@ L’analisi manuale dei contratti di credito sindacato, prospetti di emissione e
 [JPMorgan Chase Investor & Tech Day – AI & Contract Intelligence (COiN) in Production](https://www.jpmorganchase.com/news-stories/technology-and-innovation-at-jpmorgan-chase)
 
 ---
-## **🎯 Conclusione: Verso un’Ingegneria del Software "Agent-Native"**
+## 🎯 Conclusione: Verso un’Ingegneria del Software "Agent-Native"
 
 Questa settimana di monitoraggio ha rivelato un’**accelerazione senza precedenti** nell’adozione dell’IA agentica, ma anche **sfide importanti** in termini di governance, costi e resilienza.
 

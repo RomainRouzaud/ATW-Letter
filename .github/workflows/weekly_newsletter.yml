@@ -27,6 +27,7 @@ jobs:
 
       - name: Run Weekly Newsletter Draft
         env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python main.py --mode weekly

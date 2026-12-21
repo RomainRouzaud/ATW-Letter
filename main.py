@@ -45,7 +45,7 @@ def run_weekly(send_email: bool = False, generate_html: bool = True):
     print(f"Newsletter hebdomadaire sauvegardée dans {saved_path}.")
 
     if generate_html:
-        print("--- Génération de la Page HTML Multilingue (7 langues) ---")
+        print("--- Génération de la Page HTML Multilingue (10 langues) ---")
         try:
             from scripts.build_multilingual_page import generate_multilingual_publication
             html_paths = generate_multilingual_publication(base_filepath=saved_path)

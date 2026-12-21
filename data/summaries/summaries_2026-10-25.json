@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Automate medical coding with Step Functions and Amazon Bedrock AgentCore",
+    "link": "https://aws.amazon.com/blogs/architecture/automate-medical-coding-with-step-functions-and-amazon-bedrock-agentcore/",
+    "published": "Wed, 21 Oct 2026 21:26:23 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "cloud",
+      "architecture",
+      "aws",
+      "serverless"
+    ],
+    "content": "With AI agents, you can automate medical coding while keeping the workflow deterministic, auditable, and subject to human approval. The key is division of labor: the workflow engine owns sequencing and approval gates, while agents reason within individual, bounded steps. Handing the entire workflow to an agent would make the runtime path a property of the model’s reasoning, which is difficult to review and replay. Medical coding makes this concrete. Teams must translate free-text clinical terms like “migrane” (a typo) or “flutters in my chest sometimes” into standardized codes before they can analyze or report the data. The target vocabularies include controlled medical dictionaries such as MedDRA for adverse events and WHODrug for medications. This work is safety-critical because a coding error can send an adverse event to the wrong safety signal. Yet it’s mostly repetitive work, with skilled coders reviewing terms one by one. The opportunity is to code the confident cases automatically and route only the ambiguous ones to a human. In this post, we show you how to combine deterministic orchestration with bounded agentic reasoning using AWS Step Functions and the Amazon Bedrock AgentCore harness integration , a managed capability of Amazon Bedrock AgentCore. We walk through a medical coding workflow that escalates cheapest-first: a safety block-list, then exact matching, then an AI agent only for the terms that need judgment. We also explain the design decisions that keep the model bounded. The complete sample, including infrastructure code and a seeded test dataset, is available in the aws-samples GitHub repository. Note that MedDRA is a registered trademark of the International Federation of Pharmaceutical Manufacturers and Associations (IFPMA), managed by the MedDRA Maintenance and Support Services Organization (MSSO). WHODrug is maintained by the Uppsala Monitoring Centre (UMC). Both are proprietary, licensed dictionaries. Deploying against them requires a valid subscription. The sample dataset contains generated study identifiers and verbatims with a de minimis illustrative set of dictionary entries, and no patient data. The AWS services used in this sample, including Amazon Aurora and Amazon Bedrock, are HIPAA-eligible when used under a signed AWS Business Associate Addendum (BAA). Before processing protected health information, see the HIPAA Eligible Services Reference and the AWS HIPAA Compliance overview. Solution overview The design follows one principle: spend the cheapest, most deterministic mechanism that can code a term with confidence and escalate only when it can’t. A large language model (LLM) agent is powerful but expensive and non-deterministic, so it isn’t the default. Even then, the workflow, not the model, owns every routing decision. The agent might choose which medical code and how confident it is. It doesn’t decide what happens next. A compliance reviewer can read the state machine definition and understand the execution path independent of any agent’s runtime reasoning. The solution uses AWS Step Functions to orchestrate the coding decision, AWS Lambda for the deterministic steps, and the Amazon Bedrock AgentCore harness for the agentic step. An Amazon Bedrock AgentCore Gateway, a capability of Amazon Bedrock AgentCore, exposes the agent’s tools. Amazon Aurora PostgreSQL-Compatible Edition (Serverless v2) with the pgvector extension serves as a single store for the reference data and its embeddings, so there is no separate vector store to synchronize. Figure 1 shows the architecture. Figure 1: Medical coding workflow solution architecture Each Step Functions execution codes one verbatim: a deterministic direct lookup, an agentic semantic search that runs only on a miss, score-threshold routing on the agent’s confidence, and a write-back onto the same study record. The state machine is deliberately a standard workflow. Executions are exactly-once, and the queryable history is a per-term audit trail. For a regulated coding process, answering “why was this term coded this way, by what, and when” is a requirement. Error paths in this sample end with the term left open, so every record gets a terminal status. In production, send errors that survive the retries to a Fail state instead. The execution then shows as failed in Amazon CloudWatch, and you can redrive it after fixing the cause. The write-back step stores every symptom entry’s full medical family tree, not just an isolated code. For example, a symptom like ‘muscle spasms’ links all the way up to its overarching category, ‘musculoskeletal and connective tissue disorders’. Safety teams can then roll up signals at any level, not just the lowest one. Additionally, the agent logs a one-sentence explanation for its decision. This makes sure that if similar symptoms (like cramps) end up categorized differently across studies, teams can trace the exact study context that caused the variance. They don’t need to guess based on a generic c",
+    "images": [
+      {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/10/19/ARCHBLOG-1619-1.png",
+        "alt": "A vertical workflow with seven numbered steps. A study term starts a Step Functions execution (1). A CheckDirect Lambda function runs a direct lookup against Aurora PostgreSQL with pgvector (2). On a miss, the workflow invokes the AgentCore harness agent (3), which calls two MCP tools through the AgentCore Gateway (4): get_study_info and search_dictionary. The tools query Aurora. The workflow routes on the agent’s score (5), and a WriteBack Lambda function writes the outcome to Aurora (6). Amazon CloudWatch records agent traces (7)."
+      },
+      {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/10/19/ARCHBLOG-1619-2.png",
+        "alt": "A UML activity diagram of the state machine. After CaptureInput and CheckDirect, the RouteDirect decision routes a blocked term to MarkOpen, a unique match to WriteBack, and everything else to CodingAgent. The ScoreThreshold decision routes on confidence: 0.90 and above to WriteBack, 0.70 to 0.90 to MarkForReview, and below 0.70 to MarkOpen. The terminal statuses are autocoded, approval_required, and open."
+      },
+      {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/10/19/ARCHBLOG-1619-5.jpg",
+        "alt": "Sachin Doshi"
+      },
+      {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/10/19/ARCHBLOG-1619-4.jpg",
+        "alt": "Andrei Maksimov"
+      },
+      {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/10/19/ARCHBLOG-1619-3.jpg",
+        "alt": "Rostislav Markov"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-25",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Bien que le cas d'usage soit axé sur le domaine médical, l'article présente un motif d'architecture d'ingénierie logicielle majeur (hybridation orchestration déterministe / Agentic AI) directement transposable à la Banque et à l'Assurance. De plus, il contient 5 infographies d'architecture technique détaillées et traite de scalabilité, de maîtrise des coûts Cloud et d'auditabilité réglementaire.",
+      "summary": "Cet article détaille une architecture hybride sur AWS combinant l'orchestration déterministe (Step Functions) et des agents IA ciblés (Amazon Bedrock). Le pattern repose sur une logique d'escalade graduée (« cheapest-first ») afin d'optimiser les coûts tout en conservant le contrôle du workflow hors du modèle pour garantir une stricte auditabilité. Bien qu'appliqué au codage médical, ce modèle de conception est idéal pour le traitement automatisé et conforme de documents complexes dans le secteur financier.",
+      "key_concepts": [
+        "Agentic AI",
+        "AWS Step Functions",
+        "Amazon Bedrock",
+        "Orchestration déterministe",
+        "Architecture Cloud",
+        "Human-in-the-loop",
+        "Auditabilité & Conformité"
+      ]
+    }
+  },
+  {
+    "title": "Issue #371: Could your SaaS be replaced by a Markdown File? 📝",
+    "link": "https://offbynone.io/issues/371/",
+    "published": "2026-07-07T12:00:00Z",
+    "source": "Off-by-none (Jeremy Daly)",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "serverless",
+      "event-driven",
+      "cloud-native",
+      "aws"
+    ],
+    "content": "Could your SaaS be replaced by a Markdown File? 📝 In our previous issue , Anthropic launched Claude Sonnet 5, CloudFormation got much faster, and OpenAI started making Jalapeños. In this issue, Claude Cowork breaks free of your laptop, MiniMax lands on Bedrock, and we weigh what taste and judgment are still worth. Plus, we have lots of awesome content from the cloud, serverless, and AI communities. News & Announcements Most of the interesting news from this week is around agent plumbing, and AWS still seems to be doing a lot of that work. The most interesting is structured memory filtering with metadata in AgentCore Memory , which layers attribute-based filtering on top of namespace isolation. Memory scope and attributes are two different things, and it's nice to see that AWS is getting this one right. AgentCore also bumped its default runtime quotas , now up to 200 agent interactions and 25 new sessions per second, with US East and West carrying 5,000 concurrent sessions. More headroom is good, just be sure to use it wisely. On the model side, MiniMax models are now on Amazon Bedrock across 14 regions. I like the MiniMax models, and with tool-calling, implicit prompt caching, and $0.30 price tag per million input tokens, it could be a nice drop-in for your agentic workflows. AWS also shipped an open source MCP server for the Registry of Open Data , giving AI assistants access to more than 1,100 public datasets for natural-language discovery. Useful for anyone who wants to ground their research against satellite imagery, climate, genomics data, etc. without knowing the catalog cold. For the folks who actually keep things running in the cloud, ECS picked up real-time deployment observability in the console with a live timeline, circuit breaker monitoring, and failed-task diagnostics at no extra charge, which is exactly the kind of thing you appreciate at 2 a.m. while watching a rollout stall. And Cognito moved API rate limits to self-service , so you can raise them from the console up to your account maximum instead of opening a Service Quotas ticket and waiting. Outside of AWS, Claude Cowork landed on web and mobile with background execution and scheduled runs, so a task can prep your morning briefing at 6am and ping your phone when it needs a decision before continuing. That was a big theme at the AI Engineer World's Fair last week, workflows moving off your laptop so you're no longer limited by compute (just money). Together AI raised $800M at an $8.3B valuation to grow its AI-optimized public cloud. They claim their ATLAS technology speeds up some inference workloads by as much as 400%. Vercel will now run any Dockerfile on its Fluid compute platform, so Go, Rails, or Spring Boot deploy with the same preview-and-scale workflow as everything else. And EventCatalog v4 reframes itself from event docs to a broader architecture catalog, adding a Systems resource type and an agent that keeps your docs synced to the codebase. Tutorials Teaching models to forget: Selective unlearning with Amazon Nova by Qian Hu Build a serverless image editing agent with Amazon Bedrock AgentCore harness by Salman Ahmed Automatically redact PII in images with Amazon Nova by Caroline Des Rochers Data masking in Amazon RDS for Oracle by Jobin Joseph Choosing a Claude model and effort level in Claude Code by Lydia Hallie I Built PR Preview Environments With AWS Lambda MicroVMs and Cut Staging Costs by 78% by Jatin Mehrotra Reads Ten years of micro-frontend decisions, condensed into a skill by Luca Mezzalira Luca took a decade of hard-won micro-frontend lessons and packed them into a skill that keeps AI agents from wrecking your boundaries. If you've ever watched a cross-boundary import or a shared global sneak into a codebase, this is the guardrail you wish you'd had. What America has meant to me by Shawn \"swyx\" Wang Swyx walks through his three \"runs\" in America across almost twenty years, from finance to engineering to founding Latent Space and the AI Engineer movement. Claude Sonnet 5 Launch Analysis: What Changed, What Matters, and What to Validate by Guille Ojeda Guille breaks down what actually changed in Sonnet 5, including the adaptive thinking defaults, effort controls, and a tokenizer shift that bumps your token counts by about 30%. The real takeaway is to validate against your own workloads instead of trusting the benchmarks. In defense of AI mandates by Charity Majors Charity argues that top-down AI mandates give managers the cover they need to actually spend time and budget on adoption. Her point is that companies have to decide whether AI is existential or optional, then fund that decision like they mean it. A Field Guide to Claude Fable: Finding Your Unknowns by Thariq Shihipar Thariq lays out a framework for categorizing what you don't know and applying the right pattern at each stage of an AI coding workflow. The blind spot passes and pre-implementation planning are the parts you should steal first. I replaced my Gi",
+    "images": [],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-25",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Cet article offre un panorama très fort et concret des évolutions autour de l'infrastructure des agents IA (AgentCore Memory, Bedrock, serveurs MCP), de l'observabilité cloud (AWS ECS) et de la gouvernance de SI (EventCatalog v4). Il touche directement aux axes 'Data & Agentic AI' et 'Architecture évolutive'.",
+      "summary": "Cette édition d'Off-by-none met en lumière plusieurs avancées clés pour les architectures cloud et l'IA agentique. Sur AWS, on note l'arrivée du filtrage de mémoire structurée dans AgentCore, l'intégration des modèles économiques MiniMax sur Bedrock et un serveur MCP open source pour l'accès aux données. Côté ingénierie logicielle et cartographie, EventCatalog évolue vers un catalogue d'architecture étendu synchronisé par des agents, tandis que Vercel ouvre son runtime Fluid aux conteneurs Docker.",
+      "key_concepts": [
+        "Agentic AI",
+        "AWS Bedrock",
+        "AgentCore Memory",
+        "MCP (Model Context Protocol)",
+        "Observabilité ECS",
+        "EventCatalog",
+        "Architecture Catalog",
+        "Serverless / Container scaling"
+      ]
+    }
+  }
+]

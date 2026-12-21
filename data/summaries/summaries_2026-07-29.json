@@ -1,0 +1,122 @@
+[
+  {
+    "title": "The Orchestrator's Tax",
+    "link": "https://martinfowler.com/articles/orchestrator-tax.html",
+    "published": "2026-07-28T09:10:00-04:00",
+    "source": "Martin Fowler",
+    "category": "Thought Leaders & Enterprise Architects",
+    "content": "Subagents get justified by time saved and parallel execution...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Analyse d'architecture des systèmes d'agents IA et gestion de la fenêtre de contexte.",
+      "summary": "Analysant le coût d'orchestration dans les systèmes d'agents IA, cet article explique que la valeur réelle des sous-agents n'est pas seulement l'exécution parallèle, mais la protection de la fenêtre de contexte (context window) de l'orchestrateur. Il préconise d'établir des règles de délégation claires pour préserver l'attention du modèle principal.",
+      "key_concepts": ["Agentic AI", "Context Window Management", "Subagent Architecture"]
+    }
+  },
+  {
+    "title": "The cost of saying yes has changed",
+    "link": "https://github.blog/engineering/the-cost-of-saying-yes-has-changed/",
+    "published": "Fri, 17 Jul 2026 16:46:47 +0000",
+    "source": "GitHub Engineering",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "The most expensive part of a small feature request used to be writing the code...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Réflexion stratégique sur l'impact de l'IA sur la gouvernance de scope et le coût réel de maintenance du logiciel.",
+      "summary": "L'IA a drastiquement réduit le coût de génération de la première version du code. La gouvernance de scope doit donc évoluer : au lieu de débattre longuement sur la faisabilité, produire un diff rapide sert de test d'estimation, tandis que le coût de propriété (maintenance, sécurité, conformité) reste le vrai critère d'arbitrage humain.",
+      "key_concepts": ["AI Governance", "Scope Discipline", "Software Ownership Cost"]
+    }
+  },
+  {
+    "title": "Better tools made Copilot code review worse. Here’s how we actually improved it.",
+    "link": "https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/",
+    "published": "Fri, 10 Jul 2026 15:57:47 +0000",
+    "source": "GitHub Engineering",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Give an agent better tools and it should do better work. That’s the instinct...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "REX majeur sur l'optimisation des workflows d'agents IA et la réduction de la surcharge contextuelle.",
+      "summary": "GitHub explique comment l'ajout d'outils d'exploration plus larges avait dégradé la pertinence de leur agent de revue de code par suraccumulation de contexte (browsing loop). En réorientant les instructions pour imiter le comportement ciblé d'un réviseur humain à partir du diff, ils ont réduit les coûts de 20% tout en augmentant la qualité des remarques.",
+      "key_concepts": ["Code Review AI", "Context Window Overloading", "Agentic Workflows"]
+    }
+  },
+  {
+    "title": "In-House LLM Serving at Netflix",
+    "link": "https://netflixtechblog.com/in-house-llm-serving-at-netflix-a5a8e799ea2c?source=rss-c3aeaf49d8a4------2",
+    "published": "Fri, 17 Jul 2026 15:31:02 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Most organizations consume LLMs through hosted APIs. Netflix went further...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Retour d'expérience de premier ordre sur l'inférence souveraine/sur site des LLM à grande échelle.",
+      "summary": "Retour d'expérience de Netflix sur l'hébergement souverain/interne de leurs propres modèles LLM et d'inférence GPU sur architecture Triton et vLLM. L'article détaille le basculement vers vLLM pour la flexibilité des décodeurs et le contrôle fin du découplage entre artefacts de modèles et serveurs frontaux.",
+      "key_concepts": ["Self-Hosted LLM", "vLLM", "Triton Inference Server", "GPU Infrastructure"]
+    }
+  },
+  {
+    "title": "We’re open-sourcing our privacy proxy CLI",
+    "link": "https://blog.cloudflare.com/open-sourcing-our-privacy-proxy-cli/",
+    "published": "Mon, 27 Jul 2026 13:00:00 GMT",
+    "source": "Cloudflare Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Debugging privacy-preserving protocols is hard. Oblivious HTTP has several different steps...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Outillage d'audit et de débogage pour les protocoles d'anonymisation et d'architecture Zero Trust.",
+      "summary": "Cloudflare libère en open source `pvcli`, un outil en ligne de commande pour tester et déboguer les requêtes basées sur le protocole Oblivious HTTP (OHTTP). Il simplifie l'inspection des étapes de chiffrement et d'anonymisation entre le relais et la passerelle.",
+      "key_concepts": ["Oblivious HTTP", "OHTTP", "Zero Trust", "Privacy Proxy"]
+    }
+  },
+  {
+    "title": "Building Service Topology at Scale: Architecture, Challenges, and Lessons Learned",
+    "link": "https://netflixtechblog.com/building-service-topology-at-scale-architecture-challenges-and-lessons-learned-f4b792f3f0d8?source=rss-c3aeaf49d8a4------2",
+    "published": "Mon, 13 Jul 2026 22:41:18 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "A deep dive into the engineering challenges of building a real-time service dependency map...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Architecture de résilience et cartographie applicative temps réel à grande échelle.",
+      "summary": "Netflix détaille la conception de sa cartographie dynamique de dépendances de services en temps réel à partir de flux eBPF et Kafka. L'article partage les enseignements sur la gestion de la contre-pression (backpressure) réactive pour éviter la saturation des systèmes lors d'incidents majeurs.",
+      "key_concepts": ["Service Topology", "eBPF", "Reactive Backpressure", "Resilience"]
+    }
+  },
+  {
+    "title": "Building a serverless AI assistant at Pelago: concept to care in two weeks",
+    "link": "https://aws.amazon.com/blogs/architecture/building-a-serverless-ai-assistant-at-pelago-concept-to-care-in-two-weeks/",
+    "published": "Wed, 22 Jul 2026 17:12:27 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "Healthcare organizations face a critical scaling challenge...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Architecture IA événementielle en milieu hautement réglementé avec contrôle humain.",
+      "summary": "Architecture d'assistant IA serverless et événementiel sur AWS (Bedrock, Lambda, DynamoDB) intégrant la conformité réglementaire (protection des données) et un contrôle humain obligatoire (Human-in-the-Loop) pour pré-générer des suggestions contextuelles sans bloquer l'expérience utilisateur.",
+      "key_concepts": ["Serverless AI", "Amazon Bedrock", "Human-in-the-Loop", "Regulated AI"]
+    }
+  },
+  {
+    "title": "Building multi-Region resiliency for AWS CloudFormation custom resource deployment",
+    "link": "https://aws.amazon.com/blogs/architecture/building-multi-Region-resiliency-for-AWS-CloudFormation-custom-resource-deployment/",
+    "published": "Wed, 22 Jul 2026 14:25:09 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "content": "AWS CloudFormation is the foundational tool of infrastructure-as-code...",
+    "fetch_date": "2026-07-29",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Architecture multi-régions active-active et verrouillage distribué pour IaC.",
+      "summary": "Guide d'architecture active-active multi-régions pour les ressources personnalisées CloudFormation avec verrous distribués basés sur DynamoDB Global Tables pour prévenir les exécutions en double et assurer un basculement automatisé.",
+      "key_concepts": ["Multi-Region Resilience", "Active-Active", "Distributed Locking"]
+    }
+  }
+]

@@ -73,7 +73,7 @@ Des raccourcis simples sont fournis via `./run.sh` :
 # 1. Collecte quotidienne et filtrage LLM des articles du jour
 ./run.sh daily
 
-# 2. Rédaction de la newsletter hebdomadaire + génération de la page HTML multilingue (7 langues)
+# 2. Rédaction de la newsletter hebdomadaire + génération de la page HTML multilingue (10 langues)
 ./run.sh weekly
 
 # 3. Rédaction, page multilingue et envoi automatique par email
@@ -88,7 +88,7 @@ Des raccourcis simples sont fournis via `./run.sh` :
 
 Les newsletters générées sont sauvegardées automatiquement dans `data/newsletters/` :
 * Format Markdown : `data/newsletters/newsletter_AAAA-MM-JJ.md`
-* Versions traduites (7 langues) : `data/newsletters/newsletter_AAAA-MM-JJ_{fr,en,nl,pl,it,tr,uk}.md`
+* Versions traduites (10 langues) : `data/newsletters/newsletter_AAAA-MM-JJ_{fr,en,de,es,pt,nl,pl,it,tr,uk}.md`
 * Page web interactive multilingue : `data/newsletters/multilingual_newsletter.html` (avec sélecteur dynamique et auto-détection de la langue du navigateur).
 
 ---
@@ -117,7 +117,7 @@ veille_tech_agent/
 │   ├── evaluator.py         # Scoring & résumés structurés par IA (score >= 7/10)
 │   ├── writer.py            # Synthèse hebdomadaire, Wardley Map & projets pilotes
 │   ├── mailer.py            # Envoi SMTP sécurisé en HTML/Markdown
-│   └── llm_client.py        # Client unifié (Gemini / WatsonX / Ollama)
+│   └── llm_client.py        # Client unifié (Mistral / Gemini / WatsonX / Ollama)
 ├── config/
 │   ├── sources.yaml         # Liste des flux RSS et médias surveillés
 │   ├── email_config.yaml    # Paramètres SMTP et destinataires

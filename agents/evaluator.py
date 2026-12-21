@@ -18,7 +18,7 @@ Tes domaines d'intérêt s'articulent autour de 5 axes majeurs :
 2. Architecture évolutive & ingénierie logicielle
 3. Data & Agentic AI
 4. Agent Développeur & Développeur Augmenté (outils d'assistance au codage, IDEs agentiques comme Cursor/Windsurf/Copilot, agents logiciels autonomes SWE/Claude Code, revues de code et tests automatisés par IA, impact sur la productivité des développeurs, gestion de la dette technique et gouvernance du code généré)
-5. Usage de l'IA pour le Métier Bancaire : Retail Banking (scoring crédit temps réel, assistants KYC/service client, détection de fraude transactionnelle, hyper-personnalisation), Asset Management (analyse financière et de sentiment, recherche augmentée/RAG sur rapports annuels, allocation assistée, conformité ESG), et CIB (Corporate & Investment Banking : structuration de deals, analyse de contrats et term sheets complexes, pricing & risk modeling, surveillance des marchés et post-trade)
+5. Usage de l'IA pour le Métier Bancaire : Retail Banking (scoring crédit temps réel, assistants KYC/service client, détection de fraude transactionnelle, hyper-personnalisation), Asset Management (analyse financière et de sentiment, recherche augmentée/RAG sur rapports annuels, allocation assistée, conformité ESG), CIB (Corporate & Investment Banking : structuration de deals, analyse de contrats et term sheets complexes, pricing & risk modeling, surveillance des marchés et post-trade) et Digital Assets & Crypto (tokenisation RWA, surveillance on-chain, reporting MiCA, custody institutionnelle)
 (Tu interviens particulièrement dans les secteurs Banque, Assurance, Énergie et Militaire, avec un focus sur la scalabilité, le Cloud, la cybersécurité, les infographies d'architecture technique, les outils d'ingénierie logicielle augmentée et les Cartes de Wardley / Wardley Maps stratégiques).
 
 Titre : {article['title']}
@@ -37,15 +37,21 @@ Réponds au format JSON strict avec les clés suivantes :
 """
     for attempt in range(3):
         try:
-            text = client.generate(prompt, json_mode=True)
+            text = client.generate(prompt, json_mode=True, reasoning_effort="low")
             if text:
+                if isinstance(text, list):
+                    text = "".join(
+                        b.get("text", "") if isinstance(b, dict) else str(b)
+                        for b in text
+                        if not (isinstance(b, dict) and b.get("type") == "thinking")
+                    )
                 # Strip markdown code fences if present
-                cleaned = text.strip()
+                cleaned = str(text).strip()
                 if cleaned.startswith("```"):
                     cleaned = "\n".join(cleaned.split("\n")[1:])
                 if cleaned.endswith("```"):
                     cleaned = "\n".join(cleaned.split("\n")[:-1])
-                return json.loads(cleaned)
+                return json.loads(cleaned.strip())
         except (json.JSONDecodeError, Exception) as e:
             if "RESOURCE_EXHAUSTED" in str(e) or "429" in str(e):
                 print(f"Rate limit hit. Waiting 15 seconds before retry ({attempt+1}/3)...")
@@ -82,7 +88,7 @@ def process_daily_articles(raw_filepath: str, output_dir: str = "data/summaries"
             evaluated_articles.append(article)
         else:
             print(f" -> Skip. (Score < 7 or error)")
-        time.sleep(3)
+        time.sleep(0.5)
 
     with open(summary_filepath, "w", encoding="utf-8") as f:
         json.dump(evaluated_articles, f, ensure_ascii=False, indent=2)

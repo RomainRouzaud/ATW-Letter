@@ -1,0 +1,107 @@
+[
+  {
+    "title": "The Orchestrator's Tax",
+    "link": "https://martinfowler.com/articles/orchestrator-tax.html",
+    "published": "2026-07-28T09:10:00-04:00",
+    "source": "Martin Fowler",
+    "category": "Architecture",
+    "content": "Subagents get justified by time saved and parallel execution...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Excellente analyse d'architecture agentique IA et de gestion de fenêtre de contexte pour orchestrateurs.",
+      "summary": "Analysant le coût d'orchestration dans les systèmes d'agents IA, cet article explique que la valeur réelle des sous-agents n'est pas seulement l'exécution parallèle, mais la protection de la fenêtre de contexte (context window) de l'orchestrateur. Il préconise d'établir des règles de délégation claires pour préserver l'attention et réduire la surcharge cognitive du modèle principal.",
+      "key_concepts": ["Agentic AI", "Context Window Management", "Subagent Architecture", "Orchestration"]
+    }
+  },
+  {
+    "title": "The Pulse: New trend - concern about massive increase in code review load",
+    "link": "https://blog.pragmaticengineer.com/the-pulse-new-trend-concern-about-massive-increase-in-code-review-load/",
+    "published": "Thu, 23 Jul 2026 16:55:29 GMT",
+    "source": "Gergely Orosz (Pragmatic Engineer)",
+    "category": "Engineering Management & Architecture",
+    "content": "One thing I am hearing that’s top of mind for many engineering leaders...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Impact direct de la génération de code par IA sur le goulot d'étranglement de la revue de code et la gouvernance dev.",
+      "summary": "Avec l'adoption massive des assistants d'IA de codage, le goulot d'étranglement de l'ingénierie logicielle s'est déplacé du codage vers la revue de code. L'article détaille les initiatives de grands groupes (Uber, Cloudflare, AWS) pour déployer des outils de revue d'IA internes et des profils de risque afin d'éviter le surmenage des développeurs et les validations aveugles.",
+      "key_concepts": ["Code Review Bottleneck", "AI Code Generation", "Engineering Governance", "Developer Productivity"]
+    }
+  },
+  {
+    "title": "Article: An Evolutionary Architecture Pattern for Managing AI’s Pace of Change",
+    "link": "https://www.infoq.com/articles/evolutionary-architecture-pattern/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture",
+    "published": "Mon, 27 Jul 2026 11:00:00 GMT",
+    "source": "InfoQ Enterprise Architecture",
+    "category": "Architecture",
+    "content": "Traditional API gateways assume deterministic services and simple schemas...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Conception d'AI Gateways comme pattern d'architecture évolutive pour centraliser la gouvernance des LLM.",
+      "summary": "Cet article présente l'émergence du pattern 'AI Gateway' comme couture d'architecture évolutive pour faire face à la cadence des modèles LLM et des agents non déterministes. Il explique comment centraliser les garde-fous, le routage sémantique, l'identité des agents et l'audit sémantique sans déstabiliser les plateformes applicatives sous-jacentes.",
+      "key_concepts": ["AI Gateway", "Evolutionary Architecture", "AI Governance", "Semantic Audit", "Model Routing"]
+    }
+  },
+  {
+    "title": "In-House LLM Serving at Netflix",
+    "link": "https://netflixtechblog.com/in-house-llm-serving-at-netflix-a5a8e799ea2c?source=rss----2615bd06b42e---4",
+    "published": "Fri, 17 Jul 2026 21:32:39 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Architecture & Scalability",
+    "content": "Most organizations consume LLMs through hosted APIs. Netflix went further...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 9,
+      "reason": "Retour d'expérience de premier ordre sur l'hébergement interne d'inférence LLM à très grande échelle.",
+      "summary": "Retour d'expérience de Netflix sur l'hébergement souverain/interne de leurs propres modèles LLM et d'inférence GPU sur architecture Triton et vLLM. L'article détaille le basculement vers vLLM pour la flexibilité des décodeurs et le contrôle fin du découplage entre artefacts de modèles et serveurs frontaux.",
+      "key_concepts": ["Self-Hosted LLM", "vLLM", "Triton Inference Server", "GPU Infrastructure", "AI Platform"]
+    }
+  },
+  {
+    "title": "The Pulse: What can we learn from Bun’s rapid Rust rewrite with AI?",
+    "link": "https://blog.pragmaticengineer.com/the-pulse-what-can-we-learn-from-buns-rapid-rust-rewrite-with-ai/",
+    "published": "Thu, 16 Jul 2026 16:50:20 GMT",
+    "source": "Gergely Orosz (Pragmatic Engineer)",
+    "category": "Engineering Management & Architecture",
+    "content": "Last week in San Francisco, I met Jarred Sumner, creator of JavaScript runtime, Bun...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Modernisation de code legacy et sécurité mémoire assistée par IA.",
+      "summary": "Étude de cas sur la réécriture du runtime Bun de Zig vers Rust en un temps record grâce aux outils d'IA (Anthropic Fable). L'article démontre comment l'IA change la viabilité économique des réécritures complètes visant à garantir la sécurité mémoire dans des systèmes critiques.",
+      "key_concepts": ["Code Migration AI", "Rust", "Memory Safety", "Legacy Modernization"]
+    }
+  },
+  {
+    "title": "Building Service Topology at Scale: Architecture, Challenges, and Lessons Learned",
+    "link": "https://netflixtechblog.com/building-service-topology-at-scale-architecture-challenges-and-lessons-learned-f4b792f3f0d8?source=rss----2615bd06b42e---4",
+    "published": "Mon, 13 Jul 2026 22:44:11 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Architecture & Scalability",
+    "content": "A deep dive into the engineering challenges of building a real-time service dependency map...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Architecture de résilience et cartographie applicative temps réel.",
+      "summary": "Netflix détaille la conception de sa cartographie dynamique de dépendances de services en temps réel à partir de flux eBPF et Kafka. L'article partage les enseignements sur la gestion de la contre-pression (backpressure) réactive pour éviter la saturation des systèmes lors d'incidents majeurs.",
+      "key_concepts": ["Service Topology", "eBPF", "Reactive Backpressure", "Resilience", "Observability"]
+    }
+  },
+  {
+    "title": "Building a serverless AI assistant at Pelago: concept to care in two weeks",
+    "link": "https://aws.amazon.com/blogs/architecture/building-a-serverless-ai-assistant-at-pelago-concept-to-care-in-two-weeks/",
+    "published": "Wed, 22 Jul 2026 17:12:27 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud Architecture",
+    "content": "Healthcare organizations face a critical scaling challenge...",
+    "fetch_date": "2026-07-28",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Architecture IA événementielle en milieu hautement réglementé avec contrôle humain.",
+      "summary": "Architecture d'assistant IA serverless et événementiel sur AWS (Bedrock, Lambda, DynamoDB) intégrant la conformité réglementaire (protection des données) et un contrôle humain obligatoire (Human-in-the-loop) pour pré-générer des suggestions contextuelles sans bloquer l'expérience utilisateur.",
+      "key_concepts": ["Serverless AI", "Amazon Bedrock", "Human-in-the-Loop", "Regulated AI Architecture"]
+    }
+  }
+]

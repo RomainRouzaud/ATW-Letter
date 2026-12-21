@@ -1,0 +1,599 @@
+[
+  {
+    "title": "How Dynata scaled AI across the development lifecycle with AI-DLC and Kiro IDE",
+    "link": "https://aws.amazon.com/blogs/architecture/how-dynata-scaled-ai-across-the-development-lifecycle-with-ai-dlc-and-kiro-ide/",
+    "published": "Thu, 15 Oct 2026 15:50:31 +0000",
+    "source": "AWS Architecture Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "cloud",
+      "architecture",
+      "aws",
+      "serverless"
+    ],
+    "content": "When Dynata set out to compress multi-sprint feature delivery into a single sprint, the answer wasn’t simply faster coding. It was reimagining the entire development lifecycle with AI. The team progressed in deliberate stages. They began with AI-assisted coding, then connected AI with their knowledge ecosystem across Confluence, Jira, Lucidchart, GitHub, and Figma. Finally, they adopted the AI-Driven Development Lifecycle (AI-DLC) methodology from AWS using Kiro IDE, an AI-native development environment. In doing so, Dynata transformed how its cross-functional teams collaborate. Delivering software across multiple teams is a collaborative process that produces great outcomes when it works well. Product, project management, engineering, design, quality assurance (QA), and deployment each brings essential perspective, and that coordination requires significant time. Multiple rounds of discussion and review before development begins is common. For complex features, it’s expected and healthy. In this post, we show how Dynata reduced the development phase of features that typically spanned 3–4 sprints to approximately one sprint’s worth of time. We also share how you can bring AI into the full delivery process, not only individual developer output, giving every team earlier visibility and tighter alignment from the start. About Dynata Dynata is the world’s largest first-party data company, delivering precise, reliable insights that help businesses to make informed decisions at scale. Their platform empowers organizations to activate the right audiences, and measure impact with confidence through industry-leading data accuracy, commitment to continuous improvement, and operational excellence. Across Dynata’s portfolio, multiple distributed engineering teams work in parallel. They build and evolve platform capabilities, integrate with partner ecosystems, and ship features on continuous delivery cycles. Coordinating product intent, design, engineering, and test engineering across teams at that scale while maintaining delivery velocity is the kind of challenge that rewards better process as much as better technology. The challenge Dynata’s engineering teams had established a solid foundation that included experienced developers, modern cloud infrastructure on AWS, clear product ownership, and a culture of continuous improvement. As the organization scaled across multiple product lines and distributed teams, the natural next ambition was to make the delivery process faster and more connected across every team involved, including product, engineering, test engineering, and project management. The areas with the most headroom are familiar across enterprise engineering organizations. Requirements context was spread across Jira, Confluence, Lucid, and design documents, and bringing it all together into a shared, actionable picture before development started took meaningful time. Cross-functional alignment happened largely in sequence, which meant that input from test engineering, design, or deployment planning sometimes came later in the cycle than was ideal. And when scope shifted mid-sprint, absorbing the change required effort proportional to how far into implementation the team had progressed. Dynata’s goal was clear. The team wanted to bring AI into the delivery process in a way that accelerated the whole cycle, not only individual developer output, and gave every team earlier visibility and tighter alignment from the start. What followed was a structured, step-by-step approach starting at the code level, expanding to the knowledge ecosystem, and ultimately reaching across the full development lifecycle. The journey: From code generation to full lifecycle AI Dynata’s path to AI-driven development didn’t happen in a single leap. It unfolded in three deliberate steps, each one building on the confidence and lessons of the one before. The team started by bringing AI into everyday coding, then connected it to the tools and context that teams already relied on and finally adopted a methodology that brought AI into every phase of delivery. Here is how each step played out. Step 1: AI-assisted coding Dynata’s developers began their AI journey with Amazon Q Developer , the AI-powered coding assistant from AWS, using it for code generation, test writing, and implementation acceleration across day-to-day development work. The productivity gains were immediate and visible. Developers moved faster on implementation, generated higher volumes of well-structured code, and spent less time on repetitive scaffolding. The experience built genuine AI fluency across the engineering team, establishing AI-assisted development as a standard part of the workflow rather than an occasional experiment. As the team’s ambitions grew beyond code-level assistance, Dynata adopted Kiro IDE, an AI-native development environment from AWS built around spec-driven development, automated steering files, and native support for the AI-DLC workflow. Kiro ga",
+    "images": [
+      {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/10/12/ARCHBLOG-1747-1.png",
+        "alt": "Comparison of traditional sequential delivery and AI-DLC delivery, with all teams aligned from inception through code generation"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article présente un cas d'usage concret d'accélération du cycle de vie de développement (AI-DLC) à l'échelle de l'entreprise via l'IA et contient une infographie d'architecture technique AWS. Il s'inscrit directement dans l'axe d'ingénierie logicielle et d'optimisation des processus de delivery pour des SI distribués.",
+      "summary": "Cet article détaille comment l'entreprise Dynata a compressé ses cycles de livraison logicielle de 3 à 4 sprints à un seul sprint en adoptant la méthodologie AI-DLC (AI-Driven Development Lifecycle) et Kiro IDE sur AWS. L'approche dépasse le simple codage assisté en connectant l'IA à l'ensemble de l'écosystème de connaissances (Jira, Confluence, Figma, GitHub). Cela permet d'aligner les équipes transversales très tôt dans le processus et d'optimiser l'efficacité de l'ingénierie sur des architectures cloud complexes.",
+      "key_concepts": [
+        "AI-DLC",
+        "Kiro IDE",
+        "AWS",
+        "Ingénierie logicielle",
+        "Cycle de vie de développement",
+        "Productivité IT",
+        "Architecture Cloud",
+        "IA Générative"
+      ]
+    }
+  },
+  {
+    "title": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale",
+    "link": "https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf?source=rss-c3aeaf49d8a4------2",
+    "published": "Fri, 16 Oct 2026 16:01:02 GMT",
+    "source": "Netflix Tech Blog",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "distributed-systems",
+      "microservices",
+      "observability"
+    ],
+    "content": "Prasanna Vijayanathan , Renzo Sanchez-Silva When Jake Paul and Mike Tyson stepped into the ring in November 2024, we delivered the fight to roughly 65 million concurrent streams. On an ordinary day our infrastructure takes in more than 2 billion requests and handles upwards of 38 million real-time logging events every second. At that scale, the whole picture doesn’t fit into a single engineering team’s head or onto a single dashboard. With more Live content, Podcasts and real-time streams, our need to understand and update our systems as quickly as possible becomes imperative to provide a good user experience. Understanding the system at this scale and within the time constraints we have, often becomes a daunting exercise in finding a needle in a haystack, in a dark jungle, blindfolded. This post is about that search for the needle. The Four hours before a fix Consider a regression of the kind we see in a given week. The home screen where you see the list of lists of movies, starts taking about 1.5 seconds longer to render. An alert fires. And then we go looking for what caused this issue and how do we fix it? As it so happens, a regression on the application could be related to anywhere in the system — a client app regression from a new version deployment or A/B test rollout, a load shedding in the infrastructure, a GraphQL query responding with bad data because of a service rollout 6 hops downstream, are all suspects at this point. So, answering “what caused the issue?” needs insights from across the system, and this involves combing through layers of data in a meticulous manner. The MELT Layer “What caused the issue?” Metrics, events, logs and traces, or MELT, in the industry’s shorthand, are the right raw materials for such an investigation, and each of them answers roughly a quarter of the question. We collect observability data across these four pillars, unified into a single observability data layer. This lets us observe our systems in real time, across what our users are experiencing, how our applications are doing and what our backend infrastructure and services are processing and responding to. MELT — Metrics, Events, Logs and Traces, and how they are captured across the system. The investigation that follows may look like this in each layer: What each layer of MELT tells us and what it leaves out The timeline of an investigation So how long does it take to investigate an issue, figure out the root cause and fix it, so our users stop running into this issue again? A timeline of an investigation: ~4 hours In our chosen example, four hours. Very little of it went into computing anything difficult. Most of it went into reconstructing relationships that our observability systems already knew but we had never written down anywhere a human or machine could simply read and discover. The disagreement underneath The instinct here could have been, around 2023, to reach for more data or better dashboards, and while both help at the margins, neither addresses what makes these investigations slow. It’s 2026 now, so we might say, “hey, agents”, but without the right context delivered to the agents, AI systems hallucinate, and especially when teams are on-call and need a fix “now”, we cannot let inaccurate agentic analysis lead us down the wrong path. We need the right needle, not any needle. Each of our systems is internally coherent and externally isolated. Atlas , our telemetry platform, knows applications and their time series. Radar, our alerting system, knows thresholds and firing history. incident.io knows severities and responders. PagerDuty knows rotations. Spinnaker knows what shipped and when. And our Slack history knows, in a form no query engine can reach, which engineer solved something very similar last quarter and what they found. The difficulty is that they do not agree on what they are talking about. A thing that is an application in one system is a service in a second and a cluster in a third, with names differing by a suffix, a casing convention, or a rename only a couple of people remember (SMEs, ring a bell?). Joining across them requires a human carrying the mapping in their head, and that person becomes the bottleneck in such cross-domain investigations. The hard part of end-to-end observability is probably better understood as a data modelling problem. What we lacked was an explicit, machine-readable agreement about the entities in our operational world. The Ontology This agreement has a name: an ontology . Ontology is a formal specification of types, the properties they carry, and the relationships they may have. Its unit is the triple , one fact expressed as subject, predicate, object. Consider the following example triples. api-gateway   rdf:type       ops:Application . api-gateway   ops:ownedBy    \"Team Bedrock\" . api-gateway   ops:deployedIn \"us-east-1\" . INC-5377      rdf:type       ops:Incident . INC-5377      ops:affects    api-gateway . INC-5377      ops:severity   \"SEV 2\" . In ",
+    "images": [
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*oFq_6JphuwR2l1zG6i8J5A.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*YFPCXLL1qt2gFmNTj5wpOQ.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*8BEaMy8uy3bqqAjTF3pOjA.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*RQ_OG2v2NBva79ErwWtfdA.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*-e5b7KxpaHth1viAJBn3sg.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*6w2aBzfjw69aM92HpbBaAA.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*jVcQa_dQRUXtWwxNgoVepA.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*W-yWjP_jlVKsGT5L81YjiA.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*B38gUYJ6jRy8x5mEJYD89g.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*xRVtYEGcuAqHbJmh99QXTA.png",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      },
+      {
+        "url": "https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=421392cf5adf",
+        "alt": "Ontology-Driven Observability: Building an End-to-End Knowledge Graph at Netflix Scale"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article présente des infographies d'architecture système majeures (11 schémas) et aborde la maîtrise de la complexité des architectures microservices distribuées à grande échelle via un graphe de connaissances ontologique. Cela s'inscrit directement dans les axes 'Architecture évolutive & ingénierie logicielle' et 'Data'.",
+      "summary": "Cet article du Netflix Tech Blog explique comment pallier les limites des données d'observabilité traditionnelles (MELT) en construisant un graphe de connaissances orienté ontologie à très grande échelle. Face à la complexité des microservices distribués, cette approche modélise explicitement les relations du système pour accélérer le diagnostic de cause racine lors des régressions. Elle offre une vision holistique et contextuelle de l'architecture, indispensable pour réduire le temps d'investigation des incidents critiques.",
+      "key_concepts": [
+        "Observabilité",
+        "Graphe de connaissances",
+        "Ontologie",
+        "Architectures distribuées",
+        "MELT",
+        "Résolution d'incidents",
+        "Scalabilité"
+      ]
+    }
+  },
+  {
+    "title": "From 2,500 requests to 24: Rebuilding star history without the stargazers",
+    "link": "https://github.blog/engineering/architecture-optimization/from-2500-requests-to-24-rebuilding-star-history-without-the-stargazers/",
+    "published": "Wed, 14 Oct 2026 19:11:33 +0000",
+    "source": "GitHub Engineering",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "devops",
+      "cicd",
+      "code-quality"
+    ],
+    "content": "Maintainers look at star history to answer a practical question: did a launch, release, or event change a project’s trajectory? To reconstruct that curve from the GitHub API, tools had to request pages of stargazer records (each person who currently stars the repository and when they starred it), keep the timestamps, and throw the identities away. Over time, that design created problems at both ends. Identities were available for bulk collection, so bad actors started scraping public stargazer lists for spam and phishing campaigns. For highly starred repositories, the endpoint could also make the database process many thousands of entries to return a single page. The fix seemed clear: return counts instead of people. But returning less data didn’t actually make the query any cheaper. Now maintainers have a direct way to get the curve: we built an endpoint that returns up to 30 weeks of daily star counts in a single request, with no identities attached. Keeping that cheap to serve meant reducing how much data the database processed, not just how much it returned, and the endpoint does that by filtering stars by time before it counts anything . What maintainers need from star history We first addressed the immediate risks to developers and to our database by restricting stargazer and watcher lists to repository administrators and collaborators . After the access change, callers without the required permission could receive an empty response or a 403 Forbidden response. That change also cut off tools that had used the old response to calculate star history, often without displaying or otherwise using the usernames it returned. So we talked with maintainers and tool builders to understand what they still needed. They used star history as an approximate signal of interest: to compare activity before and after a release, or to see whether an announcement reached new developers. What they cared about was the curve. The old API response had made identity look like part of that contract because every timestamp arrived attached to a user. In practice, tools such as Star History needed counts and dates, not usernames or other user data. Once identity was no longer part of the requirement, we could design an aggregate endpoint for the actual job: retrieving changes in star counts over time at a useful resolution. When the API change disrupted Star History, users rallied around the project. GitHub’s Community team listened and connected us with product engineering, who dug into our use case and worked alongside us to design a purpose-built endpoint. A difficult situation became a constructive collaboration between GitHub, Star History, and the broader community—ultimately leading to a better solution. Tianzhou Chen, star-history.com maintainer and Bytebase co-founder Why the original endpoint was expensive Once we knew what maintainers needed, the next step was understanding why the original design couldn’t provide it cheaply. The original GET /repos/{owner}/{repo}/stargazers endpoint was built to answer a simple question: who starred this repository? It returned a paginated list of people, and if the request specified a custom media type, each entry also included when the star was created. The star model was built for the same job. It records the current set of people who have starred a repository, which keeps showing a star count or a list of stargazers simple. It was not designed as a historical event log: when someone removes a star, that record is removed. When tools began using the list as a time series, reconstructing a growth curve meant retrieving individual identities and processing every current star. Because each page held at most 100 people, the work grew with the repository’s popularity: building the full curve for react/react , with about 251,000 stars, took about 2,511 requests, so tools often ran into rate limits or sampled pages instead of reading them all. Serving a page required the database to query the repository’s current stars. Due to a bug in the pagination implementation, every request also counted all of those stars to work out how many pages existed, even though the caller received only one page of up to 100 people. On a highly starred repository, that meant counting many thousands of entries on every request. In the week before we restricted access, nearly 37,000 of these count queries ran slowly enough to be logged, averaging nearly 3 seconds each, and database safeguards killed more than 1,000 of them, which contributed to request timeouts. The chart below shows what all that counting cost. After we restricted access, the database served about 60% fewer stargazer requests, and the total time it spent on the count query fell by about 80%. Approaches we considered Removing identities handled the privacy requirement. The harder part was keeping each request from scanning the repository’s entire current star set. Keeping events without identities Our first spike kept one record per star and re",
+    "images": [],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "Excellente étude de cas sur la conception d'API, la scalabilité et la cybersécurité. Elle illustre parfaitement comment le principe de minimisation des données (Privacy by Design) permet de résoudre simultanément des problèmes de sécurité (scraping/phishing) et d'optimiser drastiquement les charges en base de données.",
+      "summary": "GitHub a repensé son API d'historique des étoiles afin de résoudre des problèmes majeurs de performance et de confidentialité liés à la collecte massive d'identités d'utilisateurs. En remplaçant l'extraction de données individuelles par un point d'accès fournissant des agrégats temporels, le système réduit le nombre de requêtes de 2 500 à 24 pour afficher une courbe de tendance. Cet article démontre comment réaligner un contrat d'API sur le besoin fonctionnel réel permet d'alléger la charge système tout en renforçant la sécurité des données.",
+      "key_concepts": [
+        "Conception d'API",
+        "Optimisation des requêtes",
+        "Minimisation des données",
+        "Cybersécurité",
+        "Scalabilité",
+        "Agrégation de données"
+      ]
+    }
+  },
+  {
+    "title": "Reading Observability Tools? That’s a Robot’s Job",
+    "link": "https://www.lastweekinaws.com/blog/reading-observability-tools-thats-a-robots-job/",
+    "published": "Thu, 28 May 2026 14:15:00 +0000",
+    "source": "Last Week in AWS",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "aws",
+      "cloud",
+      "finops",
+      "newsletter"
+    ],
+    "content": "Last Thursday Honeycomb was kind enough to hand me the closing keynote slot at O11yCon, a conference whose entire premise is that observability matters and the people in the room are the ones who would know. I used that slot to argue that the primary reader of your telemetry is no longer a human, and that almost every design decision in the observability stack (including the framework most of the industry uses to describe its own job) was built for a reader who isn't sitting in the chair anymore.\n\nI should probably explain a bit.\n\n## How We Got Here\n\nAbout two weeks before the talk, my co-founder Mike Julian—the other half of Duckbill, the company that pays me to have opinions about cloud bills—went looking on the Anthropic dashboard for the per-user cost view that exists on every other SaaS product humans have ever bought. He could not find it. He asked the internet.\n\nThe answer came back from someone in customer-facing engineering at Anthropic, and it was… less than it could have been. There is no per-user cost view. Plans are flat per-seat. If you want cost estimates per user, you can—and I want you to feel the weight of this phrase the way I did when I read it—\"hook up OTel.\"\n\nThe answer to a billing question was: get the OpenTelemetry SDK, wire up a collector, pipe the metrics into a backend, and build the dashboard you wish we had.\n\nThis is not the fault of the engineer who replied. She gave the customer-service-approved answer her org had set her up to give. The answer her *company* put in her mouth, though, is the most interesting / horrifying thing I've read on X The Everything App® this year, because it's going to be the right answer more often, not less. And that's not because vendors are lazy, but because the questions are getting harder, faster than the dashboards can keep up.\n\nSo everyone in that room—and most of you reading this—is about to wire up a lot of OTel.\n\nThe rest of the talk was about what happens *after* you do.\n\n## The Three Pillars, Translated Into English\n\nCharity Majors has been arguing for the better part of a decade that \"metrics, logs, and traces\" is a marketing framework that observability vendors love and engineers should be suspicious of. She is, as is her habit, correct. Austin Parker [made the same argument from the OpenTelemetry side last year](https://www.honeycomb.io/blog/opentelemetry-is-not-three-pillars): the three-pillars framing treats telemetry as three siloed signal streams when the whole point of OTel is that they're unified by shared distributed context. Honeycomb has been saying out loud, for a while now, that the pillars metaphor was architecturally wrong from the start.\n\nMy argument is narrower and meaner: even if you didn't buy that one on the merits, the audience for telemetry has changed in a way that breaks the framing for a second, independent reason. So now it's wrong twice.\n\nPut more bluntly than the marketing pages can:\n\n- **Metrics** are for the human who wants to confirm a hunch.\n- **Logs** are for the human who has run out of better ideas.\n- **Traces** are for the human who finally gave up on the first two.\n\nAll three were designed for the same reader: A human. With eyes, intuition, and the ability to skim a dashboard and notice that the orange line is doing something the orange line should absolutely not be doing. And critically: with a finite amount of time, which means the *visualization* mattered as much as the underlying data.\n\nThat reader has been quietly replaced, and the seat is mostly empty now.\n\nWhat's increasingly reading the telemetry is a process. It does not have eyes. And thus it can't skim nor tell at a glance that the orange line going up is bad and the green line going up is good. It does not understand your color scheme, a surprisingly common sentiment given most companies' \"interesting\" choices regarding color palette. It cannot appreciate the dashboard you cleverly built that arranges six panels in a way that tells a story to a senior engineer (who was likewise unappreciative of your hard work, but that's senior engineers for you).\n\nBut it can read attributes, follow trace IDs, connect dots, and of course it can grep, very quickly, across an enormous amount of structured data.\n\nThat is a profile of a reader, but notably it is not the reader any of these tools were built to serve.\n\n## The Two Pillars That Lose\n\nMetrics: it's effectively an agentic dead end. A graph that says \"errors went up at 3pm\" is useful information for a human, who looks at it, mutters something uncharitable about whoever was on deploy duty, and goes to investigate. For an agent, the same graph is the end of the trail. It is an *aggregate* and thus inherently lossy. The shape of the data the agent could have followed has been crushed flat by a mathematical wheat thresher into a count. The metric does not remember which spans contributed to it. Now sure, metrics will continue to page you, which is arguably useful though annoying. They will continue to an",
+    "images": [],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 7,
+      "reason": "Cet article traite de l'évolution paradigmatique de l'observabilité cloud (OpenTelemetry) et de la transition vers une consommation de la télémétrie automatisée par l'IA (Agentic AI/Automation), ce qui s'inscrit directement dans les axes d'architecture évolutive et de Data/AI.",
+      "summary": "L'auteur soutient que le lecteur principal des données de télémétrie n'est plus un humain mais des agents automatisés et l'IA. À travers l'exemple de la gestion des coûts d'API SaaS et de la montée en puissance d'OpenTelemetry (OTel), l'article remet en cause le paradigme traditionnel des trois piliers (logs, métriques, traces). Il invite à repenser l'architecture des systèmes d'observabilité pour des usages automatisés et unifiés dans des environnements cloud complexes.",
+      "key_concepts": [
+        "Observabilité",
+        "OpenTelemetry (OTel)",
+        "Agentic AI",
+        "FinOps",
+        "Architecture Cloud",
+        "Télémétrie"
+      ]
+    }
+  },
+  {
+    "title": "EP229: 8 Chunking strategies for RAG-based agents",
+    "link": "https://blog.bytebytego.com/p/ep229-8-chunking-strategies-for-rag",
+    "published": "Sat, 17 Oct 2026 15:30:51 GMT",
+    "source": "ByteByteGo (Alex Xu)",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "system-design",
+      "distributed-systems",
+      "architecture",
+      "scalability"
+    ],
+    "content": "The all-in-one intelligent cloud (Sponsored) Y our app, live in seconds, for free. Railway’s push-button compute, storage, and networking is available immediately upon sign-up. Humans and agents alike operate on one vertically integrated system including hardware, software, and a prompt-to-production experience. Sign up with the link below for free cloud credits and let your agents cook. Start free This week’s system design refresher: How to Test Your Code (Even When AI Writes It) 8 Chunking strategies for RAG-based agents Google Translate: The Ideas Behind Neural Translation Agent Skills, Clearly Explained PostgreSQL versus MySQL How to Test Your Code (Even When AI Writes It) 8 Chunking strategies for RAG-based agents Fixed-Size: cuts text every fixed number of tokens, with a small overlap. Recursive: splits on paragraphs first, falling back to lines then words and characters only when a piece is still too big. Document-Based: splits wherever the document already marks a break, a heading, a chapter, an HTML tag, so a markdown file becomes one chunk per section on its own. Semantic: embeds each sentence, checks its similarity to the one before it, and starts a new chunk when that similarity drops. This finds real topic shifts instead of guessing by length. LLM-Based: asks an LLM to rewrite the text as standalone propositions, one idea per line, and turns each into a chunk, high quality but expensive across a large corpus. Agentic: an AI agent reads each document, decides what it is (code, contract, table), and picks the chunking method for that file instead of one rule for everything. Late Chunking: runs the full document through an embedding model, then applies normal split boundaries and mean-pools within each boundary to create chunk embeddings. Hierarchical: breaks the document into layers, sections, paragraphs, then sentences Over to you: which chunking strategy are you running in production? Google Translate: The Ideas Behind Neural Translation A simplified illustration of common techniques. Not an exact map of Google Translate’s current system. Detect language. A tiny classifier predicts the source language in milliseconds. Tokenization. A BPE tokenizer splits the text into subword tokens, so the model can handle any word in any language. Add target token. The model can handle every language pair. A special token like <2es> is prepended to the token sequence to steer the output toward Spanish. Encoder. The tokens pass through Transformer layers. The output is a sequence of vectors, corresponding to each input token. Decoder. Then the decoder part of the Transformer can predict the probability distribution for the next token conditioned on the encoded vectors. Beam search. Instead of greedily picking one token at a time, beam search uses the decoder to keep several candidate translations during generation. The final output is the one with the highest probability. Over to you: Do you think AI labs and frontier models will make services like Google Translate obsolete? Agent Skills, Clearly Explained Why do we need Agent Skills? Long prompts hurt agent performance. Instead of one massive prompt, agents keep a small catalog of skills, reusable playbooks with clear instructions, loaded only when needed. Here is what the Agent Skills workflow looks like: User Query: A user submits a request like “Analyze data & draft report”. Build Prompt + Skills Index: The agent runtime combines the query with Skills metadata, a lightweight list of available skills and their short descriptions. Reason & Select Skill: The LLM processes the prompt, thinks, and decides: “I want Skill X.” Load Skill into Context: The agent runtime receives the specific skill request from the LLM. Then, it loads SKILL. md and adds it into the LLM’s active context. Final Output: The LLM follows SKILL. md, runs scripts, and generates the final report. By dynamically loading skills only when needed, Agent Skills keep context small and the LLM’s behavior consistent. Over to you: What skills would you find most useful in agents? PostgreSQL versus MySQL Built using the C language, PostgreSQL uses a process-based architecture. You can think of it like a factory with a manager (Postmaster) coordinating specialized workers. Each connection gets its own process and shares a common memory pool. Background workers handle tasks like writing data, vacuuming, and logging independently. MySQL takes a thread-based approach. Imagine a single multi-tasking brain. It uses a layered design with one server handling multiple connections through threads. The magic happens using pluggable storage engines (such as InnoDB, MyISAM) that you can swap based on your needs. Over to you: Which database do you prefer?",
+    "images": [
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!9-Hk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F88462ca4-b0a1-4441-9537-59dae9d5ef65_2484x3002.png",
+        "alt": "EP229: 8 Chunking strategies for RAG-based agents"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!3rxF!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2e1d608c-f75c-44a5-81cd-6f92a7d55890_1600x840.png",
+        "alt": "EP229: 8 Chunking strategies for RAG-based agents"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!9-Hk!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F88462ca4-b0a1-4441-9537-59dae9d5ef65_2484x3002.png",
+        "alt": "EP229: 8 Chunking strategies for RAG-based agents"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!PWTF!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc83631a3-ecd6-41ea-94a0-541f02b8908f_2484x3002.png",
+        "alt": "Image"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!YWY0!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7f3431f7-a501-473e-9ad0-5dfd0861d3c3_2360x2960.png",
+        "alt": "Image"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!h8d0!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5f67fe5-0efa-4fc6-98da-d176b60b1a92_2508x3000.jpeg",
+        "alt": "Image"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article est particulièrement pertinent pour l'axe 'Data & Agentic AI'. Il aborde des patrons d'architecture logicielle et de traitement de données essentiels pour les systèmes d'IA générative (RAG), enrichis par 6 infographies d'architecture technique de haute qualité issues de ByteByteGo.",
+      "summary": "Cet article détaille huit stratégies de découpage (chunking) de données essentielles pour optimiser les architectures RAG et les agents IA en entreprise. Il analyse des approches structurantes telles que le découpage sémantique, hiérarchique, tardif (Late Chunking) et piloté par agent (Agentic) afin d'améliorer la pertinence de la recherche d'information. L'article illustre également le fonctionnement des architectures Transformer à travers l'exemple de traitement de texte de Google Translate. Ces patterns d'ingénierie apportent des guides pratiques pour concevoir des services IA scalables et robustes.",
+      "key_concepts": [
+        "RAG",
+        "Agentic AI",
+        "Chunking Strategies",
+        "Transformer Architecture",
+        "Ingénierie IA",
+        "Scalabilité"
+      ]
+    }
+  },
+  {
+    "title": "How to Design for Failures",
+    "link": "https://blog.bytebytego.com/p/how-to-design-for-failures",
+    "published": "Thu, 15 Oct 2026 15:31:01 GMT",
+    "source": "ByteByteGo (Alex Xu)",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "system-design",
+      "distributed-systems",
+      "architecture",
+      "scalability"
+    ],
+    "content": "It is impossible to build a failure-proof software system. Sure, a system can go through its lifecycle without any failures. But you can’t provide a guarantee that it will never fail. You might think that if we write perfect code, we can get rid of failures. But writing correct application code is just one part of the problem. Even perfectly written software depends on a physical computer, power availability, working storage, and so on. If the machine loses power, the software will fail no matter how good it is. Therefore, you have to design for failure. This means deciding in advance how a system should behave when some of its parts are not working correctly. In this article, we’ll look at the various strategies that can help developers deal with failures in their systems. Here’s what we will cover: Why adopt an “assume everything breaks” mindset Avoiding faults vs tolerating faults How to figure out the scope of a failure How to reduce the impact of a failure How to handle failures while running the system correctly How to measure recovery from failures Why Assume That Everything Can Break Read more",
+    "images": [
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!FxXL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F71fdfae2-f56b-4ff8-a7a9-dc661cbc6e6d_2650x3068.png",
+        "alt": "How to Design for Failures"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!FxXL!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F71fdfae2-f56b-4ff8-a7a9-dc661cbc6e6d_2650x3068.png",
+        "alt": "How to Design for Failures"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article traite directement de la résilience et du design de tolérance aux pannes, un sujet crucial pour l'architecture cloud et bancaire (Axe 2 : Architecture évolutive & ingénierie logicielle). Il contient également 2 infographies d'architecture technique majeures.",
+      "summary": "Cet article explique pourquoi aucun système ne peut être totalement infaillible et prône une approche basée sur le principe du 'design for failure'. Il détaille les stratégies permettant de distinguer l'évitement des pannes de la tolérance aux pannes, tout en proposant des techniques pour circonscrire le périmètre et l'impact des dysfonctionnements. Enfin, l'auteur présente des méthodes pour maintenir le système en fonctionnement dégradé et mesurer efficacement son temps de rétablissement.",
+      "key_concepts": [
+        "Design for Failure",
+        "Tolérance aux pannes",
+        "Résilience système",
+        "Architecture Cloud",
+        "Isolation des défaillances",
+        "MTTR"
+      ]
+    }
+  },
+  {
+    "title": "Issue #371: Could your SaaS be replaced by a Markdown File? 📝",
+    "link": "https://offbynone.io/issues/371/",
+    "published": "2026-07-07T12:00:00Z",
+    "source": "Off-by-none (Jeremy Daly)",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "serverless",
+      "event-driven",
+      "cloud-native",
+      "aws"
+    ],
+    "content": "Could your SaaS be replaced by a Markdown File? 📝 In our previous issue , Anthropic launched Claude Sonnet 5, CloudFormation got much faster, and OpenAI started making Jalapeños. In this issue, Claude Cowork breaks free of your laptop, MiniMax lands on Bedrock, and we weigh what taste and judgment are still worth. Plus, we have lots of awesome content from the cloud, serverless, and AI communities. News & Announcements Most of the interesting news from this week is around agent plumbing, and AWS still seems to be doing a lot of that work. The most interesting is structured memory filtering with metadata in AgentCore Memory , which layers attribute-based filtering on top of namespace isolation. Memory scope and attributes are two different things, and it's nice to see that AWS is getting this one right. AgentCore also bumped its default runtime quotas , now up to 200 agent interactions and 25 new sessions per second, with US East and West carrying 5,000 concurrent sessions. More headroom is good, just be sure to use it wisely. On the model side, MiniMax models are now on Amazon Bedrock across 14 regions. I like the MiniMax models, and with tool-calling, implicit prompt caching, and $0.30 price tag per million input tokens, it could be a nice drop-in for your agentic workflows. AWS also shipped an open source MCP server for the Registry of Open Data , giving AI assistants access to more than 1,100 public datasets for natural-language discovery. Useful for anyone who wants to ground their research against satellite imagery, climate, genomics data, etc. without knowing the catalog cold. For the folks who actually keep things running in the cloud, ECS picked up real-time deployment observability in the console with a live timeline, circuit breaker monitoring, and failed-task diagnostics at no extra charge, which is exactly the kind of thing you appreciate at 2 a.m. while watching a rollout stall. And Cognito moved API rate limits to self-service , so you can raise them from the console up to your account maximum instead of opening a Service Quotas ticket and waiting. Outside of AWS, Claude Cowork landed on web and mobile with background execution and scheduled runs, so a task can prep your morning briefing at 6am and ping your phone when it needs a decision before continuing. That was a big theme at the AI Engineer World's Fair last week, workflows moving off your laptop so you're no longer limited by compute (just money). Together AI raised $800M at an $8.3B valuation to grow its AI-optimized public cloud. They claim their ATLAS technology speeds up some inference workloads by as much as 400%. Vercel will now run any Dockerfile on its Fluid compute platform, so Go, Rails, or Spring Boot deploy with the same preview-and-scale workflow as everything else. And EventCatalog v4 reframes itself from event docs to a broader architecture catalog, adding a Systems resource type and an agent that keeps your docs synced to the codebase. Tutorials Teaching models to forget: Selective unlearning with Amazon Nova by Qian Hu Build a serverless image editing agent with Amazon Bedrock AgentCore harness by Salman Ahmed Automatically redact PII in images with Amazon Nova by Caroline Des Rochers Data masking in Amazon RDS for Oracle by Jobin Joseph Choosing a Claude model and effort level in Claude Code by Lydia Hallie I Built PR Preview Environments With AWS Lambda MicroVMs and Cut Staging Costs by 78% by Jatin Mehrotra Reads Ten years of micro-frontend decisions, condensed into a skill by Luca Mezzalira Luca took a decade of hard-won micro-frontend lessons and packed them into a skill that keeps AI agents from wrecking your boundaries. If you've ever watched a cross-boundary import or a shared global sneak into a codebase, this is the guardrail you wish you'd had. What America has meant to me by Shawn \"swyx\" Wang Swyx walks through his three \"runs\" in America across almost twenty years, from finance to engineering to founding Latent Space and the AI Engineer movement. Claude Sonnet 5 Launch Analysis: What Changed, What Matters, and What to Validate by Guille Ojeda Guille breaks down what actually changed in Sonnet 5, including the adaptive thinking defaults, effort controls, and a tokenizer shift that bumps your token counts by about 30%. The real takeaway is to validate against your own workloads instead of trusting the benchmarks. In defense of AI mandates by Charity Majors Charity argues that top-down AI mandates give managers the cover they need to actually spend time and budget on adoption. Her point is that companies have to decide whether AI is existential or optional, then fund that decision like they mean it. A Field Guide to Claude Fable: Finding Your Unknowns by Thariq Shihipar Thariq lays out a framework for categorizing what you don't know and applying the right pattern at each stage of an AI coding workflow. The blind spot passes and pre-implementation planning are the parts you should steal first. I replaced my Gi",
+    "images": [],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 7,
+      "reason": "Cet article survol de nombreuses nouveautés pertinentes en matière d'IA agentique (AgentCore, Claude Cowork, MCP server) et d'architecture cloud (EventCatalog v4, observabilité ECS, Vercel Fluid Compute). Bien qu'il manque de schémas d'architecture explicites ou de Wardley Maps, le contenu couvre directement mes axes stratégiques 'Data & Agentic AI' et 'Architecture évolutive'.",
+      "summary": "L'article met en avant les dernières avancées autour des agents IA avec des fonctionnalités comme le filtrage de mémoire structurée dans AWS AgentCore et l'intégration de MiniMax sur Amazon Bedrock. Côté infrastructure et architecture, AWS améliore l'observabilité en temps réel d'ECS tandis qu'EventCatalog v4 évolue vers un catalogue d'architecture global synchronisé par agent. Enfin, l'exécution d'agents en arrière-plan et le support de Dockerfiles sur Vercel illustrent une convergence accrue entre l'ingénierie logicielle et l'IA agentique.",
+      "key_concepts": [
+        "Agentic AI",
+        "AWS Bedrock",
+        "AgentCore Memory",
+        "EventCatalog",
+        "Observabilité ECS",
+        "MCP Server",
+        "Architecture Catalog"
+      ]
+    }
+  },
+  {
+    "title": "Issue #370: Live from AI Engineer World's Fair 🎡",
+    "link": "https://offbynone.io/issues/370/",
+    "published": "2026-06-30T12:00:00Z",
+    "source": "Off-by-none (Jeremy Daly)",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "serverless",
+      "event-driven",
+      "cloud-native",
+      "aws"
+    ],
+    "content": "Live from AI Engineer World's Fair 🎡 In our previous issue , AWS Summit NYC unsurprisingly went heavy on AI agents, Lambda picked up MicroVMs for isolated sandboxes, and AWS Blocks brought IfC back into the conversation. This week, Anthropic launches Claude Sonnet 5, CloudFormation gets much faster, and OpenAI starts making Jalapeños. Plus, we have plenty of excellent cloud, serverless, and AI content from the community. News & Announcements I'm hanging out at the AI Engineer World's Fair this week in San Francisco, and the vibe here is amazing. We'll get to that in a minute. The big headline is Claude Sonnet 5. Anthropic shipped it with a real jump in coding and agentic performance at Sonnet pricing, with introductory rates of $2 and $10 per million tokens through August 2026. It's already on AWS via Bedrock and the Claude Platform, and Aamna Najmi's walkthrough has the SDK and Converse examples. Anthropic paired that with platform news: Claude is GA in Microsoft Foundry (Opus 4.8 and Haiku 4.5, Azure- or Anthropic-hosted), a self-hosted Claude apps gateway that adds SSO and centralized policy to Claude Code on Bedrock and GCP, and agent identity , which finally gives Claude Tag its own workspace account instead of borrowing a human's. On AWS, CloudFormation got faster with Express mode speeding up stack operations up to 4x by returning once a configuration is applied ( Channy's writeup covers the tradeoffs), and pre-deployment validation now catches quota, Config, and ECR issues before provisioning. Faster loops and fewer failed deploys is what the codegen era needs out of IaC. ElastiCache added Valkey 9.1 with a new I/O threading model and commands like HGETDEL (more details here ). Also note that AWS is moving several services to maintenance mode on July 30, including Bedrock Agents (now Bedrock Agents Classic), Kendra, and Q Business. Existing customers can stay, but if you just haven't gotten around to trying out myApplications on the AWS Console yet, you're out of luck. 😉 Glad to see that AWS continues to trim some fat, but as I've said before, they should have taken the whole leg at once instead of just cutting out the rot. That's a horrible visual, but an apt analogy IMO. Outside AWS, Oracle opened up MySQL governance with AWS and Google Cloud on the steering committee, OpenAI and Broadcom unveiled Jalapeño , a from-scratch LLM inference chip already running GPT-5.3-Codex-Spark, and OpenAI previewed GPT-5.6 in three variants with a phased rollout. I know some people with access and now I'm super jealous. Tutorials Getting started with loops by Anthropic Build generative UI for AI agents on Amazon Bedrock AgentCore with the AG-UI protocol by Ryan Razkenari Fine-tune Amazon Nova models for accurate email data extraction by Le Vy Pair Nova 2 Lite with Claude for cost-optimized document processing by Sanghwa Na How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic by Bojan Jakimovski User authentication and session management with Amazon Aurora DSQL by Chaitanya chary Chatlapally AWS Amplify + Lambda MicroVMs = A Serverless Linux Desktop! by Kanahiro Iguchi I made an AWS Lambda MicroVM publicly accessible for $0/month (here's the full setup) by Alexey Vidanov Reads Lessons learned from scaling to 1 million Lambda functions by Ben Freiberg A million Lambda functions across thousands of accounts is the kind of scale that breaks tooling nobody expects to break, and CloudFormation StackSets is right at the top of that list. Read it for the observability cost lessons, which is where most teams get caught off guard. PSA: That probably doesn't need to be SaaS | Ready, Set, Cloud! by Allen's point about builders shipping products now instead of writing up what they learned is one I've felt myself lately. The tradeoff he names, easier building at the cost of shared knowledge, is real and has stuck with me. Make AI Boring Again by Charity Majors Charity's case for learning AI so you understand how it fails, rather than opting out, is the right instinct for engineers. She doesn't wave away the real problems around training data, labor, and energy, which is what makes the argument land. AWS Fargate vs Lambda: When Does Lambda Stop Being Cheaper? by Matt S The useful reframe here is that Lambda's breakeven is driven by execution duration rather than request volume, which is backwards from how most people reason about it. A 200ms API staying cheaper up to 6-8M calls a month is a handy number to keep in your back pocket. Why We Built Our Own CRM for Under $5 using AWS Kiro by Lee Gilmore Lee provides a solid writeup advocating build versus buy, with a clever DynamoDB-to-Aurora DSQL sync using change data capture. Just remember the few dollars a month doesn't include the time you'll spend maintaining it, which is the part that'll bite you. But I'd probably build this myself too. 😂 Why I still approve my memory by hand by Javier Villanueva The argument that human-in-the-loop curation beats automate",
+    "images": [
+      {
+        "url": "https://offbynone.io/images/issues/ai-engineer-worlds-fair-2026.jpg",
+        "alt": "AI Engineer World's Fair"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": true,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article est particulièrement pertinent pour une veille d'Architecte d'Entreprise car il aborde l'écosystème de l'IA Agentique (Claude Sonnet 5, identité des agents, Bedrock AgentCore), la rationalisation des services Cloud (passage en mode maintenance de plusieurs services AWS) et l'optimisation des architectures software/IaC (CloudFormation Express mode).",
+      "summary": "Cette édition d'Off-by-none met en avant le lancement de Claude Sonnet 5 et l'introduction de la gestion de l'identité pour les agents IA, facilitant leur gouvernance. Elle traite également de la rationalisation du portfolio Cloud chez AWS avec le passage en mode maintenance de services comme Kendra et Bedrock Agents. Enfin, l'article souligne des gains de performance pour l'IaC grâce à CloudFormation Express et fait le point sur les architectures matérielles émergentes pour l'inférence d'IA.",
+      "key_concepts": [
+        "Agentic AI",
+        "Gouvernance des Agents IA",
+        "Rationalisation Cloud",
+        "AWS Bedrock",
+        "Infrastructure as Code",
+        "IaC",
+        "Claude Sonnet 5",
+        "CloudFormation"
+      ]
+    }
+  },
+  {
+    "title": "Running Apache Spark Jobs on IBM watsonx.data",
+    "link": "https://medium.com/ibm-data-ai/running-apache-spark-jobs-on-ibm-watsonx-data-1467f3b7b1f0?source=rss----59d66ec33f83---4",
+    "published": "Fri, 10 Jul 2026 13:04:58 GMT",
+    "source": "IBM Data & watsonx",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "ibm",
+      "watsonx",
+      "data-architecture",
+      "ai-governance",
+      "spark"
+    ],
+    "content": "Learn how to build, submit, monitor, and troubleshoot Spark applications using the watsonx.data Spark Engine with real world examples and best practices on watsonx.data lakehouse. If you’re coming from a traditional Spark background, your first question about IBM watsonx.data is probably: “Where’s spark-submit?\" The answer: there isn’t one. Watsonx.data exposes its Spark engine as a REST API. You POST a JSON payload, keep your spark job in a COS bucket, get back a job ID, and poll for the result. That’s the entire mental model shift. This guide walks through the complete end-to-end workflow using a real-world example: reading a CSV file from Cloud Object Storage (COS), loading it into an Iceberg table in the watsonx.data catalog, and then running a second Spark job to analyze the ingested data. Along the way, we’ll cover the practical pitfalls that aren’t in the official docs, the ones that will actually break your jobs in production. All the code referenced here lives in this GitHub repository: github.com/hitalukder/data-engineering ├── submit_job.py             ← runs locally; talks to the watsonx REST API ├── csv_to_iceberg.py         ← runs inside the Spark engine; reads CSV, writes Iceberg ├── sales_analysis_2026_q1.py ← runs inside the Spark engine; analyzes the ingested CSV ├── .env.example              ← credential template (never commit the real .env) └── requirements.txt What We’re Building The CSV lives in a COS bucket you own. A Spark job reads it and writes it out as an Iceberg table into the watsonx.data catalog, which is backed by a separate, watsonx-managed COS bucket. Both buckets need credentials wired up correctly, this is where most people get stuck, and we’ll cover exactly how to avoid that. Architecture diagram How a Job Flows Through the Engine, End to End Here’s a concise breakdown of what actually happens when you submit a job: API key exchange: submit_job.py calls get_access_token(), which POSTs your IBM_API_KEY to iam.cloud.ibm.com. IBM IAM returns a short-lived bearer token (about one hour) that authorizes every subsequent call to the watsonx.data engine. Upload Spark scripts to COS: Before submitting anything, your PySpark scripts (csv_to_iceberg.py / sales_analysis_2026_q1.py) are uploaded from your machine to spark-home-bucket via cos s3 cp. The engine can't receive code inline it has to pull it from a COS path at runtime. POST the job: submit_job.py sends a single POST /applications request carrying three things: the s3a:// path to the script, the CLI arguments, and the conf dictionary (HMAC credentials plus Hive auth). This returns a job_id. This POST is never retried in-process — the API has no idempotency key, and duplicate POSTs create duplicate jobs. Poll for state: poll_until_done() calls GET /applications/{job_id} every 10 seconds and logs the state transitions: accepted → running → finished. The poll loop tolerates transient 500s from the control plane — the Spark job keeps running regardless of whether the status endpoint answers cleanly. The engine executes: The watsonx Spark engine pulls the script from spark-home-bucket and runs it. On startup, it merges its own pre-configured defaults (catalogs, Hive metastore URI) with the conf you submitted (your HMAC credentials, Hive PLAIN auth). The script then reads the source CSV from raw-data-bucket using the HMAC credentials registered for that bucket. writeTo().overwritePartitions() The Spark executor writes the processed DataFrame to the target Iceberg table in the watsonx.data lakehouse catalog (bronze_catalog.bronze_schema). The write lands in bronze-bucket (the managed lakehouse COS bucket) using plain S3v4 HMAC signing instead of the default signer, because the default WatsonxAWSV4Signer rejects the API key at write time. Logs: Once the job reaches a terminal state, the engine flushes all driver stdout/stderr to spark-home-bucket at spark/{engine_id}/logs/{job_id}/. download_driver_logs() lists that prefix and downloads every file locally to logs/{job_id}/. This is your only window into what happened inside the engine — stack traces, row counts, and print statements all land here. Now let’s run the sample program from the GitHub repo. Prerequisites Before writing any code, you need four things set up in IBM Cloud: 1. A watsonx.data instance with a Spark engine provisioned. Find your engine in the watsonx.data console. Note the engine ID from the URL, it looks like spark669. 2. An IBM Cloud API key. Create one at cloud.ibm.com/iam/apikeys . This is how you authenticate to both the watsonx REST API and the Hive metastore. 3. HMAC credentials for your COS instance. This is the one step people miss. When creating a COS service credential, you must pass {\"HMAC\": true} in the parameters. IAM-only credentials don't work with Spark's S3A filesystem driver. 4. The Spark application script uploaded to COS. Watsonx pulls your PySpark script directly from a COS path, there’s no way to send it inline. We’ll cover this below. St",
+    "images": [
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*iEnJfBaAgT9D6-V7aF5WxQ.png",
+        "alt": "Running Apache Spark Jobs on IBM watsonx.data"
+      },
+      {
+        "url": "https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=1467f3b7b1f0",
+        "alt": "Running Apache Spark Jobs on IBM watsonx.data"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": true,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article aborde l'ingénierie Data moderne et les architectures Lakehouse (Apache Iceberg, Spark) sur un cloud d'entreprise avec un schéma d'architecture de flux de données. Bien qu'il se concentre spécifiquement sur l'écosystème IBM watsonx.data, la transition d'un modèle d'exécution classique vers des API REST et du stockage objet serverless est très pertinente pour nos axes 'Architecture évolutive' et 'Data'.",
+      "summary": "Cet article explique la conduite de traitements Apache Spark sur la plateforme IBM watsonx.data en passant du modèle traditionnel 'spark-submit' à une approche pilotée par API REST. Il détaille l'architecture de flux bout en bout, de l'authentification IAM au chargement de données CSV vers des tables Apache Iceberg stockées sur du Cloud Object Storage (COS). L'auteur partage également des retours d'expérience pratiques sur la gestion de l'idempotence, le polling d'état et la configuration de la sécurité en environnement de production.",
+      "key_concepts": [
+        "Apache Spark",
+        "IBM watsonx.data",
+        "Apache Iceberg",
+        "Data Lakehouse",
+        "API REST",
+        "Cloud Object Storage (COS)",
+        "PySpark",
+        "IAM Authentication"
+      ]
+    }
+  },
+  {
+    "title": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL",
+    "link": "https://medium.com/ibm-data-ai/ibm-watsonx-data-intelligence-metadata-enrichment-text-to-sql-bf03eef1451b?source=rss----59d66ec33f83---4",
+    "published": "Mon, 08 Jun 2026 15:03:51 GMT",
+    "source": "IBM Data & watsonx",
+    "category": "Cloud, Infrastructure & High Scale Engineering",
+    "tags": [
+      "ibm",
+      "watsonx",
+      "data-architecture",
+      "ai-governance",
+      "spark"
+    ],
+    "content": "From Natural Language to SQL (Text2SQL): watsonx.data Intelligence with DB2 IBM watsonx.data Intelligence helps you turn raw database tables into governed, semantically rich data assets that can be queried accurately with natural language. In this tutorial, you will load data into Db2, enrich metadata in watsonx.data Intelligence, test the Text2SQL API, and package the workflow into a FastAPI application. Core insight: Data without context is just bytes. Metadata enrichment gives your data meaning business terms, display names, descriptions, relationships, quality scores. Text2SQL then uses that meaning to let anyone ask questions in plain English and get trusted, governed, accurate answers. Reference Architecture What you will build By the end of this guide, you will have: A Db2 database loaded with a university dataset. A watsonx.data Intelligence project connected to Db2. Imported and enriched data assets with business-friendly metadata. Text2SQL working against your governed assets. A simple FastAPI service that sends natural-language questions to the Text2SQL endpoint and returns SQL. Prerequisites Before you start, make sure you have: An IBM Cloud account with access to watsonx.data Intelligence A Db2 instance with permission to create tables and load data An IBM Cloud API key for generating IAM tokens A watsonx.data Intelligence project Connection details for Db2: host, port, database, username, and password Supported SQL dialects The Text2SQL API supports multiple SQL dialects: For this tutorial, we use db2. db2 presto presto_sql postgresql mssql oracle snowflake API base URLs by region Semantic API endpoint base URL Choose the base URL that matches your watsonx.data Intelligence instance location: Dallas: https://api.dataplatform.cloud.ibm.com Frankfurt: https://api.eu-de.dataplatform.cloud.ibm.com London: https://api.eu-gb.dataplatform.cloud.ibm.com Tokyo: https://api.jp-tok.dataplatform.cloud.ibm.com Sydney: https://api.au-syd.dai.cloud.ibm.com Toronto: https://api.ca-tor.dai.cloud.ibm.com My instance is in Dallas us-south . Set your environment variables now, you will reuse them throughout the tutorial: export DIALECT=db2 export BASE_URL=https://api.dataplatform.cloud.ibm.com export IAM_API_KEY=<your-ibm-cloud-api-key> export WXD_PROJECT_ID=<your-project-id> Note for on-premises deployments: If you are running IBM watsonx.data Intelligence on IBM Software Hub (on-prem), the Text-to-SQL feature is delivered via a separate Semantic Automation component. Make sure you have applied the latest patch for your version (for example, the IKC 5.3.0 / watsonx.data intelligence 2.3.0 patch) before proceeding. The UI path to enable Text-to-SQL may differ slightly from the SaaS steps described in this guide. Steps for This Experiment Step 1: Load Data into Db2 Step 2: Generate an IBM Cloud access token Step 3: Configure watsonx.data intelligence Step 4: Create a DB2 connection Step 5: Import DB2 Assets Step 6: Add data classification categories Step 7: Enrich metadata using AI Step 8: Test the Text2SQL API endpoint Step 9: Build a FastAPI application to package the solution Architecture diagram text to sql Step 1: Load Data into Db2 Load your source data into Db2 first. For this tutorial, we use a university dataset with five tables: students, courses, teachers, enrollment, and grades. The CSV files are available in the GitHub repository. You can load data into Db2 in several ways: Db2 web UI (simplest for demos — shown below) Object storage import Db2 import utilities Python with pandas Other database ingestion tools Using the Db2 web UI: DB2 Data Upload — 1 Click Data and drag a CSV file or browse to select it. DB2 Data Upload — 2 Select a target schema. If no table exists, click New Table , columns are created automatically from the CSV headers. DB2 Data Upload — 3 Verify the load by checking that the tables exist and the row counts look correct. This is important because metadata enrichment and Text2SQL both depend on the underlying schema being loaded properly. DB2 Data Upload — 4 Click Next-> Begin load DB2 Data Upload — 5 Repeat for all five CSV files. Verify: After loading, confirm each table exists and the row counts look correct. Metadata enrichment and Text2SQL both depend on a properly loaded schema. Tip: Save your Db2 connection credentials now from the Service Credentials tab. You will need the host, port, database name, username, and password in Step 4. DB2 Service Credentials for login Step 2: Generate an IBM Cloud access token The Text2SQL API uses IAM Bearer tokens for authentication. Tokens expire, so you may need to regenerate one if you get a 401 error later. 2.1 Create an IBM Cloud API Key In the IBM Cloud console, click your user avatar (top-right) and select Manage → Access (IAM) . Go to API keys → Create . Enter a name, then copy and save the generated key immediately — it is shown only once. Security: Never commit your API key to source control. Store it in an environment variable or",
+    "images": [
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*oLp0hUImLEn__rp5nDmLmA.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*57TIMC53H5ouiIf-PHuhuw.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*W75rH5SUUg7omFFvr01Lpg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*mYjqXAF7gScB-ZKPRhLcqg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*aqlwEytLf3qTdRJ6c47KmQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*X9G4j7JVTwZ3C0F3oOf7EQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*f90LcwITPjytBk4fVZlrjQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*C8rWl7AID2fKydGUwDawHw.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*T7BVumZxEZ3QbHUhgXSkKw.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*Vrv20O0VcnnajCXTm05hPg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*JVlNgEBTPJ0ajdWEclWOzA.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*9lFO7vxgLV17Rp5qhRRceQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*7OWV7zuAQF-Q_GCMDFcShg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*iokJ2F_heQYfLVaL0UJxAg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*Ndd3JSV6ZMHEnYl_wC6Osg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*yHvCNadjQ7TTe3DXwlt3Ew.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*7ECEQP4zMhthZ0WOW8AoZg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*GRc-JJOjVdbIe2ll-LV5_Q.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*qvNFj5fAxA9_t27T9DC4jA.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*i_eWY6_R5k1Uull8Vqy3KQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*0_hyfL8tXxrH4CG9lLkShw.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*HpC5Fz99keIH7EEJ6uJSWA.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*swusLab7jEwE0lH_85XbvA.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*fisYgXaXPXU8MgC5V0tziQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*7Cn-z1O3ca4mrkS0o9JDJg.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*sNsVv-5HWT0rFBvBkTe1hw.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*bZtesiJwBYVRvCSVv3EIpQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*j4aM1bYqUZOkkCS7YlrOJQ.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*fDHAeoPwMkGypG3ijW1G7A.png",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      },
+      {
+        "url": "https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=bf03eef1451b",
+        "alt": "IBM watsonx.data Intelligence: Metadata Enrichment & Text-to-SQL"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": true,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article traite directement de l'axe Data & Agentic AI en abordant l'enrichissement sémantique des données et le Text-to-SQL sur des bases d'entreprise (Db2). La présence de 30 infographies d'architecture et schémas techniques justifie également une note élevée pour la veille d'un architecte d'entreprise.",
+      "summary": "Cet article fournit un guide pratique pour transformer des données brutes en actifs sémantiques gouvernés à l'aide d'IBM watsonx.data Intelligence. Il détaille la configuration d'une base Db2, l'enrichissement des métadonnées métiers et l'exposition des fonctionnalités Text-to-SQL via une API FastAPI. Pour un secteur comme la banque, cette approche montre comment faciliter l'accès en langage naturel aux bases de données d'entreprise tout en respectant la gouvernance.",
+      "key_concepts": [
+        "Text-to-SQL",
+        "watsonx.data",
+        "Gouvernance des données",
+        "Métadonnées sémantiques",
+        "Db2",
+        "FastAPI",
+        "Architecture de référence"
+      ]
+    }
+  },
+  {
+    "title": "How to Design a Good MCP Server 🔌",
+    "link": "https://refactoring.fm/p/how-to-design-a-good-mcp-server",
+    "published": "Thu, 15 Oct 2026 08:06:06 GMT",
+    "source": "Refactoring (Luca Rossi)",
+    "category": "Thought Leaders & Enterprise Architects",
+    "tags": [
+      "software-engineering",
+      "engineering-management",
+      "architecture",
+      "dev-practices"
+    ],
+    "content": "Hey, Luca here! Welcome to the ✨️️️️️️️ monthly free essay ✨️️️️️️️ from Refactoring. Every week I write an article to 170K+ engineers about how to make good software together. To get access to all our articles, resources, and our private community , subscribe to the full version . More and more products these days show up inside agent hosts like ChatGPT, Claude, Grok Bot, as plugins that the model can use. In many cases, agents also act proactively and recommend plugins that fit their current job. This means, as many predicted, that agents are becoming important distribution platforms , with many users discovering new products from inside them. Such plugins, under the hood, are powered by MCP servers , which wrap and expose the tool's functionality. On paper, these look easy to build. In practice, less so. I bet everyone who has played with agents for a while has found themselves routinely battling with MCPs that are either broken, or incomplete, or don’t work as intended. I surely have, and I keep seeing embarrassing stories popping up on the internet about it. Just last week, Figma got backlash for having hardcoded the list of allowed clients in their MCP server, effectively disabling popular tools like Pi and OpenCode. One of the creators of the MCP protocol himself chimed in to note that this is not how the protocol should work. Why does this happen? I believe many teams just underestimate what it takes to create good MCP servers. They think about them as simple API wrappers, assign the task to an intern, and call it done. Last year I wrote How to Design APIs for an AI World , because it was already clear that APIs needed to be adapted for when the caller was an agent rather than deterministic software. Fast forward to today, a lot has changed about how agents interact with software, so I am writing a sequel that 1) dives deeper, and 2) covers more of the product surface. To do this well, I am also looping in Luigi Pederzani and the guys at Manufact , who I have known for a long time. They are the authors of the open-source framework mcp-use and have been working on MCPs from the very early days, so they are the most knowledgeable people I know about this space. I will also be pulling real examples from products that are doing this right, like Notion, Block, Stripe, and Sentry, so you’ll leave this article with practical references that you can take inspiration from. So here is the agenda: 🧩 Jobs instead of endpoints — deciding which tools should exist in the first place. 🧭 Designing for an agent caller — descriptions, improvisation, errors, and UI. 🔄 The production lifecycle — what is different from running a normal backend. ⚖️ Self-host vs managed — figuring out when each one makes sense. ✅ Checklist — what to do with your team next week. Let’s dive in! Disclaimer: I am thankful to Manufact for partnering on this and sharing how they see MCP design and production in the wild. I am a fan of what they build and you should check it out. Learn more about Manufact As always, I will only write my unbiased opinion on the practices and tools covered, Manufact included. 🧩 Jobs instead of endpoints So, where do you start? In my experience, the most common mistake is simply taking the endpoints you already have and turning each of them into a tool. REST (or GraphQL) APIs are usually built around resources and CRUD verbs, which work great for software that knows exactly what it wants, and can express it as atomic operations. An agent, instead, is trying to complete a job on behalf of a user, like “file this bug with a reproduction and an assignee”, or “summarize the blockers of this sprint”. If jobs depart too much from what single API endpoints do, the model spends tokens (and time) finding the right paths, chains five calls where one would do, and may still fail the workflow the user actually wanted. Instead, it’s useful to work top-down, starting with the end in mind. List the handful of end-to-end workflows people actually ask agents to do with your product, and then design one tool, or a tight chain of tools, for each of them. This also gives you a rule of thumb for granularity: Too fine-grained — and you pay for multi-hop agent loops (LLM seconds times N) on top of a confused tool choice. Too coarse — like one mega-tool with a kitchen-sink schema, and arguments get brittle, recovery gets hard, and auth gets messy. A good default is tools that finish a job in one or two calls, batching related reads when you can and keeping multi-step flows for the domains that truly need them. When you do need them, make the intermediate state explicit in the responses, so the model can continue without guessing. A useful example is Notion, because they shipped both versions. In the Notion API, the content of a page is a tree of blocks (paragraphs, headings, to-dos and so on), and their first, open-source MCP server mapped each endpoint 1:1 to a tool , so agents had to work with blocks too. Blocks are a great abstraction f",
+    "images": [
+      {
+        "url": "https://substack-post-media.s3.amazonaws.com/public/images/e2e3ac1f-658d-4890-ba05-15fcac1955dd_2046x1366.png",
+        "alt": "How to Design a Good MCP Server 🔌"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!MqjY!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8b38a572-2e1c-4f8d-a3d6-dea12e18bff7_1176x1444.png",
+        "alt": "How to Design a Good MCP Server 🔌"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!YKLE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4ead9229-bef2-400a-a922-89c6cfb25c3a_1180x932.png",
+        "alt": "How to Design a Good MCP Server 🔌"
+      },
+      {
+        "url": "https://substackcdn.com/image/fetch/$s_!oUVq!,w_2400,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbf13648d-0168-4497-8058-e00672ada9c1_2418x1124.png",
+        "alt": "How to Design a Good MCP Server 🔌"
+      }
+    ],
+    "has_wardley": false,
+    "is_gcp": false,
+    "is_ibm": false,
+    "fetch_date": "2026-10-18",
+    "evaluation": {
+      "relevance_score": 8,
+      "reason": "L'article s'inscrit directement dans les axes 'Data & Agentic AI' et 'Architecture évolutive' en abordant la conception des serveurs MCP (Model Context Protocol) pour les agents IA. Il propose une réflexion architecturale sur l'adaptation des API aux appelants non déterministes, contient 4 infographies/schémas techniques et aborde le cycle de vie en production ainsi que les choix d'hébergement (Self-host vs Managed).",
+      "summary": "Cet article traite de la conception et du déploiement efficace des serveurs MCP (Model Context Protocol), indispensables pour exposer des services aux agents IA. Il explique pourquoi réduire ces serveurs à de simples wrappers d'API est une erreur et propose de reconcevoir les interfaces autour des tâches ('Jobs') de l'agent. L'auteur détaille les contraintes du cycle de vie en production, la gestion des erreurs pour un appelant IA et les critères d'arbitrage entre solutions gérées et auto-hébergées. Le contenu est appuyé par des retours d'expérience d'acteurs majeurs comme Stripe ou Notion et inclut des infographies d'architecture.",
+      "key_concepts": [
+        "Model Context Protocol (MCP)",
+        "Agentic AI",
+        "Design d'API pour IA",
+        "Architecture évolutive",
+        "Cycle de vie de production",
+        "Self-host vs Managed"
+      ]
+    }
+  }
+]

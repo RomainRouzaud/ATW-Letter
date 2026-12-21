@@ -1,15 +1,14 @@
-# **🚀 Agentische AI, Hybride Cloud & Rationalisatie: De Strategische Verkenning die Onze Architecturen Herdefinieert**
+# 🚀 Agentische AI, Hybride Cloud & Rationalisatie: De Strategische Verkenning die Onze Architecturen Herdefinieert
 
 **Deze week belicht de technologische verkenning belangrijke vooruitgang op het gebied van agentische AI, systeemrationalisatie en schaalbare architecturen.** Tussen het beheer van de kosten van autonome agenten, de standaardisatie van bedrijfsprocessen via ontologieën en de opkomst van agentische IDE's, zijn de uitdagingen op het vlak van productiviteit, governance en veerkracht nog nooit zo kritiek geweest voor grote ondernemingen.
 
 De ervaringsrapporten van Netflix, GitHub, AWS en Capital One illustreren een duidelijke trend: **AI is niet langer een eenvoudig automatiseringshulpmiddel, maar een centrale speler in onze systemen**, die een herziening van processen, architecturen en competenties vereist.
 
 ---
----
 
-## **1. 🔄 Rationalisatie & Vereenvoudiging van het Informatiesysteem**
+## 1. 🔄 Rationalisatie & Vereenvoudiging van het Informatiesysteem
 
-### **AI als hefboom voor standaardisatie van processen**
+### AI als hefboom voor standaardisatie van processen
 Grote bancaire en industriële organisaties worden vaak geconfronteerd met een **fragmentatie van bedrijfsprocessen** als gevolg van gedecentraliseerde groei. MUFG Bank heeft deze uitdaging opgelost door een **op ontologieën gebaseerde AI-oplossing** te implementeren, gekoppeld aan Amazon Neptune en Bedrock. Resultaat: een vermindering van **90% van de ontwikkeltijd** voor operationele procedures (van 11 naar 1 mandag), terwijl een consistente standaardisatie op wereldschaal wordt gegarandeerd.
 → [Lees het artikel](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
@@ -19,7 +18,7 @@ Grote bancaire en industriële organisaties worden vaak geconfronteerd met een *
 - **Onmiddellijke ROI**: De vermindering van documentatie- en trainingskosten is een sleutelargument voor financiële directies.
 
 ---
-### **Het einde van verouderde runbooks: richting agentische observability**
+### Het einde van verouderde runbooks: richting agentische observability
 De versnelling van AI-gedreven ontwikkeling maakt **handmatige runbooks verouderd** nog voordat ze worden bijgewerkt. Sourcegraph stelt een radicale benadering voor: het gebruik van **diepe semantische zoektools** en het **MCP-protocol (Model Context Protocol)** om incidentbeheer rechtstreeks in de huidige broncode te verankeren.
 → [Lees het artikel](https://sourcegraph.com/blog/sre-runbooks-ai-driven-development)
 
@@ -29,7 +28,7 @@ De versnelling van AI-gedreven ontwikkeling maakt **handmatige runbooks verouder
 - **Aanpassing aan agenten**: Systemen moeten worden ontworpen voor **geautomatiseerde lezers** (robots/AI) in plaats van voor mensen.
 
 ---
-### **Cloud Sovereignty & Post-Quantum: de nieuwe grenzen van cybersecurity**
+### Cloud Sovereignty & Post-Quantum: de nieuwe grenzen van cybersecurity
 Cloudflare introduceert een oplossing voor **geografisch beperkt sleutelbeheer** met behulp van **post-quantumcryptografie (PQ GeoKey Manager)**. Deze innovatie voldoet aan de behoefte aan **datasoevereigenschap** door te garanderen dat ontsleuteling alleen plaatsvindt op servers in geautoriseerde geografische zones.
 → [Lees het artikel](https://blog.cloudflare.com/post-quantum-geo-key-manager/)
 
@@ -39,7 +38,7 @@ Cloudflare introduceert een oplossing voor **geografisch beperkt sleutelbeheer**
 - **Vermindering van supply chain-risico's**: Strikte controle over vertrouwde derden.
 
 ---
-### **FinOps AI: het meten van de werkelijke kosten van autonome agenten**
+### FinOps AI: het meten van de werkelijke kosten van autonome agenten
 GitHub Engineering toont aan dat **het lokaal verminderen van tokens per tooloproep** contraproductief kan zijn als dit de AI dwingt om commando's opnieuw uit te voeren om ontbrekende context op te halen. Hun holistische benadering (ruiscompressie, verwijdering van onnodige opmaak) optimaliseert de **totale kosten van een taak** zonder afbreuk te doen aan de kwaliteit.
 → [Lees het artikel](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)
 
@@ -49,11 +48,10 @@ GitHub Engineering toont aan dat **het lokaal verminderen van tokens per toolopr
 - **Afstemming met financiële directies**: CFO's eisen actiegerichte metrics om AI-investeringen te rechtvaardigen.
 
 ---
----
 
-## **2. 🏗️ Schaalbare Architectuur & Software Engineering**
+## 2. 🏗️ Schaalbare Architectuur & Software Engineering
 
-### **De "Agent-first" architecturen: het heroverwegen van de fundamenten van het informatiesysteem**
+### De "Agent-first" architecturen: het heroverwegen van de fundamenten van het informatiesysteem
 Microsoft Azure benadrukt dat **agentische applicaties** (in staat om continu te handelen zonder menselijke tussenkomst) een toegewijde infrastructuur vereisen. Hun visie met **Azure Foundry en Entra Agent ID** streeft ernaar om agentarchitecturen de strengheid en naleving te bieden die grote ondernemingen eisen.
 → [Lees het artikel](https://azure.microsoft.com/en-us/blog/designing-agent-first-platforms-what-changes-when-agents-do-the-work/)
 
@@ -63,7 +61,7 @@ Microsoft Azure benadrukt dat **agentische applicaties** (in staat om continu te
 - **Traceerbaarheid van beslissingen**: Elke actie van een agent moet worden geaudit en omkeerbaar zijn.
 
 ---
-### **De afwijking van veerkracht: wanneer architectuurdiagrammen liegen**
+### De afwijking van veerkracht: wanneer architectuurdiagrammen liegen
 Azure belicht het fenomeen van **"resilience drift"**: voortdurende operationele wijzigingen maken theoretische diagrammen verouderd en introduceren opnieuw **single points of failure**. Veerkracht moet worden behandeld als een **dynamische eigenschap**, continu gemeten en gevalideerd.
 → [Lees het artikel](https://azure.microsoft.com/en-us/blog/your-architecture-diagram-is-not-your-resilience/)
 
@@ -73,7 +71,7 @@ Azure belicht het fenomeen van **"resilience drift"**: voortdurende operationele
 - **Bedrijfscontinuïteit**: Fouttolerantie moet zich uitstrekken tot AI-services.
 
 ---
-### **Multi-Region Resilience: de kunst van hybride orkestratie**
+### Multi-Region Resilience: de kunst van hybride orkestratie
 AWS Architecture Blog stelt een **active-active multi-region architectuur** voor voor gepersonaliseerde CloudFormation-resources, met **gedistribueerde locks op basis van DynamoDB Global Tables** om dubbele uitvoeringen te voorkomen en geautomatiseerde failover te garanderen.
 → [Lees het artikel](https://aws.amazon.com/blogs/architecture/building-multi-Region-resiliency-for-AWS-CloudFormation-custom-resource-deployment/)
 
@@ -83,7 +81,7 @@ AWS Architecture Blog stelt een **active-active multi-region architectuur** voor
 - **Operationele eenvoud**: Teams moeten herstelplannen kunnen testen en valideren zonder overmatige complexiteit.
 
 ---
-### **Oracle Database op AWS: beheerste hybride migratie**
+### Oracle Database op AWS: beheerste hybride migratie
 AWS beschrijft hoe een **hoogbeschikbare Oracle Database 19c** kan worden geïmplementeerd op Amazon Elastic VMware Service (EVS) met **Amazon FSx for NetApp ONTAP** als NFS-opslag. De oplossing maakt het mogelijk om bestaande VMware-tooling te behouden terwijl **sub-milliseconde latenties** en een **inter-regionaal disaster recovery plan (DRP)** worden geboden.
 → [Lees het artikel](https://aws.amazon.com/blogs/architecture/architect-highly-available-oracle-database-on-amazon-evs-and-fsx-for-ontap/)
 
@@ -93,11 +91,10 @@ AWS beschrijft hoe een **hoogbeschikbare Oracle Database 19c** kan worden geïmp
 - **Beheerste kosten**: Optimalisatie van opslag en back-ups verlaagt operationele kosten.
 
 ---
----
 
-## **3. 🧠 Data & Agentic AI**
+## 3. 🧠 Data & Agentic AI
 
-### **GraphRAG: agentische AI ten dienste van bancaire compliance**
+### GraphRAG: agentische AI ten dienste van bancaire compliance
 Neo4j demonstreert hoe **graphgeoriënteerde databases** complexe netwerken van financiële fraude kunnen visualiseren. Hun tool **Linkurious Enterprise**, gekoppeld aan Amazon Neptune, versnelt AML-onderzoeken (Anti-Money Laundering) tot **10 keer** door een holistisch overzicht te bieden van relaties tussen entiteiten.
 → [Lees het artikel](https://aws.amazon.com/blogs/database/intuitive-risk-investigation-with-amazon-neptune-and-linkurious-enterprise/)
 
@@ -107,7 +104,7 @@ Neo4j demonstreert hoe **graphgeoriënteerde databases** complexe netwerken van 
 - **Schaalbaarheid**: Grafen maken het mogelijk om **petabytes aan gegevens** te beheren zonder prestatieverlies.
 
 ---
-### **Text-to-SQL & Metadata Enrichment: democratisering van data-toegang**
+### Text-to-SQL & Metadata Enrichment: democratisering van data-toegang
 IBM watsonx.data Intelligence transformeert ruwe databasetabellen in **semantisch rijke assets** dankzij metadata-verrijking. Hun oplossing maakt het mogelijk om gegevens in natuurlijke taal te bevragen via een FastAPI, terwijl governance wordt gegarandeerd.
 → [Lees het artikel](https://medium.com/ibm-data-ai/ibm-watsonx-data-intelligence-metadata-enrichment-text-to-sql-bf03eef1451b)
 
@@ -117,7 +114,7 @@ IBM watsonx.data Intelligence transformeert ruwe databasetabellen in **semantisc
 - **Compliance**: Verrijkte metadata maken het mogelijk om de oorsprong van gegevens te traceren.
 
 ---
-### **LLM-as-a-Judge: zelfevaluatie op schaal**
+### LLM-as-a-Judge: zelfevaluatie op schaal
 Netflix heeft een geautomatiseerd evaluatiesysteem geïmplementeerd op basis van het concept **"LLM-as-a-Judge"**, waarbij een tweede model de kwaliteit van de uitvoer van een eerste model beoordeelt. Hun aanpak combineert **Human-in-the-loop** en **continu monitoren** om modeldrift te voorkomen.
 → [Lees het artikel](https://netflixtechblog.medium.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508)
 
@@ -127,7 +124,7 @@ Netflix heeft een geautomatiseerd evaluatiesysteem geïmplementeerd op basis van
 - **Kostenvermindering**: Minder afhankelijkheid van domeinexperts voor validatie.
 
 ---
-### **AML-onderzoeken: het geld volgen voorbij de alerts**
+### AML-onderzoeken: het geld volgen voorbij de alerts
 Neo4j legt uit hoe **kennisgrafen** het mogelijk maken om witwasnetwerken zoals de **Azerbaijani Laundromat** te reconstrueren, wat onmogelijk is met traditionele systemen. Hun aanpak transformeert transactiegegevens in **contextuele intelligentie**.
 → [Lees het artikel](https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/)
 
@@ -136,9 +133,9 @@ Neo4j legt uit hoe **kennisgrafen** het mogelijk maken om witwasnetwerken zoals 
 - **Vermindering van valse positieven**: Grafen maken het mogelijk om alerts te contextualiseren.
 - **Samenwerking tussen afdelingen**: Compliance- en data science-teams werken met dezelfde gegevens.
 
-## **4. 💻 Ontwikkelaar-Agent & Augmented Development**
+## 4. 💻 Ontwikkelaar-Agent & Augmented Development
 
-### **GitHub Copilot SDK voor Java: AI in de enterprise-IDE**
+### GitHub Copilot SDK voor Java: AI in de enterprise-IDE
 GitHub heeft een **SDK voor Java** gelanceerd om Copilot te integreren in enterprise-applicaties, met ondersteuning voor **BYOK (Bring Your Own Key)** voor het gebruik van modellen die worden gehost op Azure, Anthropic of andere endpoints. Ontworpen voor moderne Java (Jakarta EE 11, Spring), maakt het gebruik van **virtuele threads** om schaalbaarheid te garanderen.
 → [Lees het artikel](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)
 
@@ -148,7 +145,7 @@ GitHub heeft een **SDK voor Java** gelanceerd om Copilot te integreren in enterp
 - **Schaalbaarheid**: Virtuele threads maken het mogelijk duizenden gelijktijdige verzoeken af te handelen.
 
 ---
-### **Claude Code: code review in het tijdperk van AI**
+### Claude Code: code review in het tijdperk van AI
 Het team van **Claude Code** deelt hun methodologie voor het beheren van code reviews gegenereerd door high-volume agents. Hun aanpak is gebaseerd op:
 - **Strenge testdekking** om regressies te minimaliseren.
 - **Strategische menselijke focus** op hoogrisicozones.
@@ -160,7 +157,7 @@ Het team van **Claude Code** deelt hun methodologie voor het beheren van code re
 - **Engineeringcultuur**: Ontwikkelaars moeten leren AI te superviseren.
 
 ---
-### **JetBrains Air Governance: agents in de IDE beheren**
+### JetBrains Air Governance: agents in de IDE beheren
 JetBrains lanceert **Air Governance**, een platform om het gebruik van AI-agents (Claude, Codex) in IDE’s te monitoren. Het maakt het mogelijk om:
 - **Toegangspolicies** te definiëren (welke modellen zijn toegestaan).
 - **Budgetten** te beheren (kosten per ontwikkelaar).
@@ -173,7 +170,7 @@ JetBrains lanceert **Air Governance**, een platform om het gebruik van AI-agents
 - **Afstemming met DevOps-processen**: Agents moeten integreren in CI/CD-pipelines.
 
 ---
-### **Qodo’s Software Map: afhankelijkheden in kaart brengen voor betere reviews**
+### Qodo’s Software Map: afhankelijkheden in kaart brengen voor betere reviews
 Qodo introduceert een **dynamische weergave van afhankelijkheden** tussen services, waarmee kan worden geïdentificeerd:
 - **Risicozones** vóór een deployment.
 - **Probleemclusters** die tijdens code reviews worden gedetecteerd.
@@ -185,7 +182,7 @@ Qodo introduceert een **dynamische weergave van afhankelijkheden** tussen servic
 - **Interteam-samenwerking**: PO’s, devs en ops delen dezelfde visie.
 
 ---
-### **Agentic Skill Decay: ondermijnt AI de technische expertise?**
+### Agentic Skill Decay: ondermijnt AI de technische expertise?
 Addy Osmani waarschuwt voor **"Skill Decay"**: hoewel AI-agents de directe productiviteit verhogen, riskeren ze de **diepgaande systeemkennis** van ontwikkelaars te eroderen. Overmatige afhankelijkheid van geautomatiseerde tools kan complex debuggen en onderhoud bemoeilijken.
 → [Lees het artikel](https://addyosmani.com/blog/agentic-skill-decay/)
 
@@ -195,7 +192,7 @@ Addy Osmani waarschuwt voor **"Skill Decay"**: hoewel AI-agents de directe produ
 - **Mens-AI-balans**: AI moet assisteren, niet het menselijk oordeel vervangen.
 
 ---
-### **Brownfield Agentic Engineering: legacy moderniseren zonder alles te breken**
+### Brownfield Agentic Engineering: legacy moderniseren zonder alles te breken
 Addy Osmani stelt een pragmatische aanpak voor om ontwikkelingsagents te integreren in **legacycodebases**. De sleutel? Het bieden van **rijke context** aan agents (via RAG of nauwkeurige indexering) om te navigeren in verouderd gedocumenteerde architecturen.
 → [Lees het artikel](https://addyosmani.com/blog/brownfield-agentic-engineering/)
 
@@ -205,7 +202,7 @@ Addy Osmani stelt een pragmatische aanpak voor om ontwikkelingsagents te integre
 - **Gefaseerde migratie**: Moderniseren zonder serviceonderbreking.
 
 ---
-### **Beyond the Hallucination: waarom AI deterministische wiskunde nodig heeft**
+### Beyond the Hallucination: waarom AI deterministische wiskunde nodig heeft
 Capital One toont aan dat AI-modellen, van nature probabilistisch, **niet alleen kunnen worden gebruikt** voor financiële berekeningen die absolute precisie vereisen. Hun hybride architectuur combineert:
 - Een **AI-ontdekkingslaag** (classificatie, NLP).
 - Een **deterministische berekeningslaag** (aggregaties, verificaties).
@@ -217,15 +214,14 @@ Capital One toont aan dat AI-modellen, van nature probabilistisch, **niet alleen
 - **Robuuste architectuur**: AI mag geen black box zijn voor de business.
 
 ---
----
 
-## **5. 🏦 AI & Bancaire Sectoren: Retail, Asset Management & CIB**
+## 5. 🏦 AI & Bancaire Sectoren: Retail, Asset Management & CIB
 
 De adoptie van AI in financiële instellingen gaat verder dan generieke proof-of-concepts en nestelt zich nu in de kern van de waardeketens van de drie pijlers van het bankwezen: **Retail Banking (Particulier Bankieren)**, **Asset Management (Vermogensbeheer)** en **Corporate & Investment Banking (CIB)**.
 
 ---
 
-### **A. Retail Banking: Van massale automatisering naar realtime hyperpersonalisatie**
+### A. Retail Banking: Van massale automatisering naar realtime hyperpersonalisatie
 
 In retail banking dwingt het enorme volume aan transacties en klanten tot een nauwe convergentie tussen probabilistische AI-modellen (LLM/SLM), deterministische beslissingsmotoren en realtime integratie met het Core Banking-systeem.
 
@@ -243,7 +239,7 @@ In retail banking dwingt het enorme volume aan transacties en klanten tot een na
 
 ---
 
-### **B. Asset Management: Van zwak signaal naar augmented beleggingsthesis**
+### B. Asset Management: Van zwak signaal naar augmented beleggingsthesis
 
 In asset management en wealth management fungeert AI als een intelligentieversterker voor portefeuillebeheerders en financieel analisten, geconfronteerd met een explosie van ongestructureerde data.
 
@@ -261,7 +257,7 @@ In asset management en wealth management fungeert AI als een intelligentieverste
 
 ---
 
-### **C. Corporate & Investment Banking (CIB): Automatisering van complexe stromen en marktrisicomodellering**
+### C. Corporate & Investment Banking (CIB): Automatisering van complexe stromen en marktrisicomodellering
 
 Investment banking kenmerkt zich door maatwerktransacties, enorme volumes aan juridische contracten en intensieve rekenbehoeften op de handelsvloer.
 
@@ -282,15 +278,14 @@ Investment banking kenmerkt zich door maatwerktransacties, enorme volumes aan ju
    - *Operationele impact*: Drastische vermindering van settlement penalties onder het Europese **CSDR**-regime en vereenvoudiging van settlements-deliveries.
 
 ---
----
 
-## **📊 Technische Infographic van de Week**
+## 📊 Technische Infographic van de Week
 
 ![Staafdiagram, Agent B vóór de schemafix, 36 runs per model. Schema-valide output: 30 van 36 bij Gemini 3.5 Flash, 36 van 36 bij Gemini 3.8 Flash. Cases overeenkomend met de oracle: 12 en 13 van 36. Gemiddelde field-match score: 0,40 voor beide.](https://cdn-images-1.medium.com/max/1024/1*JqF2NPBn5wFn8E5h6Y_Gag.png)
 
 **Analyse voor een grote bankgroep:**
 
-### **Context & Architectuur**
+### Context & Architectuur
 Deze infographic is afkomstig uit een artikel van **Google Cloud** over de evaluatie van AI-modellen ([link](https://medium.com/google-cloud/a-new-model-is-not-an-upgrade-until-your-evals-say-so-3bdd72d1d97e)). Het vergelijkt de prestaties van twee modellen (Gemini 3.5 Flash en 3.8 Flash) vóór en na een schemafix.
 
 - **Belangrijke componenten**:
@@ -299,7 +294,7 @@ Deze infographic is afkomstig uit een artikel van **Google Cloud** over de evalu
   - **Oracle**: Een referentiewaarheid om de nauwkeurigheid te meten.
   - **Mean field-match score**: Metriek voor de overeenkomst tussen outputs en de oracle.
 
-### **Uitdagingen voor onze projecten**
+### Uitdagingen voor onze projecten
 1. **Betrouwbaarheid van AI-outputs**:
    - AI-modellen genereren vaak data die **niet conform zijn aan bedrijfsschema’s** (bijv. verkeerd geformatteerde JSON, ontbrekende velden).
    - **Oplossing**: Integratie van **deterministische veiligheidsmechanismen** (Pydantic, JSON Schema) vóór elk gebruik in productie.
@@ -316,26 +311,26 @@ Deze infographic is afkomstig uit een artikel van **Google Cloud** over de evalu
    - Herhaalde AI-aanroepen om schemafouten te corrigeren **verhogen de kosten**.
    - **Optimalisatie**: Lokale prevalidaties voordat data naar het model worden gestuurd.
 
-### **Operationele lessen**
+### Operationele lessen
 - **Vertrouw AI-modellen niet blindelings**: Valideer outputs altijd met **deterministische tests**.
 - **Automatiseer evaluaties**: Gebruik **CI/CD-pipelines** om modellen te testen vóór deployment.
 - **Train teams**: Ontwikkelaars moeten de **beperkingen van modellen** en **best practices voor validatie** begrijpen.
 
-## **🗺️ De Strategische Kaart (Wardley Map) van de Week**
+## 🗺️ De Strategische Kaart (Wardley Map) van de Week
 
 ![Wardley Map - A good enough map](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdDK7_kvC0fkbYJNouIDIUHo0yfvBugq5bKMmUxavEs3YKYzMNHZok1ibhTtU4jGlaRGeElExA0dVfmajAKTQHNdZJFaQbzx3RgYnMX3z2I0q9KX5ITL5ViB6f6LoXYv2aCslodOxxKJXmZdq0EeL6TBFMWUO-frYqS-M3UDfMe5JgLiodljA1Rg/w400-h145/map04.png)
 
 **Bron**: [Simon Wardley - A good enough map](https://blog.gardeviance.org/2024/02/a-good-enough-map.html)
 
-### **Strategische analyse voor een grote bankgroep**
+### Strategische analyse voor een grote bankgroep
 
-#### **1. Waardeketen (verticale as)**
+#### 1. Waardeketen (verticale as)
 - **Eindgebruiker**: Behoefte aan **gestandaardiseerde en conforme bedrijfsprocessen**.
 - **Bedrijfsproces**: Standaardisatie van procedures (bijv. KYC, AML).
 - **Tools & Platformen**: AI-oplossingen (Amazon Bedrock, watsonx.data).
 - **Infrastructuur**: Cloud (AWS, GCP, Azure), databases (Neptune, FSx for ONTAP).
 
-#### **2. Evolutie van componenten (horizontale as)**
+#### 2. Evolutie van componenten (horizontale as)
 | **Component**               | **Positie op de as**    | **Aanbevolen strategie**                            |
 |-----------------------------|-------------------------|----------------------------------------------------|
 | **Bedrijfsproces**          | Product → Commodity     | Automatiseren met AI (bijv. MUFG Bank).            |
@@ -344,7 +339,7 @@ Deze infographic is afkomstig uit een artikel van **Google Cloud** over de evalu
 | **Cloud-infrastructuur**    | Commodity               | Kiezen voor soevereine aanbieders (GCP, IBM).      |
 | **Observability**           | Product → Commodity     | OpenTelemetry en tools zoals Instana gebruiken.    |
 
-#### **3. Strategische bewegingen**
+#### 3. Strategische bewegingen
 - **Commoditisering van inferentie**:
   LLM-modellen worden **commodities** (bijv. Bedrock, Vertex AI). Banken moeten zich richten op **orchestratie** en **governance**, niet op het trainen van modellen.
 
@@ -354,7 +349,7 @@ Deze infographic is afkomstig uit een artikel van **Google Cloud** over de evalu
 - **Afhankelijkheden beheren**:
   Teams moeten vermijden het **wiel opnieuw uit te vinden** en de voorkeur geven aan managed oplossingen (bijv. watsonx.data voor Text-to-SQL).
 
-#### **4. Kansen voor de Cloud (GCP/IBM Cloud)**
+#### 4. Kansen voor de Cloud (GCP/IBM Cloud)
 - **IBM Cloud**:
   - **watsonx.data** voor datagovernance.
   - **OpenShift** voor hybride workloads.
@@ -362,14 +357,14 @@ Deze infographic is afkomstig uit een artikel van **Google Cloud** over de evalu
   - **Vertex AI** voor de implementatie van agenten.
   - **BigQuery** voor de analyse van AI-logs.
 
-#### **5. Organisatorische inerties om te overwinnen**
+#### 5. Organisatorische inerties om te overwinnen
 - **Weerstand tegen verandering**: Bedrijfsteams geven vaak de voorkeur aan **handmatige runbooks**.
 - **Complexiteit van legacy-architecturen**: Monolithische systemen belemmeren de adoptie van AI.
 - **Gebrek aan vaardigheden**: Data engineers moeten hun kennis van **grafieken en ontologie** vergroten.
 
-## **🚀 Pilotprojecten Lanceren binnen 3 Maanden**
+## 🚀 Pilotprojecten Lanceren binnen 3 Maanden
 
-### **🔹 Pilotproject #1: Standaardisatie van Bedrijfsprocessen via Ontologie (MUFG Bank-stijl)**
+### 🔹 Pilotproject #1: Standaardisatie van Bedrijfsprocessen via Ontologie (MUFG Bank-stijl)
 **Doelstelling**:
 Valideren dat **bedrijfsontologie + generatieve AI** de **ontwikkelingstijd van operationele procedures** (bijv. klantonboarding, AML-compliance) met **50 % kan verminderen** binnen een team van 10 personen.
 
@@ -406,7 +401,7 @@ Valideren dat **bedrijfsontologie + generatieve AI** de **ontwikkelingstijd van 
   **Mitigatie**: Voeg een **menselijke validatielaag** toe vóór implementatie.
 
 ---
-### **🔹 Pilotproject #2: Veilige Ontwikkelaarsagent in een Bankomgeving (Capital One-stijl)**
+### 🔹 Pilotproject #2: Veilige Ontwikkelaarsagent in een Bankomgeving (Capital One-stijl)
 **Doelstelling**:
 Evalueren van de impact van een **agentische IDE (Claude Code/GitHub Copilot)** op de productiviteit van een team van 10 ontwikkelaars, met garantie van **veiligheid en compliance** van de gegenereerde code.
 
@@ -444,7 +439,7 @@ Evalueren van de impact van een **agentische IDE (Claude Code/GitHub Copilot)** 
   **Mitigatie**: Organiseren van **handmatige code review-workshops** om AI-output te valideren.
 
 ---
-### **🔹 Pilotproject #3: GenAI-Observability met IBM Instana & OpenTelemetry**
+### 🔹 Pilotproject #3: GenAI-Observability met IBM Instana & OpenTelemetry
 **Doelstelling**:
 Implementeren van een **AI-gerichte observability-oplossing** om kosten, prestaties en kwaliteit van LLM-calls in een bankomgeving te monitoren.
 
@@ -480,7 +475,7 @@ Implementeren van een **AI-gerichte observability-oplossing** om kosten, prestat
   **Mitigatie**: Betrek **FinOps- en SRE-teams** vanaf de ontwerpfase.
 
 ---
-### **🔹 Pilotproject #4: Hybride Migratie Oracle Database naar AWS (met FSx for ONTAP)**
+### 🔹 Pilotproject #4: Hybride Migratie Oracle Database naar AWS (met FSx for ONTAP)
 **Doelstelling**:
 Valideren van de migratie van een **kritieke Oracle Database** naar AWS met **Amazon FSx for NetApp ONTAP**, met garantie van **nul serviceonderbreking** en **20 % kostenreductie**.
 
@@ -516,7 +511,7 @@ Valideren van de migratie van een **kritieke Oracle Database** naar AWS met **Am
   **Mitigatie**: Simuleren van een **volledige failover-test** vóór M3.
 
 ---
-### **🔹 Pilotproject #5: Copiloot voor Extractie & Geautomatiseerde Audit van CIB- & Syndicatieleningcontracten (LMA-standaard)**
+### 🔹 Pilotproject #5: Copiloot voor Extractie & Geautomatiseerde Audit van CIB- & Syndicatieleningcontracten (LMA-standaard)
 **Doelstelling**:
 Valideren dat een gespecialiseerde RAG-agent met deterministische veiligheidsmaatregelen **100 % van de financiële covenants** en kritieke clausules kan extraheren uit syndicaatleningscontracten (LMA-norm) van 150+ pagina’s met een **nauwkeurigheid > 99 %**.
 
@@ -550,9 +545,9 @@ Valideren dat een gespecialiseerde RAG-agent met deterministische veiligheidsmaa
 - **Risico**: Hallucinatie of verkeerde interpretatie van maatwerkclausules.
   **Mitigatie**: Strikte uitlegbaarheid: de interface markeert het originele, klikbare brontekst voor elk geëxtraheerd veld, met verplichte *Human-in-the-loop* voor elke closing.
 
-## **🏢 Werkelijke Projecten op Schaal**
+## 🏢 Werkelijke Projecten op Schaal
 
-### **[Netflix] : Ontology-Driven Observability – Een Kennisgraaf op Schaal**
+### [Netflix] : Ontology-Driven Observability – Een Kennisgraaf op Schaal
 **Categorie** : Schaalbare Architectuur & Software Engineering
 
 **Context & Initiële Blokkade**:
@@ -573,7 +568,7 @@ Netflix beheert **duizenden gedistribueerde microservices**, waardoor het diagno
 [Netflix Tech Blog – Ontology-Driven Observability](https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf)
 
 ---
-### **[Capital One] : Beyond the Hallucination – Hybride Architectuur AI + Deterministische Wiskunde**
+### [Capital One] : Beyond the Hallucination – Hybride Architectuur AI + Deterministische Wiskunde
 **Categorie** : Data & Agentic AI
 
 **Context & Initiële Blokkade**:
@@ -594,7 +589,7 @@ Capital One gebruikt **LLMs voor het classificeren van financiële documenten** 
 [Capital One Tech – Beyond the Hallucination](https://medium.com/capital-one-tech/beyond-the-hallucination-why-ai-needs-deterministic-math-aa9c448479ab)
 
 ---
-### **[GitHub] : Nieuwe Git-Opslagarchitectuur – Klaar voor het Tijdperk van Agents**
+### [GitHub] : Nieuwe Git-Opslagarchitectuur – Klaar voor het Tijdperk van Agents
 **Categorie** : Rationalisatie & Vereenvoudiging van IT-Systemen
 
 **Context & Initiële Blokkade**:
@@ -615,7 +610,7 @@ GitHub moet **duizenden schrijfbewerkingen per seconde** en **on-demand leesbewe
 [GitHub Engineering – Inside GitHub’s new Git storage architecture](https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/)
 
 ---
-### **[MUFG Bank] : AI Flowchart – 90 % Vermindering van Ontwikkelingstijd voor Procedures**
+### [MUFG Bank] : AI Flowchart – 90 % Vermindering van Ontwikkelingstijd voor Procedures
 **Categorie** : Agent Ontwikkelaar & Augmented Developer
 
 **Context & Initiële Blokkade**:
@@ -636,7 +631,7 @@ MUFG Bank had **30.000 operationele procedures** verspreid over **30 landen**, m
 [AWS Neptune Database Blog – MUFG Bank Case Study](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
 ---
-### **[JPMorgan Chase] : LLM Suite & COiN – Generatieve AI in Productie voor CIB en Asset Management**
+### [JPMorgan Chase] : LLM Suite & COiN – Generatieve AI in Productie voor CIB en Asset Management
 **Categorie** : AI & Bankbedrijven (Retail, Asset Management & CIB)
 
 **Context & Initiële Blokkade**:
@@ -656,7 +651,7 @@ De handmatige analyse van syndicaatleningscontracten, emissieprospectussen en de
 [JPMorgan Chase Investor & Tech Day – AI & Contract Intelligence (COiN) in Production](https://www.jpmorganchase.com/news-stories/technology-and-innovation-at-jpmorgan-chase)
 
 ---
-## **🎯 Conclusie: Naar een "Agent-Native" Software Engineering**
+## 🎯 Conclusie: Naar een "Agent-Native" Software Engineering
 
 Deze week van monitoring heeft een **ongekende versnelling** in de adoptie van agentic AI aan het licht gebracht, maar ook **grote uitdagingen** op het gebied van governance, kosten en veerkracht.
 

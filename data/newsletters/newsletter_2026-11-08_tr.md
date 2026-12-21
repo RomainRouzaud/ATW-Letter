@@ -1,15 +1,14 @@
-# **🚀 Ajan Tabanlı AI, Hibrit Bulut ve Rasyonelleştirme: Mimarilerimizi Yeniden Tanımlayan Stratejik Gözlem**
+# 🚀 Ajan Tabanlı AI, Hibrit Bulut ve Rasyonelleştirme: Mimarilerimizi Yeniden Tanımlayan Stratejik Gözlem
 
 **Bu hafta teknoloji gözlemi, ajan tabanlı AI, BT sistemlerinin rasyonelleştirilmesi ve ölçeklenebilir mimarilerdeki büyük ilerlemeleri vurguluyor.** Otonom ajanların maliyet yönetiminden, iş süreçlerinin ontoloji ile standardizasyonuna ve ajan tabanlı IDE'lerin yükselişine kadar, büyük işletmeler için verimlilik, yönetişim ve dayanıklılık konuları hiç bu kadar kritik olmamıştı.
 
 Netflix, GitHub, AWS ve Capital One'dan gelen deneyimler net bir eğilimi gösteriyor: **AI artık basit bir otomasyon aracı değil, sistemlerimizin merkezi bir aktörü** haline gelmiş durumda ve süreçlerin, mimarilerin ve yetkinliklerin yeniden tasarlanmasını gerektiriyor.
 
 ---
----
 
-## **1. 🔄 BT Sistemlerinin Rasyonelleştirilmesi ve Sadeleştirilmesi**
+## 1. 🔄 BT Sistemlerinin Rasyonelleştirilmesi ve Sadeleştirilmesi
 
-### **İş Süreçlerinin Standardizasyonunda AI'nın Rolü**
+### İş Süreçlerinin Standardizasyonunda AI'nın Rolü
 Büyük bankacılık ve endüstriyel organizasyonlar, genellikle merkezi olmayan büyümeden kaynaklanan **iş süreçlerinin parçalanması** sorunuyla karşı karşıya kalır. MUFG Bank, bu zorluğu Amazon Neptune ve Bedrock ile entegre **ontoloji tabanlı bir AI çözümü** kullanarak çözdü. Sonuç: **operasyonel prosedürlerin geliştirme süresinde %90'lık bir azalma** (11 adam/günden 1 adam/güne düşüş) ve küresel ölçekte tutarlı bir standardizasyon sağlandı.
 → [Makaleyi okuyun](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
@@ -19,7 +18,7 @@ Büyük bankacılık ve endüstriyel organizasyonlar, genellikle merkezi olmayan
 - **Anında ROI**: Dokümantasyon ve eğitim maliyetlerindeki azalma, finans yönetimleri için kilit bir argüman.
 
 ---
-### **Eski Runbook'ların Sonu: Ajan Tabanlı Gözlemlenebilirlik Yolunda**
+### Eski Runbook'ların Sonu: Ajan Tabanlı Gözlemlenebilirlik Yolunda
 AI ile hızlanan geliştirme, **manuel runbook'ları güncellenmeden önce eskimiş** hale getiriyor. Sourcegraph radikal bir yaklaşım öneriyor: **derin semantik arama araçları** ve **Model Context Protocol (MCP)** kullanarak olay yönetimini doğrudan mevcut kaynak koduna entegre etmek.
 → [Makaleyi okuyun](https://sourcegraph.com/blog/sre-runbooks-ai-driven-development)
 
@@ -29,7 +28,7 @@ AI ile hızlanan geliştirme, **manuel runbook'ları güncellenmeden önce eskim
 - **Ajanlara uyum**: Sistemler **insanlar yerine otomatik okuyucular** (robotlar/AI) için tasarlanmalıdır.
 
 ---
-### **Cloud Egemenliği ve Kuantum Sonrası Dönem: Siber Güvenliğin Yeni Sınırları**
+### Cloud Egemenliği ve Kuantum Sonrası Dönem: Siber Güvenliğin Yeni Sınırları
 Cloudflare, **coğrafi olarak sınırlı anahtar yönetimi** için **kuantum sonrası kriptografi (PQ GeoKey Manager)** kullanan bir çözüm sunuyor. Bu yenilik, **veri egemenliği** ihtiyacına yanıt vererek şifre çözme işleminin yalnızca yetkili coğrafi bölgelerdeki sunucularda gerçekleştirilmesini garanti ediyor.
 → [Makaleyi okuyun](https://blog.cloudflare.com/post-quantum-geo-key-manager/)
 
@@ -39,7 +38,7 @@ Cloudflare, **coğrafi olarak sınırlı anahtar yönetimi** için **kuantum son
 - **Tedarik zinciri risklerinin azaltılması**: Güvenilir üçüncü taraflar üzerinde sıkı kontrol.
 
 ---
-### **AI FinOps: Otonom Ajanların Gerçek Maliyetini Ölçmek**
+### AI FinOps: Otonom Ajanların Gerçek Maliyetini Ölçmek
 GitHub Engineering, **araç çağrısı başına yerel token azaltımının**, eksik bağlamı geri almak için AI'nın komutları yeniden başlatmaya zorlaması durumunda verimsiz olabileceğini gösteriyor. Gürültü sıkıştırma ve gereksiz biçimlendirmeyi kaldırma gibi bütüncül bir yaklaşım, **görev kalitesinden ödün vermeden toplam maliyeti optimize eder**.
 → [Makaleyi okuyun](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)
 
@@ -49,11 +48,10 @@ GitHub Engineering, **araç çağrısı başına yerel token azaltımının**, e
 - **Finans yönetimleriyle uyum**: CFO'lar AI yatırımlarını haklı çıkarmak için eyleme geçirilebilir metrikler talep ediyor.
 
 ---
----
 
-## **2. 🏗️ Ölçeklenebilir Mimari ve Yazılım Mühendisliği**
+## 2. 🏗️ Ölçeklenebilir Mimari ve Yazılım Mühendisliği
 
-### **"Agent-first" Mimariler: BT Altyapısının Temellerini Yeniden Düşünmek**
+### "Agent-first" Mimariler: BT Altyapısının Temellerini Yeniden Düşünmek
 Microsoft Azure, **ajan tabanlı uygulamaların** (insan müdahalesi olmadan sürekli döngüde çalışabilen) özel bir altyapı gerektirdiğini vurguluyor. **Azure Foundry ve Entra Agent ID** ile sundukları vizyon, ajan mimarilerine büyük işletmelerin talep ettiği titizlik ve uyumu kazandırmayı hedefliyor.
 → [Makaleyi okuyun](https://azure.microsoft.com/en-us/blog/designing-agent-first-platforms-what-changes-when-agents-do-the-work/)
 
@@ -63,7 +61,7 @@ Microsoft Azure, **ajan tabanlı uygulamaların** (insan müdahalesi olmadan sü
 - **Kararların izlenebilirliği**: Bir ajanın her eylemi denetlenmeli ve geri alınabilir olmalıdır.
 
 ---
-### **Dayanıklılık Sapması: Mimari Diyagramlar Yalan Söylediğinde**
+### Dayanıklılık Sapması: Mimari Diyagramlar Yalan Söylediğinde
 Azure, **"resilience drift"** fenomenini vurguluyor: Sürekli operasyonel değişiklikler teorik diyagramları geçersiz kılar ve **tekil arıza noktalarını** yeniden ortaya çıkarır. Dayanıklılık, **dinamik bir özellik** olarak sürekli ölçülmeli ve doğrulanmalıdır.
 → [Makaleyi okuyun](https://azure.microsoft.com/en-us/blog/your-architecture-diagram-is-not-your-resilience/)
 
@@ -73,7 +71,7 @@ Azure, **"resilience drift"** fenomenini vurguluyor: Sürekli operasyonel deği�
 - **İş sürekliliği**: Hata toleransı AI hizmetlerini de kapsamalıdır.
 
 ---
-### **Çok Bölgeli Dayanıklılık: Hibrit Orkestrasyon Sanatı**
+### Çok Bölgeli Dayanıklılık: Hibrit Orkestrasyon Sanatı
 AWS Architecture Blog, **aktif-aktif çok bölgeli** bir mimariyi AWS CloudFormation özel kaynakları için öneriyor. **DynamoDB Global Tables tabanlı dağıtık kilitler** kullanarak çift yürütmeleri önler ve otomatik yük devretme sağlar.
 → [Makaleyi okuyun](https://aws.amazon.com/blogs/architecture/building-multi-Region-resiliency-for-AWS-CloudFormation-custom-resource-deployment/)
 
@@ -83,7 +81,7 @@ AWS Architecture Blog, **aktif-aktif çok bölgeli** bir mimariyi AWS CloudForma
 - **Operasyonel basitlik**: Ekipler, karmaşıklık olmadan kurtarma planlarını test edebilmelidir.
 
 ---
-### **AWS Üzerinde Oracle Database: Kontrollü Hibrit Geçiş**
+### AWS Üzerinde Oracle Database: Kontrollü Hibrit Geçiş
 AWS, **Amazon Elastic VMware Service (EVS)** üzerinde **yüksek erişilebilir Oracle Database 19c** dağıtımını **Amazon FSx for NetApp ONTAP** ile NFS depolama olarak detaylandırıyor. Çözüm, mevcut VMware araçlarını korurken **milisaniyenin altındaki gecikmeler** ve **bölgeler arası felaket kurtarma planı (DRP)** sunar.
 → [Makaleyi okuyun](https://aws.amazon.com/blogs/architecture/architect-highly-available-oracle-database-on-amazon-evs-and-fsx-for-ontap/)
 
@@ -93,11 +91,10 @@ AWS, **Amazon Elastic VMware Service (EVS)** üzerinde **yüksek erişilebilir O
 - **Maliyet kontrolü**: Depolama ve yedekleme optimizasyonu operasyonel maliyetleri düşürür.
 
 ---
----
 
-## **3. 🧠 Veri ve Ajan Tabanlı AI**
+## 3. 🧠 Veri ve Ajan Tabanlı AI
 
-### **GraphRAG: Uyumlulukta Ajan Tabanlı AI'nın Rolü**
+### GraphRAG: Uyumlulukta Ajan Tabanlı AI'nın Rolü
 Neo4j, **graf tabanlı veritabanlarının** karmaşık finansal dolandırıcılık ağlarını görselleştirmeyi nasıl sağladığını gösteriyor. **Linkurious Enterprise** aracı, Amazon Neptune ile entegre olarak AML (Kara Para Aklamayı Önleme) soruşturmalarını **10 kata kadar hızlandırır** ve varlıklar arasındaki ilişkilerin bütüncül bir görünümünü sunar.
 → [Makaleyi okuyun](https://aws.amazon.com/blogs/database/intuitive-risk-investigation-with-amazon-neptune-and-linkurious-enterprise/)
 
@@ -107,7 +104,7 @@ Neo4j, **graf tabanlı veritabanlarının** karmaşık finansal dolandırıcıl�
 - **Ölçeklenebilirlik**: Grafikler **petabaytlarca veriyi** performans kaybı olmadan yönetebilir.
 
 ---
-### **Text-to-SQL ve Metadata Zenginleştirme: Verilere Erişimi Demokratikleştirmek**
+### Text-to-SQL ve Metadata Zenginleştirme: Verilere Erişimi Demokratikleştirmek
 IBM watsonx.data Intelligence, ham veritabanı tablolarını **anlamsal olarak zengin varlıklara** dönüştürmek için metadata zenginleştirme kullanıyor. Çözümleri, FastAPI aracılığıyla doğal dilde veri sorgulamaya olanak tanırken yönetişimi garanti eder.
 → [Makaleyi okuyun](https://medium.com/ibm-data-ai/ibm-watsonx-data-intelligence-metadata-enrichment-text-to-sql-bf03eef1451b)
 
@@ -117,7 +114,7 @@ IBM watsonx.data Intelligence, ham veritabanı tablolarını **anlamsal olarak z
 - **Uyumluluk**: Zenginleştirilmiş metadata, verilerin kökenini izlemeyi sağlar.
 
 ---
-### **LLM-as-a-Judge: Ölçekte Otomatik Değerlendirme**
+### LLM-as-a-Judge: Ölçekte Otomatik Değerlendirme
 Netflix, bir modelin çıktılarını değerlendirmek için ikinci bir model kullanan **"LLM-as-a-Judge"** tabanlı otomatik bir değerlendirme sistemi uyguladı. **Human-in-the-loop** ve **sürekli izleme** yaklaşımını birleştirerek model sapmalarını önler.
 → [Makaleyi okuyun](https://netflixtechblog.medium.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508)
 
@@ -127,7 +124,7 @@ Netflix, bir modelin çıktılarını değerlendirmek için ikinci bir model kul
 - **Maliyet azaltma**: Doğrulama için iş birimi uzmanlarına bağımlılığı azaltır.
 
 ---
-### **AML Soruşturmaları: Uyarıların Ötesinde Parayı İzlemek**
+### AML Soruşturmaları: Uyarıların Ötesinde Parayı İzlemek
 Neo4j, **bilgi grafiklerinin** **Azerbaijani Laundromat** gibi kara para aklama ağlarını yeniden inşa etmeyi nasıl sağladığını açıklıyor. Bu yaklaşım, geleneksel sistemlerle tespit edilemeyen işlem verilerini **bağlamsal istihbarata** dönüştürür.
 → [Makaleyi okuyun](https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/)
 
@@ -136,9 +133,9 @@ Neo4j, **bilgi grafiklerinin** **Azerbaijani Laundromat** gibi kara para aklama 
 - **Yanlış pozitiflerin azaltılması**: Grafikler uyarıları bağlamsallaştırmayı sağlar.
 - **Hizmetler arası iş birliği**: Uyumluluk ve veri bilimi ekipleri aynı veriler üzerinde çalışır.
 
-## **4. 💻 Geliştirici Ajanı ve Artırılmış Geliştirici**
+## 4. 💻 Geliştirici Ajanı ve Artırılmış Geliştirici
 
-### **GitHub Copilot SDK for Java: Kurumsal IDE'de Yapay Zeka**
+### GitHub Copilot SDK for Java: Kurumsal IDE'de Yapay Zeka
 GitHub, **BYOK (Bring Your Own Key)** desteği ile Copilot'ı kurumsal uygulamalara entegre etmek için bir **Java SDK** yayınladı. Bu SDK, Azure, Anthropic veya diğer uç noktalarda barındırılan modellerin kullanılmasını sağlıyor. Modern Java (Jakarta EE 11, Spring) için tasarlanmış olup, **sanal thread'ler** ile ölçeklenebilirliği garanti ediyor.
 → [Makaleyi okuyun](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)
 
@@ -148,7 +145,7 @@ GitHub, **BYOK (Bring Your Own Key)** desteği ile Copilot'ı kurumsal uygulamal
 - **Ölçeklenebilirlik**: Sanal thread'ler binlerce eşzamanlı isteği yönetmeyi sağlar.
 
 ---
-### **Claude Code: Yapay Zeka Çağında Kod İncelemesi**
+### Claude Code: Yapay Zeka Çağında Kod İncelemesi
 **Claude Code** ekibi, yüksek hacimli ajanlar tarafından üretilen kodların incelemesini yönetmek için metodolojisini paylaşıyor. Yaklaşımları şunlara dayanıyor:
 - **Kapsamlı testler** ile regresyonları en aza indirme.
 - **Yüksek riskli alanlar** için stratejik insan odaklı inceleme.
@@ -160,7 +157,7 @@ GitHub, **BYOK (Bring Your Own Key)** desteği ile Copilot'ı kurumsal uygulamal
 - **Mühendislik kültürü**: Geliştiriciler, yapay zekayı denetlemeyi öğrenmelidir.
 
 ---
-### **JetBrains Air Governance: IDE'de Ajanları Kontrol Etme**
+### JetBrains Air Governance: IDE'de Ajanları Kontrol Etme
 JetBrains, IDE'lerdeki yapay zeka ajanlarının (Claude, Codex) kullanımını denetlemek için **Air Governance** platformunu tanıtıyor. Bu platform şunları sağlar:
 - **Erişim politikaları** tanımlama (hangi modellerin kullanılabileceği).
 - **Bütçeleri yönetme** (geliştirici başına maliyet).
@@ -173,7 +170,7 @@ JetBrains, IDE'lerdeki yapay zeka ajanlarının (Claude, Codex) kullanımını d
 - **DevOps süreçleriyle uyum**: Ajanlar CI/CD pipeline'larına entegre edilmelidir.
 
 ---
-### **Qodo’s Software Map: Bağımlılıkları Haritalandırarak İncelemeyi İyileştirme**
+### Qodo’s Software Map: Bağımlılıkları Haritalandırarak İncelemeyi İyileştirme
 Qodo, hizmetler arasındaki **dinamik bağımlılık görünümü** ile şunları belirlemeyi sağlar:
 - Dağıtımdan önce **riskli alanlar**.
 - Kod incelemeleri sırasında tespit edilen **sorun kümeleri**.
@@ -185,7 +182,7 @@ Qodo, hizmetler arasındaki **dinamik bağımlılık görünümü** ile şunlar�
 - **Ekipler arası işbirliği**: Ürün sahipleri, geliştiriciler ve operasyon ekipleri aynı vizyonu paylaşır.
 
 ---
-### **Agentic Skill Decay: Yapay Zeka Teknik Uzmanlığı Tehdit Ediyor mu?**
+### Agentic Skill Decay: Yapay Zeka Teknik Uzmanlığı Tehdit Ediyor mu?
 Addy Osmani, **"Skill Decay"** konusunda uyarıyor: Yapay zeka ajanları anlık verimliliği artırsa da, geliştiricilerin **sistemleri derinlemesine anlamasını aşındırabilir**. Otomatik araçlara aşırı bağımlılık, karmaşık hata ayıklamayı ve bakımı zorlaştırabilir.
 → [Makaleyi okuyun](https://addyosmani.com/blog/agentic-skill-decay/)
 
@@ -195,7 +192,7 @@ Addy Osmani, **"Skill Decay"** konusunda uyarıyor: Yapay zeka ajanları anlık 
 - **İnsan-Yapay Zeka dengesi**: Yapay zeka, insan muhakemesinin yerini almamalı, ona yardımcı olmalıdır.
 
 ---
-### **Brownfield Agentic Engineering: Legacy Sistemleri Bozmadan Modernleştirme**
+### Brownfield Agentic Engineering: Legacy Sistemleri Bozmadan Modernleştirme
 Addy Osmani, **legacy kod tabanlarına** yapay zeka geliştirici ajanlarını entegre etmek için pragmatik bir yaklaşım öneriyor. Anahtar, ajanlara **zengin bağlam** sağlamak (RAG veya hassas indeksleme yoluyla), böylece belgelenmesi eski mimarilerde gezinmelerini sağlamaktır.
 → [Makaleyi okuyun](https://addyosmani.com/blog/brownfield-agentic-engineering/)
 
@@ -205,7 +202,7 @@ Addy Osmani, **legacy kod tabanlarına** yapay zeka geliştirici ajanlarını en
 - **Kademeli geçiş**: Hizmet kesintisi olmadan modernleştirmek gerekir.
 
 ---
-### **Beyond the Hallucination: Neden Yapay Zekanın Deterministik Matematiğe İhtiyacı Var?**
+### Beyond the Hallucination: Neden Yapay Zekanın Deterministik Matematiğe İhtiyacı Var?
 Capital One, olasılıksal doğası gereği yapay zeka modellerinin, **mutlak kesinlik gerektiren finansal hesaplamalar** için tek başına kullanılamayacağını gösteriyor. Hibrit mimarileri şunları birleştirir:
 - **Keşif katmanı** (sınıflandırma, NLP).
 - **Deterministik hesaplama katmanı** (toplama, doğrulama).
@@ -217,15 +214,14 @@ Capital One, olasılıksal doğası gereği yapay zeka modellerinin, **mutlak ke
 - **Sağlam mimari**: Yapay zeka, iş birimleri için bir kara kutu olmamalıdır.
 
 ---
----
 
-## **5. 🏦 Yapay Zeka ve Bankacılık İş Kolları: Perakende, Varlık Yönetimi ve Yatırım Bankacılığı**
+## 5. 🏦 Yapay Zeka ve Bankacılık İş Kolları: Perakende, Varlık Yönetimi ve Yatırım Bankacılığı
 
 Yapay zeka benimsemesi, finansal kurumlarda artık **genel demonstratörlerin ötesine geçerek**, bankacılığın üç temel sütununun (**Perakende Bankacılığı**, **Varlık Yönetimi** ve **Kurumsal ve Yatırım Bankacılığı - CIB**) değer zincirlerinin merkezine yerleşiyor.
 
 ---
 
-### **A. Perakende Bankacılığı (Retail Banking): Kitlesel Otomasyondan Gerçek Zamanlı Hiper-Kişiselleştirmeye**
+### A. Perakende Bankacılığı (Retail Banking): Kitlesel Otomasyondan Gerçek Zamanlı Hiper-Kişiselleştirmeye
 
 Perakende bankacılığında, işlemlerin ve müşterilerin büyük hacmi, **olasılıksal yapay zeka modelleri (LLM/SLM)**, deterministik karar motorları ve **Core Banking** ile gerçek zamanlı entegrasyon arasında sıkı bir yakınsama gerektirir.
 
@@ -243,7 +239,7 @@ Perakende bankacılığında, işlemlerin ve müşterilerin büyük hacmi, **ola
 
 ---
 
-### **B. Varlık Yönetimi: Zayıf Sinyalden Artırılmış Yatırım Tezine**
+### B. Varlık Yönetimi: Zayıf Sinyalden Artırılmış Yatırım Tezine
 
 Varlık ve servet yönetiminde, yapay zeka, portföy yöneticileri ve finansal analistlerin **yapılandırılmamış verilerin patlaması** karşısında bir zeka amplifikatörü olarak işlev görür.
 
@@ -261,7 +257,7 @@ Varlık ve servet yönetiminde, yapay zeka, portföy yöneticileri ve finansal a
 
 ---
 
-### **C. Kurumsal ve Yatırım Bankacılığı (CIB): Karmaşık Akışların Otomasyonu ve Piyasa Risklerinin Modellemesi**
+### C. Kurumsal ve Yatırım Bankacılığı (CIB): Karmaşık Akışların Otomasyonu ve Piyasa Risklerinin Modellemesi
 
 Finansman ve yatırım bankacılığı, **özel işlemler**, devasa hukuki sözleşme hacimleri ve **salon işlemlerinde yoğun hesaplama** ihtiyaçları ile karakterize edilir.
 
@@ -282,15 +278,14 @@ Finansman ve yatırım bankacılığı, **özel işlemler**, devasa hukuki sözl
    - *Operasyonel etki*: **CSDR** rejimi altında **cezaların önemli ölçüde azaltılması** ve takas-teslimat süreçlerinin akışkanlaştırılması.
 
 ---
----
 
-## **📊 Haftanın Teknik İnfografiği**
+## 📊 Haftanın Teknik İnfografiği
 
 ![Çubuk grafik, şema düzeltmesi öncesi Agent B, model başına 36 çalıştırma. Şema-geçerli çıktı: Gemini 3.5 Flash için 36'da 30, Gemini 3.8 Flash için 36'da 36. Oracle ile eşleşen durumlar: 36'da 12 ve 13. Ortalama alan-eşleşme skoru: Her ikisi için 0,40.](https://cdn-images-1.medium.com/max/1024/1*JqF2NPBn5wFn8E5h6Y_Gag.png)
 
 **Büyük Bir Banka Grubu İçin Analiz:**
 
-### **Bağlam ve Mimari**
+### Bağlam ve Mimari
 Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendirilmesine dair bir makaleden alınmıştır ([bağlantı](https://medium.com/google-cloud/a-new-model-is-not-an-upgrade-until-your-evals-say-so-3bdd72d1d97e)). İki modelin (Gemini 3.5 Flash ve 3.8 Flash) performansını şema düzeltmesi öncesi ve sonrası karşılaştırır.
 
 - **Temel bileşenler**:
@@ -299,7 +294,7 @@ Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendir
   - **Oracle**: Doğruluk için referans bir gerçek.
   - **Ortalama alan-eşleşme skoru**: Çıktıların oracle ile uyumunu ölçen metrik.
 
-### **Projelerimiz İçin Çıkarımlar**
+### Projelerimiz İçin Çıkarımlar
 1. **Yapay Zeka Çıktılarının Güvenilirliği**:
    - Yapay zeka modelleri genellikle **iş şemalarına uygun olmayan veriler** üretir (ör: hatalı biçimlendirilmiş JSON, eksik alanlar).
    - **Çözüm**: Üretimde kullanılmadan önce **deterministik güvenlik önlemleri** (Pydantic, JSON Schema) entegre edilmelidir.
@@ -316,26 +311,26 @@ Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendir
    - Şema hatalarını düzeltmek için tekrarlanan yapay zeka çağrıları **maliyetleri artırır**.
    - **Optimizasyon**: Modellerin çağrılmasından önce yerel ön doğrulamalar yapılmalıdır.
 
-### **Operasyonel Dersler**
+### Operasyonel Dersler
 - **LLM'lere körü körüne güvenmeyin**: Çıktıları her zaman **deterministik testlerle** doğrulayın.
 - **Değerlendirmeyi otomatikleştirin**: Modelleri dağıtmadan önce **CI/CD pipeline'ları** ile test edin.
 - **Ekipleri eğitin**: Geliştiriciler, **modellerin sınırlarını** ve **doğrulama en iyi uygulamalarını** anlamalıdır.
 
-## **🗺️ Haftanın Stratejik Haritası (Wardley Map)**
+## 🗺️ Haftanın Stratejik Haritası (Wardley Map)
 
 ![Wardley Map - A good enough map](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdDK7_kvC0fkbYJNouIDIUHo0yfvBugq5bKMmUxavEs3YKYzMNHZok1ibhTtU4jGlaRGeElExA0dVfmajAKTQHNdZJFaQbzx3RgYnMX3z2I0q9KX5ITL5ViB6f6LoXYv2aCslodOxxKJXmZdq0EeL6TBFMWUO-frYqS-M3UDfMe5JgLiodljA1Rg/w400-h145/map04.png)
 
 **Kaynak**: [Simon Wardley - A good enough map](https://blog.gardeviance.org/2024/02/a-good-enough-map.html)
 
-### **Büyük Bir Bankacılık Grubuna Yönelik Stratejik Analiz**
+### Büyük Bir Bankacılık Grubuna Yönelik Stratejik Analiz
 
-#### **1. Değer Zinciri (dikey eksen)**
+#### 1. Değer Zinciri (dikey eksen)
 - **Son Kullanıcı**: **Standartlaştırılmış iş süreçleri** ve **uyumlu** çözümlere ihtiyaç.
 - **İş Süreçleri**: Prosedürlerin standardizasyonu (ör: KYC, AML).
 - **Araçlar & Platformlar**: Yapay zeka çözümleri (Amazon Bedrock, watsonx.data).
 - **Altyapı**: Bulut (AWS, GCP, Azure), veritabanları (Neptune, FSx for ONTAP).
 
-#### **2. Bileşenlerin Evrimi (yatay eksen)**
+#### 2. Bileşenlerin Evrimi (yatay eksen)
 | **Bileşen**                 | **Eksen Üzerindeki Konumu** | **Önerilen Strateji**                              |
 |-----------------------------|-----------------------------|----------------------------------------------------|
 | **İş Süreçleri**            | Ürün → Meta                 | Yapay zeka ile otomatize etme (ör: MUFG Bank).     |
@@ -344,7 +339,7 @@ Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendir
 | **Bulut Altyapısı**         | Meta                        | Egemen sağlayıcıları tercih etme (GCP, IBM).       |
 | **Gözlemlenebilirlik**      | Ürün → Meta                 | OpenTelemetry ve Instana gibi araçları kullanma.   |
 
-#### **3. Stratejik Hamleler**
+#### 3. Stratejik Hamleler
 - **Çıkarımın Meta Haline Gelmesi**:
   LLM modelleri **meta** haline geliyor (ör: Bedrock, Vertex AI). Bankalar, **model eğitimi** yerine **orkestrasyon** ve **yönetişim**e odaklanmalı.
 
@@ -354,7 +349,7 @@ Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendir
 - **Bağımlılık Yönetimi**:
   Ekipler **tekerleği yeniden icat etmekten** kaçınmalı ve yönetilen çözümleri tercih etmeli (ör: watsonx.data ile Text-to-SQL).
 
-#### **4. Bulut (GCP/IBM Cloud) Fırsatları**
+#### 4. Bulut (GCP/IBM Cloud) Fırsatları
 - **IBM Cloud**:
   - **watsonx.data** ile veri yönetişimi.
   - **OpenShift** ile hibrit iş yükleri.
@@ -362,14 +357,14 @@ Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendir
   - **Vertex AI** ile ajanların dağıtımı.
   - **BigQuery** ile yapay zeka loglarının analizi.
 
-#### **5. Aşılması Gereken Kurumsal Ataletler**
+#### 5. Aşılması Gereken Kurumsal Ataletler
 - **Değişime Direnç**: İş birimleri genellikle **manuel runbook**ları tercih ediyor.
 - **Legacy Mimari Karmaşıklığı**: Monolitik sistemler, yapay zeka benimsemesini engelliyor.
 - **Yetenek Eksikliği**: Veri mühendislerinin **graf ve ontoloji** konularında yetkinliklerini artırması gerekiyor.
 
-## **🚀 3 Ay İçinde Başlatılacak Pilot Projeler**
+## 🚀 3 Ay İçinde Başlatılacak Pilot Projeler
 
-### **🔹 Pilot Proje #1: İş Süreçlerinin Ontoloji ile Standartlaştırılması (MUFG Bank Tarzı)**
+### 🔹 Pilot Proje #1: İş Süreçlerinin Ontoloji ile Standartlaştırılması (MUFG Bank Tarzı)
 **Amaç**:
 **İş ontolojisi + üretken yapay zeka** kombinasyonunun, 10 kişilik bir ekipte operasyonel prosedürlerin (ör: müşteri kabul süreci, AML uyumluluğu) **geliştirme süresini %50 oranında azaltabileceğini** doğrulamak.
 
@@ -406,7 +401,7 @@ Bu infografik, **Google Cloud** tarafından yapay zeka modellerinin değerlendir
   **Azaltma**: Dağıtımdan önce **insan doğrulama katmanı** eklenmesi.
 
 ---
-### **🔹 Pilot Proje #2: Güvenli Bankacılık Ortamında Ajan Geliştirici (Capital One Tarzı)**
+### 🔹 Pilot Proje #2: Güvenli Bankacılık Ortamında Ajan Geliştirici (Capital One Tarzı)
 **Amaç**:
 Bir **ajan tabanlı IDE (Claude Code/GitHub Copilot)**’ın 10 geliştiricilik bir ekipteki verimlilik üzerindeki etkisini değerlendirmek, aynı zamanda üretilen kodun **güvenliği ve uyumluluğunu** garanti altına almak.
 
@@ -444,7 +439,7 @@ Bir **ajan tabanlı IDE (Claude Code/GitHub Copilot)**’ın 10 geliştiricilik 
   **Azaltma**: Yapay zeka çıktılarını doğrulamak için **manuel kod inceleme atölyeleri** düzenlenmesi.
 
 ---
-### **🔹 Pilot Proje #3: IBM Instana & OpenTelemetry ile GenAI Gözlemlenebilirliği**
+### 🔹 Pilot Proje #3: IBM Instana & OpenTelemetry ile GenAI Gözlemlenebilirliği
 **Amaç**:
 Bir bankacılık ortamında **yapay zeka merkezli gözlemlenebilirlik çözümü** dağıtarak LLM çağrılarının maliyetini, performansını ve kalitesini izlemek.
 
@@ -480,7 +475,7 @@ Bir bankacılık ortamında **yapay zeka merkezli gözlemlenebilirlik çözümü
   **Azaltma**: **FinOps ve SRE ekiplerinin** tasarımdan itibaren dahil edilmesi.
 
 ---
-### **🔹 Pilot Proje #4: Hibrit Oracle Database’den AWS’e Geçiş (FSx for ONTAP ile)**
+### 🔹 Pilot Proje #4: Hibrit Oracle Database’den AWS’e Geçiş (FSx for ONTAP ile)
 **Amaç**:
 **Kritik bir Oracle Database**’in AWS’e **Amazon FSx for NetApp ONTAP** kullanılarak **hizmet kesintisi olmadan** ve **maliyetlerde %20 azalma** sağlanarak taşınmasını doğrulamak.
 
@@ -516,7 +511,7 @@ Bir bankacılık ortamında **yapay zeka merkezli gözlemlenebilirlik çözümü
   **Azaltma**: 3. aydan önce **tam geçiş testinin** simüle edilmesi.
 
 ---
-### **🔹 Pilot Proje #5: CIB & Sendikasyon Sözleşmelerinin Otomatik Çıkarımı ve Denetimi (LMA Standardı)**
+### 🔹 Pilot Proje #5: CIB & Sendikasyon Sözleşmelerinin Otomatik Çıkarımı ve Denetimi (LMA Standardı)
 **Amaç**:
 Belirleyici güvenlik önlemleri ile donatılmış uzman bir **RAG ajanının**, 150+ sayfalık sendikasyon kredi sözleşmelerindeki (LMA standardı) **finansal covenant’ların %100’ünü** ve kritik maddeleri **%99’dan yüksek doğrulukla** çıkarabileceğini doğrulamak.
 
@@ -550,9 +545,9 @@ Belirleyici güvenlik önlemleri ile donatılmış uzman bir **RAG ajanının**,
 - **Risk**: Özel olarak hazırlanmış maddelerin yanlış yorumlanması veya halüsinasyon.
   **Azaltma**: **Açıklanabilirlik ilkesi**: Her çıkarılan alan için orijinal metnin tıklanabilir şekilde vurgulanması, her closing için **insan onayının zorunlu tutulması** (*Human-in-the-loop*).
 
-## **🏢 Gerçek Dünya Ölçekli Projeler**
+## 🏢 Gerçek Dünya Ölçekli Projeler
 
-### **[Netflix] : Ontology-Driven Observability – Ölçekli Bir Bilgi Grafiği**
+### [Netflix] : Ontology-Driven Observability – Ölçekli Bir Bilgi Grafiği
 **Kategori** : Ölçeklenebilir Mimari & Yazılım Mühendisliği
 
 **Bağlam & İlk Kilitlenme**:
@@ -573,7 +568,7 @@ Netflix, **binlerce dağıtık mikroservisi** yöneterek olay teşhisini **son d
 [Netflix Tech Blog – Ontology-Driven Observability](https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf)
 
 ---
-### **[Capital One] : Beyond the Hallucination – Hibrit Yapay Zeka + Deterministik Matematik Mimarisi**
+### [Capital One] : Beyond the Hallucination – Hibrit Yapay Zeka + Deterministik Matematik Mimarisi
 **Kategori** : Veri & Agentik Yapay Zeka
 
 **Bağlam & İlk Kilitlenme**:
@@ -594,7 +589,7 @@ Capital One, **finansal belgeleri sınıflandırmak** için **LLM'ler** kullanı
 [Capital One Tech – Beyond the Hallucination](https://medium.com/capital-one-tech/beyond-the-hallucination-why-ai-needs-deterministic-math-aa9c448479ab)
 
 ---
-### **[GitHub] : Git Depolama Mimarisi – Ajanlar Çağına Hazır**
+### [GitHub] : Git Depolama Mimarisi – Ajanlar Çağına Hazır
 **Kategori** : BT Sistemlerinin Rasyonelleştirilmesi & Basitleştirilmesi
 
 **Bağlam & İlk Kilitlenme**:
@@ -615,7 +610,7 @@ GitHub, **saniyede binlerce yazma** ve **isteğe bağlı okuma** işlemini yöne
 [GitHub Engineering – Inside GitHub’s new Git storage architecture](https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/)
 
 ---
-### **[MUFG Bank] : AI Flowchart – Prosedür Geliştirme Süresinde %90 Azalma**
+### [MUFG Bank] : AI Flowchart – Prosedür Geliştirme Süresinde %90 Azalma
 **Kategori** : Ajan Geliştirici & Artırılmış Geliştirici
 
 **Bağlam & İlk Kilitlenme**:
@@ -636,7 +631,7 @@ MUFG Bank, **30 ülkede dağılmış 30.000 operasyonel prosedüre** sahipti; **
 [AWS Neptune Database Blog – MUFG Bank Case Study](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
 ---
-### **[JPMorgan Chase] : LLM Suite & COiN – CIB ve Varlık Yönetimi için Üretken Yapay Zeka Üretimde**
+### [JPMorgan Chase] : LLM Suite & COiN – CIB ve Varlık Yönetimi için Üretken Yapay Zeka Üretimde
 **Kategori** : Yapay Zeka & Bankacılık İş Kolları (Perakende, Varlık Yönetimi & CIB)
 
 **Bağlam & İlk Kilitlenme**:
@@ -656,7 +651,7 @@ Kredi sendikasyon sözleşmeleri, ihraç prospektüsleri ve türev anlaşmaları
 [JPMorgan Chase Investor & Tech Day – AI & Contract Intelligence (COiN) in Production](https://www.jpmorganchase.com/news-stories/technology-and-innovation-at-jpmorgan-chase)
 
 ---
-## **🎯 Sonuç: "Agent-Native" Yazılım Mühendisliğine Doğru**
+## 🎯 Sonuç: "Agent-Native" Yazılım Mühendisliğine Doğru
 
 Bu haftaki izleme, **ajan tabanlı yapay zekanın benimsenmesinde benzeri görülmemiş bir hızlanma** olduğunu, ancak aynı zamanda **yönetişim, maliyet ve dayanıklılık açısından büyük zorluklar** olduğunu ortaya koydu.
 

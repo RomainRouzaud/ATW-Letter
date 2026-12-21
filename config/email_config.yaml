@@ -1,0 +1,14 @@
+# Email Configuration — Veille Tech Agent
+# Credentials (EMAIL_SENDER, EMAIL_PASSWORD) must be stored in .env, NOT here.
+
+# SMTP settings
+smtp_host: smtp.gmail.com
+smtp_port: 587
+
+# Email metadata
+subject: "ITGA TechWatch"
+sender: ""  # set via EMAIL_SENDER in .env
+
+# Recipients — add as many as needed
+recipients:
+  - destinataire@entreprise.com

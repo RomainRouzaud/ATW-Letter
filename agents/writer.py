@@ -1,17 +1,83 @@
 import os
+import re
 import json
 import glob
-from datetime import datetime
+from datetime import datetime, timedelta
 from agents.llm_client import LLMClient
 
 
-def load_weekly_summaries(summary_dir: str = "data/summaries") -> list:
-    summaries = []
-    filepaths = glob.glob(os.path.join(summary_dir, "*.json"))
-    for filepath in filepaths:
-        with open(filepath, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            summaries.extend(data)
+def load_weekly_summaries(
+    summary_dir: str = "data/summaries",
+    days: int = 14,
+    max_articles: int = 45,
+) -> list:
+    """
+    Load recent evaluated article summaries (within `days` days, falling back to
+    the most recent non-empty summary files if none exist in that window).
+    Deduplicates by link/title and caps at `max_articles` to keep prompts bounded.
+    """
+    filepaths = sorted(glob.glob(os.path.join(summary_dir, "*.json")), reverse=True)
+    if not filepaths:
+        return []
+
+    cutoff = datetime.now() - timedelta(days=days)
+    recent_files = []
+    fallback_files = []
+
+    for fp in filepaths:
+        m = re.search(r"summaries_(\d{4}-\d{2}-\d{2})\.json$", os.path.basename(fp))
+        if m:
+            try:
+                file_date = datetime.strptime(m.group(1), "%Y-%m-%d")
+                if file_date >= cutoff:
+                    recent_files.append(fp)
+                else:
+                    fallback_files.append(fp)
+                continue
+            except ValueError:
+                pass
+        fallback_files.append(fp)
+
+    def _collect_from(paths: list[str]) -> list:
+        items = []
+        seen = set()
+        for filepath in paths:
+            try:
+                with open(filepath, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if not isinstance(data, list):
+                    continue
+                for item in data:
+                    key = item.get("link") or item.get("title")
+                    if key and key in seen:
+                        continue
+                    if key:
+                        seen.add(key)
+                    items.append(item)
+            except Exception:
+                continue
+        return items
+
+    summaries = _collect_from(recent_files)
+    if not summaries:
+        # Fallback to most recent non-empty files so weekly draft still works
+        for fp in fallback_files:
+            loaded = _collect_from([fp])
+            if loaded:
+                summaries.extend(loaded)
+            if len(summaries) >= max_articles:
+                break
+
+    if len(summaries) > max_articles:
+        summaries.sort(
+            key=lambda s: (
+                int(s.get("evaluation", {}).get("relevance_score", 0)),
+                1 if s.get("is_dev_agent") or s.get("has_wardley") else 0,
+            ),
+            reverse=True,
+        )
+        summaries = summaries[:max_articles]
+
     return summaries
 
 
@@ -186,12 +252,12 @@ Rédige un article professionnel, engageant et structuré en français.
 Consignes :
 1. Titre accrocheur et professionnel.
 2. Introduction courte qui met en contexte la semaine (ex: focus sur l'IA, le Cloud hybride, la gouvernance ou la rationalisation).
-3. Regroupe impérativement les articles de fond autour de nos 5 axes stratégiques clairs (utilise des titres de niveau 2 avec émojis) :
-   - "## 1. 🔄 Rationalisation & Simplification du SI"
-   - "## 2. 🏗️ Architecture Évolutive & Ingénierie Logicielle"
-   - "## 3. 🧠 Data & Agentic AI"
-   - "## 4. 💻 Agent Développeur & Développeur Augmenté" (Consacre obligatoirement une section complète et approfondie aux agents développeurs et au développeur augmenté : outils de génération/complétion de code, IDEs agentiques comme Cursor/Windsurf/Copilot/Continue, agents logiciels autonomes type SWE/Claude Code, revues de code et tests automatisés par IA, impact sur la productivité et l'expérience développeur DevEx, gestion de la dette technique générée par IA et gouvernance de la sécurité/conformité du code).
-   - "## 5. 🏦 IA & Métiers Bancaires : Retail, Asset Management, CIB & Digital Assets" (Consacre obligatoirement une section d'analyse de fond dédiée aux cas d'usage métiers bancaires de l'IA, structurée rigoureusement avec les 4 sous-parties suivantes :
+3. Regroupe impérativement les articles de fond autour de nos 5 axes stratégiques clairs (utilise des titres Markdown de niveau 2 exactement comme indiqué, sans dupliquer les `##`) :
+   - `## 1. 🔄 Rationalisation & Simplification du SI`
+   - `## 2. 🏗️ Architecture Évolutive & Ingénierie Logicielle`
+   - `## 3. 🧠 Data & Agentic AI`
+   - `## 4. 💻 Agent Développeur & Développeur Augmenté` (Consacre obligatoirement une section complète et approfondie aux agents développeurs et au développeur augmenté : outils de génération/complétion de code, IDEs agentiques comme Cursor/Windsurf/Copilot/Continue, agents logiciels autonomes type SWE/Claude Code, revues de code et tests automatisés par IA, impact sur la productivité et l'expérience développeur DevEx, gestion de la dette technique générée par IA et gouvernance de la sécurité/conformité du code).
+   - `## 5. 🏦 IA & Métiers Bancaires : Retail, Asset Management, CIB & Digital Assets` (Consacre obligatoirement une section d'analyse de fond dédiée aux cas d'usage métiers bancaires de l'IA, structurée rigoureusement avec les 4 sous-parties suivantes :
      * "### Retail Banking (Banque de détail)" : scoring crédit temps réel et octroi augmenté, agents conversationnels bancaires et support client autonome, KYC/onboarding digital sans friction, détection de fraude transactionnelle temps réel, hyper-personnalisation et automatisation back-office.
      * "### Asset Management (Gestion d'actifs)" : analyse de sentiment de marché, synthèse automatique de rapports financiers et earnings calls, recherche augmentée (RAG) sur données non structurées, copilote d'allocation de portefeuille et génération de thèses d'investissement, conformité ESG et reporting automatisé.
      * "### Corporate & Investment Banking (CIB / Banque de Financement et d'Investissement)" : structuration de deals et M&A assistés par IA, extraction et audit automatisés de contrats complexes / term sheets / prospectus, modélisation des risques et pricing de dérivés en temps réel, surveillance des marchés et détection d'abus de marché / délit d'initié, réconciliation et automatisation post-trade.

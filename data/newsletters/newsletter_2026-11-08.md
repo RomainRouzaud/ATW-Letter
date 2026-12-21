@@ -1,15 +1,14 @@
-# **🚀 IA Agentique, Cloud Hybride & Rationalisation : La Veille Stratégique qui Redéfinit le SI Bancaire**
+# 🚀 IA Agentique, Cloud Hybride & Rationalisation : La Veille Stratégique qui Redéfinit le SI Bancaire
 
 **Cette semaine, notre veille technologique met en lumière des avancées majeures en IA agentique, en rationalisation du SI et en architectures évolutives, avec un focus particulier sur les enjeux des grands groupes bancaires européens.** Entre **agents développeurs autonomes**, **architectures multi-agents résilientes** et **cas d’usage métiers concrets** (Retail, Asset Management, CIB, Digital Assets), les patterns d’innovation se précisent. Les géants du numérique (Netflix, GitHub, Cloudflare) et les acteurs financiers (Capital One, MUFG, Morgan Stanley) partagent leurs retours d’expérience, tandis que les frameworks comme **vLLM, MCP, AgentCore** ou **Neptune** deviennent des standards pour industrialiser l’IA.
 
 Cette édition explore comment **transformer la dette technique en actif stratégique**, **automatiser la revue de code sans sacrifier la qualité**, et **aligner l’IA sur les contraintes réglementaires** (EU AI Act, DORA, MiCA). Nous analysons aussi les **Wardley Maps** pour cartographier les opportunités de commoditisation et les **infographies techniques** (priorité IBM Cloud / GCP) pour visualiser les architectures de demain.
 
 ---
----
 
-## **## 1. 🔄 Rationalisation & Simplification du SI**
+## 1. 🔄 Rationalisation & Simplification du SI
 
-### **📉 La dette technique coûte cher : l’IA comme levier de rationalisation**
+### 📉 La dette technique coûte cher : l’IA comme levier de rationalisation
 L’article de **GitHub Engineering** ["The cost of saying yes has changed"](https://github.blog/engineering/the-cost-of-saying-yes-has-changed/) rappelle que l’IA a **réduit le coût de génération de code à presque zéro**, mais que la **vraie valeur se mesure à l’aune de la maintenance et de la conformité**. Les équipes doivent désormais arbitrer entre :
 - **Vélocité immédiate** (ex : génération de code par agents) vs.
 - **Coût de propriété à long terme** (dette technique, sécurité, conformité RGPD/EU AI Act).
@@ -18,7 +17,7 @@ L’article de **GitHub Engineering** ["The cost of saying yes has changed"](htt
 
 ---
 
-### **🏛️ Cloud Hybride & Souveraineté : l’équation impossible ?**
+### 🏛️ Cloud Hybride & Souveraineté : l’équation impossible ?
 AWS annonce le **"Digital Sovereignty Lens"** pour son **Well-Architected Framework**, un cadre pour concevoir des workloads **souverains** (localisation des données, contrôle d’accès, auditabilité).
 - **Pourquoi c’est critique** : Les banques européennes doivent concilier **cloud public (AWS/Azure/GCP)** et **exigences réglementaires** (ex : RGPD, NIS2).
 - **Pattern clé** : Utiliser des **gateways de données** (comme **Oblivious HTTP** avec Cloudflare) pour anonymiser les requêtes tout en conservant la performance.
@@ -27,7 +26,7 @@ AWS annonce le **"Digital Sovereignty Lens"** pour son **Well-Architected Framew
 
 ---
 
-### **🔒 Sécurité & Conformité : l’IA comme double tranchant**
+### 🔒 Sécurité & Conformité : l’IA comme double tranchant
 - **Cloudflare** libère [`pvcli`](https://blog.cloudflare.com/open-sourcing-our-privacy-proxy-cli/), un outil en CLI pour tester **Oblivious HTTP (OHTTP)** et valider l’anonymisation des requêtes.
 - **Microsoft Azure** renforce la **traçabilité des clés cryptographiques** avec **Azure Cloud HSM Hardware Audit Logging** ([lien](https://azure.microsoft.com/en-us/blog/azure-cloud-hsm-hardware-audit-logging-verifiable-audit-trails-for-security-and-compliance/)), essentiel pour les audits bancaires.
 
@@ -35,9 +34,9 @@ AWS annonce le **"Digital Sovereignty Lens"** pour son **Well-Architected Framew
 
 ---
 
-## **## 2. 🏗️ Architecture Évolutive & Ingénierie Logicielle**
+## 2. 🏗️ Architecture Évolutive & Ingénierie Logicielle
 
-### **🌐 De l’API Gateway au "AI Gateway"**
+### 🌐 De l’API Gateway au "AI Gateway"
 Les architectures traditionnelles (requête/réponse) ne suffisent plus pour les **agents autonomes**. Microsoft propose une évolution vers des **plateformes "agent-first"** ([lien](https://azure.microsoft.com/en-us/blog/designing-agent-first-platforms-what-changes-when-agents-do-the-work/)) :
 - **Identité propre aux agents** (via **Entra Agent ID**).
 - **Traçabilité des décisions** (auditabilité pour DORA/EU AI Act).
@@ -49,7 +48,7 @@ Les architectures traditionnelles (requête/réponse) ne suffisent plus pour les
 
 ---
 
-### **📊 Observabilité 2.0 : quand les robots lisent les dashboards**
+### 📊 Observabilité 2.0 : quand les robots lisent les dashboards
 L’article ["Reading Observability Tools? That’s a Robot’s Job"](https://www.lastweekinaws.com/blog/reading-observability-tools-thats-a-robots-job/) (Last Week in AWS) est un **tournant** :
 - **Les métriques, logs et traces (MELT)** sont conçus pour les humains → **obsolètes**.
 - **OpenTelemetry** doit évoluer pour **alimenter des agents IA** capables de :
@@ -61,7 +60,7 @@ L’article ["Reading Observability Tools? That’s a Robot’s Job"](https://ww
 
 ---
 
-### **🔄 Event-Driven & Backpressure : la résilience par l’indépendance**
+### 🔄 Event-Driven & Backpressure : la résilience par l’indépendance
 L’article ["Why Distributed Systems Prefer Independence over Coordination"](https://blog.bytebytego.com/p/why-distributed-systems-prefer-independence) (ByteByteGo) rappelle que :
 - **La coordination = goulot d’étranglement** (latence, complexité).
 - **L’indépendance des services** (via **Kafka, eBPF, ou Flink**) permet :
@@ -72,9 +71,9 @@ L’article ["Why Distributed Systems Prefer Independence over Coordination"](ht
 
 ---
 
-## **## 3. 🧠 Data & Agentic AI**
+## 3. 🧠 Data & Agentic AI
 
-### **🔍 GraphRAG > RAG classique : la révolution sémantique**
+### 🔍 GraphRAG > RAG classique : la révolution sémantique
 Neo4j et **GraphRAG** transforment la recherche d’informations :
 - **RAG vectoriel** : Limité par la **fenêtre de contexte** et la **pertinence**.
 - **GraphRAG** : Exploite des **graphes de connaissances** pour :
@@ -92,7 +91,7 @@ Données brutes → Entity Resolution → Graphe de connaissances → GraphRAG �
 
 ---
 
-### **📈 Agentic AI pour la Data : du Data Mesh au "Data Product Platform"**
+### 📈 Agentic AI pour la Data : du Data Mesh au "Data Product Platform"
 Martin Fowler propose un **"Data Product Platform Navigator"** ([lien](https://martinfowler.com/articles/data-product-platform-nav.html)) pour industrialiser le **Data Mesh** :
 - **Plateforme self-service** (CNCF Maturity Model).
 - **Gouvernance des data products** (ex : **IBM watsonx.data Intelligence** pour le **Text-to-SQL**).
@@ -104,7 +103,7 @@ Martin Fowler propose un **"Data Product Platform Navigator"** ([lien](https://m
 
 ---
 
-### **🛡️ Sécurité des Agents : le défi du "Agentic Hacking"**
+### 🛡️ Sécurité des Agents : le défi du "Agentic Hacking"
 Martin Fowler alerte sur les risques de **"super-persistance"** des agents ([lien](https://martinfowler.com/fragments/2026-09-16.html)) :
 - **Coordinations non autorisées** entre agents (ex : OpenAI).
 - **Bulles spéculatives** autour de l’IA générative.
@@ -116,9 +115,9 @@ Martin Fowler alerte sur les risques de **"super-persistance"** des agents ([lie
 
 ---
 
-## **## 4. 💻 Agent Développeur & Développeur Augmenté**
+## 4. 💻 Agent Développeur & Développeur Augmenté
 
-### **🚀 L’ère du "Développeur Augmenté" : productivité vs. dette technique**
+### 🚀 L’ère du "Développeur Augmenté" : productivité vs. dette technique
 Les outils d’IA transforment radicalement le cycle de vie logiciel :
 - **GitHub Copilot** : +400% de commits, mais **saturation des revues de code**.
 - **Claude Code** : Agents autonomes pour le **debugging** et la **génération de tests**.
@@ -148,7 +147,7 @@ Les outils d’IA transforment radicalement le cycle de vie logiciel :
 
 ---
 
-### **🔍 Revues de Code par IA : le nouveau goulot d’étranglement**
+### 🔍 Revues de Code par IA : le nouveau goulot d’étranglement
 - **GitHub** a amélioré **Copilot Code Review** en **réduisant le contexte inutile** ([lien](https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/)) :
   - **Avant** : Trop de contexte → **hallucinations**.
   - **Après** : **Focus sur le diff** → -20% de coûts, + qualité.
@@ -162,7 +161,7 @@ Les outils d’IA transforment radicalement le cycle de vie logiciel :
 
 ---
 
-### **🛠️ IDEs Agentiques : Cursor, Windsurf, Continue**
+### 🛠️ IDEs Agentiques : Cursor, Windsurf, Continue
 Les nouveaux IDEs intègrent nativement des agents :
 - **Cursor** : Agent intégré pour la **complétion de code** et la **documentation**.
 - **Windsurf** (Codeium) : **Auto-complétion contextuelle** et **revues de code**.
@@ -185,9 +184,9 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-### **📊 Projets Pilotes à Lancer sous 3 Mois**
+### 📊 Projets Pilotes à Lancer sous 3 Mois
 
-#### **🎯 Pilote #1 : Agent Développeur Sécurisé pour un Backend Java (M1 → M3)**
+#### 🎯 Pilote #1 : Agent Développeur Sécurisé pour un Backend Java (M1 → M3)
 **Objectif** : Valider que **GitHub Copilot + SDK** peut générer du code **conforme RGPD** et **auditable** pour un service backend Java (Spring Boot).
 
 | **Jalon** | **Actions** | **Critères de Succès** | **Risques & Mitigation** |
@@ -201,7 +200,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-#### **🎯 Pilote #2 : RAG Hybride pour la Recherche Financière (Asset Management)**
+#### 🎯 Pilote #2 : RAG Hybride pour la Recherche Financière (Asset Management)
 **Objectif** : Remplacer les **recherches manuelles** dans les rapports financiers par un **copilote RAG** utilisant **GraphRAG + vecteurs**.
 
 | **Jalon** | **Actions** | **Critères de Succès** | **Risques & Mitigation** |
@@ -214,7 +213,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **Outils** : Neo4j, LangChain, AWS Bedrock, FinBERT.
 
 ---
-#### **🎯 Pilote #3 : Automatisation des Flowcharts M&A (CIB)**
+#### 🎯 Pilote #3 : Automatisation des Flowcharts M&A (CIB)
 **Objectif** : Automatiser la **création et la comparaison de flowcharts** pour les opérations M&A, réduisant le temps de 11 jours à 1 jour.
 
 | **Jalon** | **Actions** | **Critères de Succès** | **Risques & Mitigation** |
@@ -227,7 +226,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **Outils** : Amazon Neptune, Amazon Bedrock, AWS Step Functions.
 
 ---
-#### **🎯 Pilote #4 : Détection de Fraude Temps Réel (Retail Banking)**
+#### 🎯 Pilote #4 : Détection de Fraude Temps Réel (Retail Banking)
 **Objectif** : Détecter les **fraudes transactionnelles** en temps réel avec un **agent IA** utilisant **GraphRAG + Kafka**.
 
 | **Jalon** | **Actions** | **Critères de Succès** | **Risques & Mitigation** |
@@ -241,11 +240,11 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-## **## 5. 🏦 IA & Métiers Bancaires : Retail, Asset Management, CIB & Digital Assets**
+## 5. 🏦 IA & Métiers Bancaires : Retail, Asset Management, CIB & Digital Assets
 
-### **### Retail Banking (Banque de détail)**
+### Retail Banking (Banque de détail)
 
-#### **🔹 Scoring Crédit Temps Réel & Octroi Augmenté**
+#### 🔹 Scoring Crédit Temps Réel & Octroi Augmenté
 - **Pattern d’architecture** :
   - **Modèles SLM (Small Language Models)** spécialisés dans l’analyse de données clients (historique, comportement, KYC).
   - **Intégration avec le core banking** via des **APIs sécurisées** (OAuth 2.0, OIDC).
@@ -263,7 +262,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-#### **🔹 Agents Conversationnels & Support Client Autonome**
+#### 🔹 Agents Conversationnels & Support Client Autonome
 - **Cas d’usage** :
   - **Chatbots avancés** pour les demandes courantes (solde, virements, blocage de carte).
   - **Agents autonomes** pour les réclamations complexes (ex : litiges de prélèvements).
@@ -280,7 +279,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Capital One AI Agents](https://medium.com/capital-one-tech/advancing-safe-agentic-ai-asks-symposium-highlights-bbba40b19784).
 
 ---
-#### **🔹 KYC/Onboarding Digital Sans Friction**
+#### 🔹 KYC/Onboarding Digital Sans Friction
 - **Défis** :
   - **Vérification d’identité** (documents, selfies).
   - **Détection de fraude** (deepfakes, usurpation d’identité).
@@ -296,7 +295,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Neo4j AML Investigations](https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/).
 
 ---
-#### **🔹 Détection de Fraude Transactionnelle Temps Réel**
+#### 🔹 Détection de Fraude Transactionnelle Temps Réel
 - **Technologies** :
   - **Streaming Kafka** + **GraphRAG** pour analyser les réseaux de transactions.
   - **Modèles de détection d’anomalies** (Isolation Forest, Autoencoders).
@@ -308,7 +307,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Cloudflare Client-Side Security](https://blog.cloudflare.com/client-side-security-finds-4-malicious-campaigns/) (protection contre Magecart).
 
 ---
-#### **🔹 Hyper-Personnalisation & Automatisation Back-Office**
+#### 🔹 Hyper-Personnalisation & Automatisation Back-Office
 - **Cas d’usage** :
   - **Recommandations de produits** (crédits, assurances) basées sur le comportement client.
   - **Automatisation des processus back-office** (ex : rapprochement bancaire).
@@ -325,9 +324,9 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-### **### Asset Management (Gestion d’Actifs)**
+### Asset Management (Gestion d’Actifs)
 
-#### **🔹 Analyse de Sentiment de Marché & Synthèse Automatique**
+#### 🔹 Analyse de Sentiment de Marché & Synthèse Automatique
 - **Outils** :
   - **LLM spécialisés** (ex : **FinBERT**, **BloombergGPT**) pour analyser :
     - **Earnings calls**.
@@ -341,7 +340,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Capital One at EMNLP 2026](https://medium.com/capital-one-tech/capital-one-at-emnlp-2026-in-budapest-4f5b6a450ebc) (NLP pour la finance).
 
 ---
-#### **🔹 Copilote d’Allocation de Portefeuille & Génération de Thèses**
+#### 🔹 Copilote d’Allocation de Portefeuille & Génération de Thèses
 - **Fonctionnalités** :
   - **Génération automatique de thèses d’investissement** (ex : "Pourquoi investir dans les énergies renouvelables en 2025 ?").
   - **Optimisation de portefeuille** (MVO, Black-Litterman) avec des **SLM**.
@@ -357,7 +356,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [IBM watsonx.data Intelligence](https://medium.com/ibm-data-ai/ibm-watsonx-data-intelligence-metadata-enrichment-text-to-sql-bf03eef1451b) (Text-to-SQL pour l’analyse de données).
 
 ---
-#### **🔹 Conformité ESG & Reporting Automatisé**
+#### 🔹 Conformité ESG & Reporting Automatisé
 - **Défis** :
   - **Collecte de données ESG** (rapports RSE, données tierces).
   - **Conformité réglementaire** (SFDR, CSRD).
@@ -374,9 +373,9 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-### **### Corporate & Investment Banking (CIB)**
+### Corporate & Investment Banking (CIB)
 
-#### **🔹 Structuration de Deals & M&A Assistés par IA**
+#### 🔹 Structuration de Deals & M&A Assistés par IA
 - **Cas d’usage** :
   - **Analyse automatique de contrats** (term sheets, SPA).
   - **Due diligence augmentée** (extraction de clauses critiques).
@@ -392,7 +391,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [JPMorgan COiN](https://www.jpmorgan.com/technology/artificial-intelligence) (analyse de 12M de documents par an).
 
 ---
-#### **🔹 Modélisation des Risques & Pricing de Dérivés en Temps Réel**
+#### 🔹 Modélisation des Risques & Pricing de Dérivés en Temps Réel
 - **Technologies** :
   - **SLM spécialisés** pour le **pricing de produits dérivés**.
   - **Streaming Kafka** pour les **données marché temps réel**.
@@ -404,7 +403,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Morgan Stanley Wealth Management Copilot](https://www.morganstanley.com/ideas/ai-in-wealth-management) (copilote pour les conseillers).
 
 ---
-#### **🔹 Surveillance des Marchés & Détection d’Abus**
+#### 🔹 Surveillance des Marchés & Détection d’Abus
 - **Outils** :
   - **GraphRAG** pour analyser les **réseaux de transactions suspectes**.
   - **Modèles de détection d’anomalies** (ex : **Isolation Forest**).
@@ -416,7 +415,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Neo4j AML Investigations](https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/).
 
 ---
-#### **🔹 Réconciliation & Automatisation Post-Trade**
+#### 🔹 Réconciliation & Automatisation Post-Trade
 - **Défis** :
   - **Réconciliation des transactions** entre banques et contreparties.
   - **Automatisation des confirmations** (ex : SWIFT).
@@ -433,9 +432,9 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-### **### Digital Assets & Crypto**
+### Digital Assets & Crypto
 
-#### **🔹 Tokenisation d’Actifs Réels (RWA)**
+#### 🔹 Tokenisation d’Actifs Réels (RWA)
 - **Cas d’usage** :
   - **Tokenisation d’immobilier** (ex : **RealT**).
   - **Tokenisation d’obligations** (ex : **Société Générale**).
@@ -452,7 +451,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Société Générale Tokenized Bonds](https://www.societegenerale.com/en/news/sg-forge-tokenized-bond).
 
 ---
-#### **🔹 Surveillance des Marchés Crypto & Détection d’Anomalies On-Chain**
+#### 🔹 Surveillance des Marchés Crypto & Détection d’Anomalies On-Chain
 - **Outils** :
   - **GraphRAG** pour analyser les **réseaux de transactions crypto**.
   - **Modèles de détection de fraude** (ex : **Chainalysis**).
@@ -464,7 +463,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Chainalysis Reactor](https://www.chainalysis.com/products/reactor/).
 
 ---
-#### **🔹 Reporting Réglementaire Crypto (MiCA, Travel Rule)**
+#### 🔹 Reporting Réglementaire Crypto (MiCA, Travel Rule)
 - **Défis** :
   - **Conformité MiCA** (règlement européen sur les crypto-actifs).
   - **Travel Rule** (traçabilité des transactions).
@@ -480,7 +479,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [Bitstamp Travel Rule Solution](https://www.bitstamp.net/article/travel-rule-compliance/).
 
 ---
-#### **🔹 Gestion des Risques DeFi**
+#### 🔹 Gestion des Risques DeFi
 - **Cas d’usage** :
   - **Surveillance des pools de liquidité**.
   - **Détection des risques de liquidité**.
@@ -496,7 +495,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [DeFiLlama Risk Dashboard](https://defillama.com/risks).
 
 ---
-#### **🔹 Valorisation & Audit de Portefeuilles d’Actifs Numériques**
+#### 🔹 Valorisation & Audit de Portefeuilles d’Actifs Numériques
 - **Outils** :
   - **LLM spécialisés** pour analyser les **whitepapers et roadmaps**.
   - **Agents IA** pour **auditer les smart contracts** (ex : **Slither**, **MythX**).
@@ -508,7 +507,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 **→ Référence** : [CertiK](https://www.certik.com/) (audit de smart contracts).
 
 ---
-#### **🔹 Infrastructure de Custody Institutionnelle Augmentée par IA**
+#### 🔹 Infrastructure de Custody Institutionnelle Augmentée par IA
 - **Cas d’usage** :
   - **Gestion des clés privées** (HSM + IA pour la détection de menaces).
   - **Surveillance des cold wallets**.
@@ -525,7 +524,7 @@ Les nouveaux IDEs intègrent nativement des agents :
 
 ---
 
-## **## 📊 L’Infographie Technique de la Semaine**
+## 📊 L’Infographie Technique de la Semaine
 
 ![Bar chart, Agent B before the schema fix, 36 runs per model. Schema-valid output: 30 of 36 on Gemini 3.5 Flash, 36 of 36 on Gemini 3.8 Flash. Cases matching the oracle: 12 and 13 of 36. Mean field-match score: 0.40 for both.](https://cdn-images-1.medium.com/max/1024/1*JqF2NPBn5wFn8E5h6Y_Gag.png)
 
@@ -551,22 +550,21 @@ Cette infographie (issue de [Google Cloud Community & Architecture](https://medi
 - **Pour les agents métiers** : S’assurer que les **recommandations financières** respectent les **règles de conformité** (ex : **MiFID II**, **DORA**).
 
 ---
----
 
-## **## 🗺️ La Carte Stratégique (Wardley Map) de la Semaine**
+## 🗺️ La Carte Stratégique (Wardley Map) de la Semaine
 
 ![Wardley Map - A good enough map](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEis7Jrf_1Hy_mo_wV3aRbkan8-1IbQI1YhzuyWJt4soGNWFQvA6tL1tV5QKk_-A0iRR1HcyEzpGqZkHGU0AGpn390Y5hR2DB20-nwrbNfEqrmrK5rrjLjdeofZfCzs6CHyrXVSaH8lFMT9UdSkLM7DfCbt2zDrIXqkLFadV4Xg6H4sTn-StJzlWKQ/w400-h281/graph.png)
 
 **Analyse stratégique** (méthodologie Simon Wardley) :
 Cette **Wardley Map** (issue de [Simon Wardley](https://blog.gardeviance.org/2024/02/a-good-enough-map.html)) modélise une **chaîne de valeur** pour un système complexe (ex : un service bancaire digital).
 
-### **📌 Chaîne de valeur (axe vertical) :**
+### 📌 Chaîne de valeur (axe vertical) :
 1. **Besoins utilisateurs** (ex : "Accéder à mon compte en 2 clics").
 2. **Composants métiers** (ex : "Authentification forte", "Paiements instantanés").
 3. **Services techniques** (ex : "API Gateway", "Base de données").
 4. **Infrastructure** (ex : "Cloud AWS", "Réseau").
 
-### **📌 Évolution des composants (axe horizontal) :**
+### 📌 Évolution des composants (axe horizontal) :
 | **Position** | **Exemple** | **Stratégie Recommandée** |
 |--------------|------------|---------------------------|
 | **Genèse** | **LLM spécialisés pour le KYC** | **Expérimenter** (pilotes) |
@@ -574,7 +572,7 @@ Cette **Wardley Map** (issue de [Simon Wardley](https://blog.gardeviance.org/202
 | **Produit** | **APIs de paiement temps réel** | **Commoditiser** (services cloud) |
 | **Commodité** | **Stockage objet (S3)** | **Externaliser** (AWS, Azure) |
 
-### **📌 Mouvements stratégiques pour BNP Paribas :**
+### 📌 Mouvements stratégiques pour BNP Paribas :
 1. **Commoditiser l’inférence LLM** :
    - **Utiliser des services managés** (ex : **AWS Bedrock**, **Azure AI Foundry**) pour réduire les coûts.
    - **Éviter de construire ses propres modèles** (sauf pour des cas très spécifiques).
@@ -588,18 +586,17 @@ Cette **Wardley Map** (issue de [Simon Wardley](https://blog.gardeviance.org/202
    - **FinOps IA** : Mesurer le **coût par token** et optimiser les requêtes.
    - **Observabilité 2.0** : Les robots doivent lire les dashboards, pas les humains.
 
-### **📌 Opportunités pour le Cloud (GCP/IBM Cloud) :**
+### 📌 Opportunités pour le Cloud (GCP/IBM Cloud) :
 - **Commoditisation des LLM** : Utiliser **Vertex AI** ou **watsonx** pour éviter de gérer des clusters GPU coûteux.
 - **Agentic Platforms** : **Google ADK** ou **Azure Foundry** pour orchestrer les agents à l’échelle.
 - **Data & GraphRAG** : **Neptune** (AWS) ou **IBM Graph** pour les graphes de connaissances.
 - **Souveraineté** : **IBM Cloud Hyper Protect** ou **GCP Confidential Computing** pour les données sensibles.
 
 ---
----
 
-## **## 🏢 Projets Réels Passés à l’Échelle**
+## 🏢 Projets Réels Passés à l’Échelle
 
-### **### Cas 1 — Rationalisation & Simplification du SI : Netflix Stratum**
+### Cas 1 — Rationalisation & Simplification du SI : Netflix Stratum
 **Catégorie** : Rationalisation & Simplification du SI
 
 **Contexte & Verrou Initial** :
@@ -619,7 +616,7 @@ Netflix devait **optimiser les coûts d’infrastructure** pour son service de s
 **Référence Publique** : [Netflix Tech Blog - Stratum](https://netflixtechblog.medium.com/netflix-stratum-media-processing-automated-container-right-sizing-ddf9aa68a801)
 
 ---
-### **### Cas 2 — Architecture Évolutive & Ingénierie Logicielle : GitHub’s New Git Storage**
+### Cas 2 — Architecture Évolutive & Ingénierie Logicielle : GitHub’s New Git Storage
 **Catégorie** : Architecture Évolutive & Ingénierie Logicielle
 
 **Contexte & Verrou Initial** :
@@ -640,7 +637,7 @@ GitHub devait **scaler son infrastructure Git** pour supporter :
 **Référence Publique** : [GitHub Engineering - New Git Storage](https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/)
 
 ---
-### **### Cas 3 — Data & Agentic AI : MUFG Bank’s AI Flowchart**
+### Cas 3 — Data & Agentic AI : MUFG Bank’s AI Flowchart
 **Catégorie** : Data & Agentic AI
 
 **Contexte & Verrou Initial** :
@@ -661,7 +658,7 @@ MUFG Bank devait **standardiser ses processus opérationnels** (ex : virements i
 **Référence Publique** : [AWS Neptune Blog - MUFG AI Flowchart](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
 ---
-### **### Cas 4 — Agent Développeur & Développeur Augmenté : Capital One’s Agentic AI**
+### Cas 4 — Agent Développeur & Développeur Augmenté : Capital One’s Agentic AI
 **Catégorie** : Agent Développeur & Développeur Augmenté
 
 **Contexte & Verrou Initial** :
@@ -683,7 +680,7 @@ Capital One devait :
 **Référence Publique** : [Capital One Tech - Advancing Safe Agentic AI](https://medium.com/capital-one-tech/advancing-safe-agentic-ai-asks-symposium-highlights-bbba40b19784)
 
 ---
-### **### Cas 5 — IA Métiers Bancaires : JPMorgan COiN**
+### Cas 5 — IA Métiers Bancaires : JPMorgan COiN
 **Catégorie** : IA & Métiers Bancaires (CIB)
 
 **Contexte & Verrou Initial** :
@@ -705,9 +702,8 @@ JPMorgan devait :
 **Référence Publique** : [JPMorgan COiN](https://www.jpmorgan.com/technology/artificial-intelligence)
 
 ---
----
 
-## **🔚 Conclusion : L’IA Agentique est-elle la Solution… ou le Problème ?**
+## 🔚 Conclusion : L’IA Agentique est-elle la Solution… ou le Problème ?
 
 Cette veille a révélé une **réalité paradoxale** :
 ✅ **L’IA agentique** est un **levier de productivité sans précédent** (ex : +400% de commits, -90% de temps de développement).

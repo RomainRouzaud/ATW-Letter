@@ -1,15 +1,14 @@
-# **🚀 Agentic AI, Hybrid Cloud & Rationalization: The Strategic Intelligence Reshaping Our Architectures**
+# 🚀 Agentic AI, Hybrid Cloud & Rationalization: The Strategic Intelligence Reshaping Our Architectures
 
 **This week, the technology watch highlights major advancements in agentic AI, IT system rationalization, and scalable architectures.** Between managing the costs of autonomous agents, standardizing business processes through ontology, and the rise of agentic IDEs, the stakes around productivity, governance, and resilience have never been more critical for large enterprises.
 
 The feedback from Netflix, GitHub, AWS, and Capital One illustrates a clear trend: **AI is no longer just an automation tool but a central player in our systems**, demanding a redesign of processes, architectures, and skills.
 
 ---
----
 
-## **1. 🔄 IT System Rationalization & Simplification**
+## 1. 🔄 IT System Rationalization & Simplification
 
-### **AI as a Lever for Process Standardization**
+### AI as a Lever for Process Standardization
 Large banking and industrial organizations often face **business process fragmentation** due to decentralized growth. MUFG Bank addressed this challenge by deploying an **ontology-based AI solution** coupled with Amazon Neptune and Bedrock. Result: a **90% reduction in operational procedure development time** (from 11 to 1 person-day), while ensuring consistent global standardization.
 → [Read the article](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
@@ -19,7 +18,7 @@ Large banking and industrial organizations often face **business process fragmen
 - **Immediate ROI**: Reduced documentation and training costs are key arguments for finance leadership.
 
 ---
-### **The End of Obsolete Runbooks: Toward Agentic Observability**
+### The End of Obsolete Runbooks: Toward Agentic Observability
 The acceleration of AI-driven development renders **manual runbooks obsolete** before they are even updated. Sourcegraph proposes a radical approach: using **deep semantic search tools** and the **Model Context Protocol (MCP)** to anchor incident management directly in the current source code.
 → [Read the article](https://sourcegraph.com/blog/sre-runbooks-ai-driven-development)
 
@@ -29,7 +28,7 @@ The acceleration of AI-driven development renders **manual runbooks obsolete** b
 - **Adaptation to agents**: Systems must be designed for **automated readers** (robots/AI) rather than humans.
 
 ---
-### **Cloud Sovereignty & Post-Quantum: The New Frontiers of Cybersecurity**
+### Cloud Sovereignty & Post-Quantum: The New Frontiers of Cybersecurity
 Cloudflare introduces a **geographically restricted key management** solution using **post-quantum cryptography (PQ GeoKey Manager)**. This innovation addresses **data sovereignty** needs by ensuring decryption only occurs on servers in authorized geographic zones.
 → [Read the article](https://blog.cloudflare.com/post-quantum-geo-key-manager/)
 
@@ -39,7 +38,7 @@ Cloudflare introduces a **geographically restricted key management** solution us
 - **Supply chain risk reduction**: Strict control over trusted third parties.
 
 ---
-### **AI FinOps: Measuring the True Cost of Autonomous Agents**
+### AI FinOps: Measuring the True Cost of Autonomous Agents
 GitHub Engineering demonstrates that **locally reducing tokens per tool call** can be counterproductive if it forces the AI to relaunch commands to recover missing context. Their holistic approach (noise compression, unnecessary formatting removal) optimizes the **overall task cost** without sacrificing quality.
 → [Read the article](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)
 
@@ -49,11 +48,10 @@ GitHub Engineering demonstrates that **locally reducing tokens per tool call** c
 - **Alignment with finance leadership**: CFOs demand actionable metrics to justify AI investments.
 
 ---
----
 
-## **2. 🏗️ Scalable Architecture & Software Engineering**
+## 2. 🏗️ Scalable Architecture & Software Engineering
 
-### **Agent-First Architectures: Rethinking IT Foundations**
+### Agent-First Architectures: Rethinking IT Foundations
 Microsoft Azure emphasizes that **agentic applications** (capable of continuous action without human intervention) require dedicated infrastructure. Their vision with **Azure Foundry and Entra Agent ID** aims to bring the rigor and compliance demanded by large enterprises to agent architectures.
 → [Read the article](https://azure.microsoft.com/en-us/blog/designing-agent-first-platforms-what-changes-when-agents-do-the-work/)
 
@@ -63,7 +61,7 @@ Microsoft Azure emphasizes that **agentic applications** (capable of continuous 
 - **Decision traceability**: Every agent action must be auditable and reversible.
 
 ---
-### **The Drift of Resilience: When Architecture Diagrams Lie**
+### The Drift of Resilience: When Architecture Diagrams Lie
 Azure highlights the **"resilience drift"** phenomenon: continuous operational changes render theoretical diagrams obsolete and reintroduce **single points of failure**. Resilience must be treated as a **dynamic property**, continuously measured and validated.
 → [Read the article](https://azure.microsoft.com/en-us/blog/your-architecture-diagram-is-not-your-resilience/)
 
@@ -73,7 +71,7 @@ Azure highlights the **"resilience drift"** phenomenon: continuous operational c
 - **Business continuity**: Fault tolerance must extend to AI services.
 
 ---
-### **Multi-Region Resilience: The Art of Hybrid Orchestration**
+### Multi-Region Resilience: The Art of Hybrid Orchestration
 AWS Architecture Blog proposes an **active-active multi-region architecture** for custom CloudFormation resources, with **DynamoDB Global Tables-based distributed locks** to prevent duplicate executions and ensure automated failover.
 → [Read the article](https://aws.amazon.com/blogs/architecture/building-multi-Region-resiliency-for-AWS-CloudFormation-custom-resource-deployment/)
 
@@ -83,7 +81,7 @@ AWS Architecture Blog proposes an **active-active multi-region architecture** fo
 - **Operational simplicity**: Teams must be able to test and validate recovery plans without excessive complexity.
 
 ---
-### **Oracle Database on AWS: Mastered Hybrid Migration**
+### Oracle Database on AWS: Mastered Hybrid Migration
 AWS details how to deploy a **highly available Oracle Database 19c** on Amazon Elastic VMware Service (EVS) with **Amazon FSx for NetApp ONTAP** as NFS storage. The solution allows retaining existing VMware tooling while benefiting from **sub-millisecond latencies** and an **inter-region disaster recovery plan (DRP)**.
 → [Read the article](https://aws.amazon.com/blogs/architecture/architect-highly-available-oracle-database-on-amazon-evs-and-fsx-for-ontap/)
 
@@ -93,11 +91,10 @@ AWS details how to deploy a **highly available Oracle Database 19c** on Amazon E
 - **Controlled costs**: Storage and backup optimization reduces operational costs.
 
 ---
----
 
-## **3. 🧠 Data & Agentic AI**
+## 3. 🧠 Data & Agentic AI
 
-### **GraphRAG: Agentic AI for Banking Compliance**
+### GraphRAG: Agentic AI for Banking Compliance
 Neo4j demonstrates how **graph databases** enable visualization of complex financial fraud networks. Their **Linkurious Enterprise** tool, coupled with Amazon Neptune, accelerates AML (Anti-Money Laundering) investigations by **up to 10x** by providing a holistic view of entity relationships.
 → [Read the article](https://aws.amazon.com/blogs/database/intuitive-risk-investigation-with-amazon-neptune-and-linkurious-enterprise/)
 
@@ -107,7 +104,7 @@ Neo4j demonstrates how **graph databases** enable visualization of complex finan
 - **Scalability**: Graphs handle **petabytes of data** without performance loss.
 
 ---
-### **Text-to-SQL & Metadata Enrichment: Democratizing Data Access**
+### Text-to-SQL & Metadata Enrichment: Democratizing Data Access
 IBM watsonx.data Intelligence transforms raw database tables into **semantically rich assets** through metadata enrichment. Their solution enables querying data in natural language via a FastAPI, while ensuring governance.
 → [Read the article](https://medium.com/ibm-data-ai/ibm-watsonx-data-intelligence-metadata-enrichment-text-to-sql-bf03eef1451b)
 
@@ -117,7 +114,7 @@ IBM watsonx.data Intelligence transforms raw database tables into **semantically
 - **Compliance**: Enriched metadata enables data origin tracing.
 
 ---
-### **LLM-as-a-Judge: Scalable Self-Evaluation**
+### LLM-as-a-Judge: Scalable Self-Evaluation
 Netflix deployed an automated evaluation system based on the **"LLM-as-a-Judge"** concept, where a second model assesses the quality of a first model’s outputs. Their approach combines **Human-in-the-loop** and **continuous monitoring** to prevent model drift.
 → [Read the article](https://netflixtechblog.medium.com/the-lifecycle-of-llm-as-a-judge-building-aligning-and-monitoring-at-scale-c95bd8283508)
 
@@ -127,7 +124,7 @@ Netflix deployed an automated evaluation system based on the **"LLM-as-a-Judge"*
 - **Cost reduction**: Less dependency on business experts for validation.
 
 ---
-### **AML Investigations: Following the Money Beyond Alerts**
+### AML Investigations: Following the Money Beyond Alerts
 Neo4j explains how **knowledge graphs** reconstruct money laundering networks like the **Azerbaijani Laundromat**, undetectable with traditional systems. Their approach transforms transactional data into **contextual intelligence**.
 → [Read the article](https://neo4j.com/blog/fraud-detection/aml-investigations-following-suspicious-activity-beyond-the-alert/)
 
@@ -136,9 +133,9 @@ Neo4j explains how **knowledge graphs** reconstruct money laundering networks li
 - **False positive reduction**: Graphs contextualize alerts.
 - **Cross-team collaboration**: Compliance and data science teams work on the same data.
 
-## **4. 💻 Developer Agent & Augmented Development**
+## 4. 💻 Developer Agent & Augmented Development
 
-### **GitHub Copilot SDK for Java: AI in the Enterprise IDE**
+### GitHub Copilot SDK for Java: AI in the Enterprise IDE
 GitHub has launched a **Java SDK** to integrate Copilot into enterprise applications, with **BYOK (Bring Your Own Key)** support for using models hosted on Azure, Anthropic, or other endpoints. Designed for modern Java (Jakarta EE 11, Spring), it leverages **virtual threads** to ensure scalability.
 → [Read the article](https://github.blog/engineering/using-the-github-copilot-sdk-for-java/)
 
@@ -148,7 +145,7 @@ GitHub has launched a **Java SDK** to integrate Copilot into enterprise applicat
 - **Scalability**: Virtual threads enable handling thousands of simultaneous requests.
 
 ---
-### **Claude Code: Code Review in the Age of AI**
+### Claude Code: Code Review in the Age of AI
 The **Claude Code** team shares its methodology for managing high-volume AI-generated code reviews. Their approach relies on:
 - **Rigorous test coverage** to minimize regressions.
 - **Strategic human targeting** for high-risk areas.
@@ -160,7 +157,7 @@ The **Claude Code** team shares its methodology for managing high-volume AI-gene
 - **Engineering Culture**: Developers must learn to supervise AI.
 
 ---
-### **JetBrains Air Governance: Controlling Agents in the IDE**
+### JetBrains Air Governance: Controlling Agents in the IDE
 JetBrains introduces **Air Governance**, a platform to oversee AI agent usage (Claude, Codex) in IDEs. It enables:
 - Defining **access policies** (which models are allowed).
 - Managing **budgets** (cost per developer).
@@ -173,7 +170,7 @@ JetBrains introduces **Air Governance**, a platform to oversee AI agent usage (C
 - **DevOps Alignment**: Agents must integrate with CI/CD pipelines.
 
 ---
-### **Qodo’s Software Map: Mapping Dependencies for Smarter Reviews**
+### Qodo’s Software Map: Mapping Dependencies for Smarter Reviews
 Qodo introduces a **dynamic dependency view** between services, helping identify:
 - **Risk zones** before deployment.
 - **Problem clusters** detected during code reviews.
@@ -185,7 +182,7 @@ Qodo introduces a **dynamic dependency view** between services, helping identify
 - **Cross-Team Collaboration**: Product Owners, devs, and ops share the same vision.
 
 ---
-### **Agentic Skill Decay: Is AI Eroding Technical Expertise?**
+### Agentic Skill Decay: Is AI Eroding Technical Expertise?
 Addy Osmani warns of **"Skill Decay"**: while AI agents boost immediate productivity, they risk **eroding developers' deep system understanding**. Over-reliance on automated tools could make complex debugging and maintenance harder.
 → [Read the article](https://addyosmani.com/blog/agentic-skill-decay/)
 
@@ -195,7 +192,7 @@ Addy Osmani warns of **"Skill Decay"**: while AI agents boost immediate producti
 - **Human-AI Balance**: AI should assist, not replace, human judgment.
 
 ---
-### **Brownfield Agentic Engineering: Modernizing Legacy Without Breaking Everything**
+### Brownfield Agentic Engineering: Modernizing Legacy Without Breaking Everything
 Addy Osmani proposes a pragmatic approach to integrating developer agents into **legacy codebases**. The key? Providing **rich context** to agents (via RAG or precise indexing) to navigate poorly documented architectures.
 → [Read the article](https://addyosmani.com/blog/brownfield-agentic-engineering/)
 
@@ -205,7 +202,7 @@ Addy Osmani proposes a pragmatic approach to integrating developer agents into *
 - **Progressive Migration**: Modernize without service disruption.
 
 ---
-### **Beyond the Hallucination: Why AI Needs Deterministic Math**
+### Beyond the Hallucination: Why AI Needs Deterministic Math
 Capital One demonstrates that probabilistic AI models **cannot be used alone** for financial calculations requiring absolute precision. Their hybrid architecture combines:
 - An **AI discovery layer** (classification, NLP).
 - A **deterministic calculation layer** (aggregations, verifications).
@@ -217,15 +214,14 @@ Capital One demonstrates that probabilistic AI models **cannot be used alone** f
 - **Robust Architecture**: AI must not be a black box for business teams.
 
 ---
----
 
-## **5. 🏦 AI & Banking: Retail, Asset Management & CIB**
+## 5. 🏦 AI & Banking: Retail, Asset Management & CIB
 
 AI adoption in financial institutions has moved beyond generic proof-of-concepts to become **core to the value chains** of the three banking pillars: **Retail Banking**, **Asset Management**, and **Corporate & Investment Banking (CIB)**.
 
 ---
 
-### **A. Retail Banking: From Mass Automation to Real-Time Hyper-Personalization**
+### A. Retail Banking: From Mass Automation to Real-Time Hyper-Personalization
 
 In retail banking, the massive volume of transactions and customers demands tight convergence between probabilistic AI models (LLMs/SLMs), deterministic decision engines, and real-time Core Banking integration.
 
@@ -243,7 +239,7 @@ In retail banking, the massive volume of transactions and customers demands tigh
 
 ---
 
-### **B. Asset Management: From Weak Signals to Augmented Investment Theses**
+### B. Asset Management: From Weak Signals to Augmented Investment Theses
 
 In asset and wealth management, AI acts as an intelligence amplifier for portfolio managers and financial analysts facing an explosion of unstructured data.
 
@@ -261,7 +257,7 @@ In asset and wealth management, AI acts as an intelligence amplifier for portfol
 
 ---
 
-### **C. Corporate & Investment Banking (CIB): Automating Complex Flows and Market Risk Modeling**
+### C. Corporate & Investment Banking (CIB): Automating Complex Flows and Market Risk Modeling
 
 Investment banking is characterized by bespoke transactions, massive legal contract volumes, and intensive calculation needs in trading rooms.
 
@@ -282,15 +278,14 @@ Investment banking is characterized by bespoke transactions, massive legal contr
    - *Operational Impact*: Drastic reduction in **CSDR** settlement penalties and smoother settlements-deliveries.
 
 ---
----
 
-## **📊 Technical Infographic of the Week**
+## 📊 Technical Infographic of the Week
 
 ![Bar chart, Agent B before the schema fix, 36 runs per model. Schema-valid output: 30 of 36 on Gemini 3.5 Flash, 36 of 36 on Gemini 3.8 Flash. Cases matching the oracle: 12 and 13 of 36. Mean field-match score: 0.40 for both.](https://cdn-images-1.medium.com/max/1024/1*JqF2NPBn5wFn8E5h6Y_Gag.png)
 
 **Analysis for a Major Banking Group:**
 
-### **Context & Architecture**
+### Context & Architecture
 This infographic comes from a **Google Cloud** article on AI model evaluation ([link](https://medium.com/google-cloud/a-new-model-is-not-an-upgrade-until-your-evals-say-so-3bdd72d1d97e)). It compares the performance of two models (Gemini 3.5 Flash and 3.8 Flash) before and after a schema fix.
 
 - **Key Components**:
@@ -299,7 +294,7 @@ This infographic comes from a **Google Cloud** article on AI model evaluation ([
   - **Oracle**: A reference truth for measuring accuracy.
   - **Mean Field-Match Score**: Metric for output-oracle alignment.
 
-### **Stakes for Our Projects**
+### Stakes for Our Projects
 1. **AI Output Reliability**:
    - AI models often generate data **non-compliant with business schemas** (e.g., malformed JSON, missing fields).
    - **Solution**: Integrate **deterministic safeguards** (Pydantic, JSON Schema) before production use.
@@ -316,26 +311,26 @@ This infographic comes from a **Google Cloud** article on AI model evaluation ([
    - Repeated AI calls to fix schema errors **increase costs**.
    - **Optimization**: Local pre-validations before sending to the model.
 
-### **Operational Takeaways**
+### Operational Takeaways
 - **Never blindly trust LLMs**: Always validate outputs with **deterministic tests**.
 - **Automate evaluation**: Use **CI/CD pipelines** to test models before deployment.
 - **Train teams**: Developers must understand **model limitations** and **validation best practices**.
 
-## **🗺️ Strategic Map (Wardley Map) of the Week**
+## 🗺️ Strategic Map (Wardley Map) of the Week
 
 ![Wardley Map - A good enough map](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdDK7_kvC0fkbYJNouIDIUHo0yfvBugq5bKMmUxavEs3YKYzMNHZok1ibhTtU4jGlaRGeElExA0dVfmajAKTQHNdZJFaQbzx3RgYnMX3z2I0q9KX5ITL5ViB6f6LoXYv2aCslodOxxKJXmZdq0EeL6TBFMWUO-frYqS-M3UDfMe5JgLiodljA1Rg/w400-h145/map04.png)
 
 **Source**: [Simon Wardley - A good enough map](https://blog.gardeviance.org/2024/02/a-good-enough-map.html)
 
-### **Strategic Analysis for a Major Banking Group**
+### Strategic Analysis for a Major Banking Group
 
-#### **1. Value Chain (Vertical Axis)**
+#### 1. Value Chain (Vertical Axis)
 - **End User**: Need for **standardized** and **compliant** business processes.
 - **Business Processes**: Standardization of procedures (e.g., KYC, AML).
 - **Tools & Platforms**: AI solutions (Amazon Bedrock, watsonx.data).
 - **Infrastructure**: Cloud (AWS, GCP, Azure), databases (Neptune, FSx for ONTAP).
 
-#### **2. Component Evolution (Horizontal Axis)**
+#### 2. Component Evolution (Horizontal Axis)
 | **Component**               | **Position on Axis**    | **Recommended Strategy**                            |
 |-----------------------------|-------------------------|----------------------------------------------------|
 | **Business Processes**      | Product → Commodity     | Automate with AI (e.g., MUFG Bank).                |
@@ -344,7 +339,7 @@ This infographic comes from a **Google Cloud** article on AI model evaluation ([
 | **Cloud Infrastructure**    | Commodity               | Select sovereign providers (GCP, IBM).             |
 | **Observability**           | Product → Commodity     | Leverage OpenTelemetry and tools like Instana.     |
 
-#### **3. Strategic Moves**
+#### 3. Strategic Moves
 - **Commoditization of Inference**:
   LLM models are becoming **commodities** (e.g., Bedrock, Vertex AI). Banks must focus on **orchestration** and **governance**, not model training.
 
@@ -354,7 +349,7 @@ This infographic comes from a **Google Cloud** article on AI model evaluation ([
 - **Dependency Management**:
   Teams must avoid **reinventing the wheel** and prioritize managed solutions (e.g., watsonx.data for Text-to-SQL).
 
-#### **4. Cloud Opportunities (GCP/IBM Cloud)**
+#### 4. Cloud Opportunities (GCP/IBM Cloud)
 - **IBM Cloud**:
   - **watsonx.data** for data governance.
   - **OpenShift** for hybrid workloads.
@@ -362,14 +357,14 @@ This infographic comes from a **Google Cloud** article on AI model evaluation ([
   - **Vertex AI** for agent deployment.
   - **BigQuery** for AI log analytics.
 
-#### **5. Organizational Inertias to Overcome**
+#### 5. Organizational Inertias to Overcome
 - **Resistance to Change**: Business teams often prefer **manual runbooks**.
 - **Legacy Architecture Complexity**: Monolithic systems hinder AI adoption.
 - **Skills Gap**: Data engineers must upskill in **graph technologies and ontology**.
 
-## **🚀 Pilot Projects to Launch Within 3 Months**
+## 🚀 Pilot Projects to Launch Within 3 Months
 
-### **🔹 Pilot Project #1: Business Process Standardization via Ontology (MUFG Bank Style)**
+### 🔹 Pilot Project #1: Business Process Standardization via Ontology (MUFG Bank Style)
 **Objective**:
 Validate that **business ontology + generative AI** can reduce **operational procedure development time by 50%** (e.g., client onboarding, AML compliance) for a 10-person team.
 
@@ -406,7 +401,7 @@ Validate that **business ontology + generative AI** can reduce **operational pro
   **Mitigation**: Add a **human validation layer** before deployment.
 
 ---
-### **🔹 Pilot Project #2: Secure Developer Agent in a Banking Environment (Capital One Style)**
+### 🔹 Pilot Project #2: Secure Developer Agent in a Banking Environment (Capital One Style)
 **Objective**:
 Assess the impact of an **agentic IDE (Claude Code/GitHub Copilot)** on a 10-developer team’s productivity while ensuring **security and compliance** of generated code.
 
@@ -444,7 +439,7 @@ Assess the impact of an **agentic IDE (Claude Code/GitHub Copilot)** on a 10-dev
   **Mitigation**: Organize **manual code review workshops** to validate AI outputs.
 
 ---
-### **🔹 Pilot Project #3: GenAI Observability with IBM Instana & OpenTelemetry**
+### 🔹 Pilot Project #3: GenAI Observability with IBM Instana & OpenTelemetry
 **Objective**:
 Deploy an **AI-centric observability solution** to monitor costs, performance, and quality of LLM calls in a banking environment.
 
@@ -480,7 +475,7 @@ Deploy an **AI-centric observability solution** to monitor costs, performance, a
   **Mitigation**: Involve **FinOps and SRE teams** from the design phase.
 
 ---
-### **🔹 Pilot Project #4: Hybrid Migration of Oracle Database to AWS (with FSx for ONTAP)**
+### 🔹 Pilot Project #4: Hybrid Migration of Oracle Database to AWS (with FSx for ONTAP)
 **Objective**:
 Validate the migration of a **critical Oracle Database** to AWS using **Amazon FSx for NetApp ONTAP**, ensuring **zero service disruption** and a **20% cost reduction**.
 
@@ -516,7 +511,7 @@ Validate the migration of a **critical Oracle Database** to AWS using **Amazon F
   **Mitigation**: Simulate a **full failover test** before M3.
 
 ---
-### **🔹 Pilot Project #5: CIB & Syndication Contract Extraction & Automated Audit Copilot (LMA Standard)**
+### 🔹 Pilot Project #5: CIB & Syndication Contract Extraction & Automated Audit Copilot (LMA Standard)
 **Objective**:
 Validate that a **specialized RAG agent with deterministic guardrails** can extract **100% of financial covenants** and critical clauses from 150+ page syndicated credit agreements (LMA standard) with **>99% accuracy**.
 
@@ -550,9 +545,9 @@ Validate that a **specialized RAG agent with deterministic guardrails** can extr
 - **Risk**: Hallucination or misinterpretation of bespoke clauses.
   **Mitigation**: Strict explainability principle: the interface highlights the original clickable text for each extracted field, keeping a human in the loop (*mandatory Human-in-the-Loop for all closings*).
 
-## **🏢 Real-World Projects at Scale**
+## 🏢 Real-World Projects at Scale
 
-### **[Netflix] : Ontology-Driven Observability – A Knowledge Graph at Scale**
+### [Netflix] : Ontology-Driven Observability – A Knowledge Graph at Scale
 **Category**: Scalable Architecture & Software Engineering
 
 **Context & Initial Challenge**:
@@ -573,7 +568,7 @@ Netflix manages **thousands of distributed microservices**, making incident diag
 [Netflix Tech Blog – Ontology-Driven Observability](https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf)
 
 ---
-### **[Capital One] : Beyond the Hallucination – Hybrid AI + Deterministic Math Architecture**
+### [Capital One] : Beyond the Hallucination – Hybrid AI + Deterministic Math Architecture
 **Category**: Data & Agentic AI
 
 **Context & Initial Challenge**:
@@ -594,7 +589,7 @@ Capital One uses **LLMs to classify financial documents** (e.g., bank statements
 [Capital One Tech – Beyond the Hallucination](https://medium.com/capital-one-tech/beyond-the-hallucination-why-ai-needs-deterministic-math-aa9c448479ab)
 
 ---
-### **[GitHub] : New Git Storage Architecture – Ready for the Agent Era**
+### [GitHub] : New Git Storage Architecture – Ready for the Agent Era
 **Category**: IT System Rationalization & Simplification
 
 **Context & Initial Challenge**:
@@ -615,7 +610,7 @@ GitHub must handle **thousands of writes per second** and **on-demand reads** to
 [GitHub Engineering – Inside GitHub’s new Git storage architecture](https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/)
 
 ---
-### **[MUFG Bank] : AI Flowchart – 90% Reduction in Procedure Development Time**
+### [MUFG Bank] : AI Flowchart – 90% Reduction in Procedure Development Time
 **Category**: Agent Developer & Augmented Developer
 
 **Context & Initial Challenge**:
@@ -636,7 +631,7 @@ MUFG Bank had **30,000 operational procedures** scattered across **30 countries*
 [AWS Neptune Database Blog – MUFG Bank Case Study](https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/)
 
 ---
-### **[JPMorgan Chase] : LLM Suite & COiN – Generative AI in Production for CIB and Asset Management**
+### [JPMorgan Chase] : LLM Suite & COiN – Generative AI in Production for CIB and Asset Management
 **Category**: AI & Banking Operations (Retail, Asset Management & CIB)
 
 **Context & Initial Challenge**:
@@ -656,7 +651,7 @@ Manual analysis of syndicated credit contracts, issuance prospectuses, and deriv
 [JPMorgan Chase Investor & Tech Day – AI & Contract Intelligence (COiN) in Production](https://www.jpmorganchase.com/news-stories/technology-and-innovation-at-jpmorgan-chase)
 
 ---
-## **🎯 Conclusion: Toward "Agent-Native" Software Engineering**
+## 🎯 Conclusion: Toward "Agent-Native" Software Engineering
 
 This week’s intelligence revealed an **unprecedented acceleration** in agentic AI adoption, alongside **major governance, cost, and resilience challenges**.
 

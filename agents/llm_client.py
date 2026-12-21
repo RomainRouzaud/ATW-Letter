@@ -38,13 +38,18 @@ class LLMClient:
         self.provider = self.config.get("provider", "mistral")
         self.model = self.config.get("model", "mistral-small-latest")
 
-    def generate(self, prompt: str, json_mode: bool = False) -> str | None:
+    def generate(
+        self,
+        prompt: str,
+        json_mode: bool = False,
+        reasoning_effort: str | None = None,
+    ) -> str | None:
         """
         Generate a response from the configured LLM.
         Returns the text response, or None on error.
         """
         if self.provider == "mistral":
-            return self._generate_mistral(prompt, json_mode)
+            return self._generate_mistral(prompt, json_mode, reasoning_effort=reasoning_effort)
         elif self.provider == "gemini":
             return self._generate_gemini(prompt, json_mode)
         elif self.provider == "ollama":
@@ -58,7 +63,41 @@ class LLMClient:
     # ------------------------------------------------------------------
     # Mistral AI
     # ------------------------------------------------------------------
-    def _generate_mistral(self, prompt: str, json_mode: bool) -> str | None:
+    @staticmethod
+    def _extract_mistral_content(content) -> str:
+        """
+        Normalize Mistral message/delta content into a plain string.
+        Reasoning models (e.g. mistral-large-latest) return content as a list of
+        blocks such as [{'type': 'thinking', ...}, {'type': 'text', 'text': '...'}].
+        """
+        if content is None:
+            return ""
+        if isinstance(content, str):
+            return content
+        if isinstance(content, list):
+            parts = []
+            for block in content:
+                if isinstance(block, str):
+                    parts.append(block)
+                elif isinstance(block, dict):
+                    # Ignore 'thinking' blocks; extract only final 'text' content
+                    if block.get("type") == "text":
+                        text_val = block.get("text")
+                        if isinstance(text_val, str):
+                            parts.append(text_val)
+                    elif "text" in block and block.get("type") != "thinking":
+                        text_val = block.get("text")
+                        if isinstance(text_val, str):
+                            parts.append(text_val)
+            return "".join(parts)
+        return str(content)
+
+    def _generate_mistral(
+        self,
+        prompt: str,
+        json_mode: bool,
+        reasoning_effort: str | None = None,
+    ) -> str | None:
         try:
             api_key = os.environ.get("MISTRAL_API_KEY") or self.config.get("api_key")
             if not api_key:
@@ -71,16 +110,18 @@ class LLMClient:
             headers = {
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
-                "Accept": "application/json",
+                "Accept": "text/event-stream, application/json",
             }
 
-            payload = {
+            base_payload = {
                 "model": model_name,
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.3,
+                "max_tokens": int(self.config.get("max_tokens", 16384)),
+                "stream": True,
             }
             if json_mode:
-                payload["response_format"] = {"type": "json_object"}
+                base_payload["response_format"] = {"type": "json_object"}
 
             candidate_models = [model_name, "mistral-small-latest", "mistral-large-latest"]
             seen_models = set()
@@ -91,24 +132,74 @@ class LLMClient:
                     ordered_models.append(m)
 
             for target_model in ordered_models:
+                payload = dict(base_payload)
                 payload["model"] = target_model
+                if reasoning_effort and target_model.startswith(("mistral-large", "magistral")):
+                    payload["reasoning_effort"] = reasoning_effort
+
                 for attempt in range(3):
                     try:
-                        resp = requests.post(base_url, json=payload, headers=headers, timeout=90)
-                        if resp.status_code == 200:
-                            data = resp.json()
-                            choices = data.get("choices", [])
-                            if choices:
-                                return choices[0].get("message", {}).get("content", "")
-                            return ""
-                        elif resp.status_code in (429, 500, 503):
-                            wait_sec = (attempt + 1) * 3
-                            print(f"[Mistral] Statut {resp.status_code} sur {target_model} (tentative {attempt+1}/3), attente de {wait_sec}s...")
-                            time.sleep(wait_sec)
-                            continue
-                        else:
-                            print(f"[Mistral] Erreur HTTP {resp.status_code} sur {target_model}: {resp.text}")
-                            break
+                        with requests.post(
+                            base_url,
+                            json=payload,
+                            headers=headers,
+                            stream=True,
+                            timeout=(15, 180),
+                        ) as resp:
+                            if resp.status_code == 200:
+                                content_type = resp.headers.get("Content-Type", "").lower()
+                                if "text/event-stream" in content_type or payload.get("stream"):
+                                    chunks = []
+                                    saw_done = False
+                                    finish_reason = None
+                                    for raw_line in resp.iter_lines(decode_unicode=True):
+                                        if not raw_line:
+                                            continue
+                                        if raw_line.startswith("data: "):
+                                            data_str = raw_line[6:].strip()
+                                            if data_str == "[DONE]":
+                                                saw_done = True
+                                                break
+                                            try:
+                                                event = json.loads(data_str)
+                                            except json.JSONDecodeError:
+                                                continue
+                                            choices = event.get("choices", [])
+                                            if choices:
+                                                if choices[0].get("finish_reason"):
+                                                    finish_reason = choices[0]["finish_reason"]
+                                                delta = choices[0].get("delta", {})
+                                                if "content" in delta:
+                                                    chunks.append(self._extract_mistral_content(delta["content"]))
+                                                elif "message" in choices[0]:
+                                                    chunks.append(
+                                                        self._extract_mistral_content(
+                                                            choices[0]["message"].get("content")
+                                                        )
+                                                    )
+                                    result_text = "".join(chunks)
+                                    if not saw_done and finish_reason is None:
+                                        print(f"[Mistral] Flux interrompu prématurément sur {target_model} (tentative {attempt+1}/3), nouvel essai...")
+                                        time.sleep(2)
+                                        continue
+                                    if result_text:
+                                        return result_text
+                                else:
+                                    data = resp.json()
+                                    choices = data.get("choices", [])
+                                    if choices:
+                                        return self._extract_mistral_content(
+                                            choices[0].get("message", {}).get("content", "")
+                                        )
+                                    return ""
+                            elif resp.status_code in (429, 500, 502, 503, 504):
+                                wait_sec = (attempt + 1) * 3
+                                print(f"[Mistral] Statut {resp.status_code} sur {target_model} (tentative {attempt+1}/3), attente de {wait_sec}s...")
+                                time.sleep(wait_sec)
+                                continue
+                            else:
+                                print(f"[Mistral] Erreur HTTP {resp.status_code} sur {target_model}: {resp.text}")
+                                break
                     except Exception as e:
                         print(f"[Mistral] Erreur requête sur {target_model}: {e}")
                         time.sleep(2)
